@@ -16,7 +16,7 @@ Target submit: **29 Desember 2026, 18.00 WIB**. Deadline resmi: 30 Desember, 03.
 - [x] Repo publik `fuenzer-lock` dibuat dan terhubung ke AI agent
 - [x] `AGENTS.md`, `PRD.md`, `ARCHITECTURE.md`, dan `PLANNING.md` ada di folder utama repo
 - [x] Allowed domains berisi `*.stellar.org` dan `static.rust-lang.org`
-- [ ] Sudah menekan Register di halaman DoraHacks
+- [x] Sudah menekan Register di halaman DoraHacks
 
 ## Fase 0: Referensi dan bukti jaringan (27 Des, pagi)
 
