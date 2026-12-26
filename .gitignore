@@ -1,0 +1,31 @@
+# Rust and Soroban
+target/
+*.wasm
+**/*.rs.bk
+
+# Node, TypeScript, Vite
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+
+# Secrets and local Stellar CLI state (identities hold secret keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.stellar/
+.soroban/
+
+# Local agent settings. Shared skills in .claude/skills/ stay tracked.
+.claude/settings.local.json
+.claude/worktrees/
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
