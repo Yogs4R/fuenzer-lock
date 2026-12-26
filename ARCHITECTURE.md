@@ -16,6 +16,8 @@ flowchart LR
 
 ```text
 crates/fuenzer-lock/        library Rust (produk utama)
+crates/test-dependency/     kontrak kecil khusus tes library
+crates/demo-tests/          tes kontrak demo terhadap Wasm hasil build
 contracts/strategy-honest/  strategi jujur yang bisa di-upgrade
 contracts/strategy-evil/    versi jahat, khusus demo
 contracts/vault-plain/      vault tanpa pengaman
@@ -24,13 +26,15 @@ contracts/demo-factory/     membuat satu set demo per pengunjung
 packages/core/              pembaca hash (TypeScript), dipakai CLI dan web
 packages/cli/               CLI fuenzer-lock
 apps/web/                   website demo (Vite)
-scripts/demo.ts             menjalankan seluruh skenario di testnet
+scripts/demo.ts             menjalankan seluruh skenario di testnet (`npm run demo`)
+scripts/deploy-testnet.sh   build, deploy, dan mengisi deployments/testnet.json
+scripts/verify-hashes.sh    mencocokkan hash hasil build dengan testnet, dipakai CI
 deployments/testnet.json    contract ID dan hash Wasm
 AGENTS.md                   aturan dan referensi untuk semua AI agent
 CLAUDE.md                   penunjuk singkat ke AGENTS.md
 .mcp.json                   server MCP dokumentasi Stellar
 .claude/skills/             skill resmi Stellar yang relevan
-docs/                       PRD dan ARCHITECTURE versi Inggris
+docs/                       tinjauan keamanan, lalu PRD dan ARCHITECTURE versi Inggris
 ```
 
 ## Stack
@@ -74,6 +78,8 @@ Aturan:
 - `approve_next` hanya berlaku untuk dependensi yang sudah disetujui. Saat `check` menemukan hash berikutnya sudah aktif, hash itu menjadi hash yang disetujui dan slot berikutnya dihapus. Kembali ke kode lama akan ditolak.
 - Karena itu `check` bisa menulis ke storage satu kali setelah upgrade yang direncanakan. Jika transaksinya batal, tulisan itu ikut batal.
 - `approve` dan `revoke` juga menghapus hash berikutnya yang tersisa.
+- Library menerbitkan event `LockApproved`, `LockNextApproved`, dan `LockRevoked`.
+- Kontrak pemakai tidak boleh memanggil `require_auth` lagi untuk admin yang sama di fungsi yang sama, karena host akan menolaknya.
 - `check_all` berhenti di kegagalan pertama. Batasi jumlah dependensi sesuai batas resource jaringan.
 - Perpanjang TTL saat `approve` dan `approve_next`. Data yang hilang harus menghasilkan penolakan, bukan izin.
 
@@ -96,17 +102,19 @@ Token yang dipakai adalah XLM testnet lewat kontrak token bawaannya, jadi tidak 
 | Kontrak | Fungsi utama |
 |---|---|
 | strategy-honest | `deposit`, `withdraw`, `balance`, `upgrade` (khusus operator) |
-| strategy-evil | Fungsi dan key storage sama, tetapi dana dikirim ke operator dan saldo tidak dicatat |
+| strategy-evil | Fungsi dan key storage sama, tetapi dana dikirim ke operator dan saldo tidak dicatat. `withdraw` juga mengirim ke operator, jadi dana lama bisa dicuri |
 | vault-plain | `deposit`, `withdraw`, `balance` |
 | vault-locked | Sama, ditambah `approve_strategy`, `approve_next_strategy`, `revoke_strategy`, `emergency_withdraw` |
-| demo-factory | `create(owner, operator)` membuat dua strategi dan dua vault |
+| demo-factory | `create(owner, operator)` membuat dua strategi dan dua vault, satu set per owner |
 
 Keputusan penting:
 
 - **Alur token.** Vault memberi allowance sebesar jumlah deposit dengan masa berlaku pendek, lalu strategi mengambilnya dengan `transfer_from`. Jika `check` gagal, seluruh transaksi batal termasuk allowance.
 - **Satu strategi per vault.** Jika strateginya dipakai bersama, kerugian vault tanpa pengaman ikut menghabiskan dana vault satunya dan demo jadi menyesatkan.
-- **Penarikan saat kode berubah.** `withdraw` ikut ditolak. `emergency_withdraw` melewati pemeriksaan, hanya untuk saldo milik penanda tangan. Fungsi ini tetap memanggil kode baru, jadi keberhasilannya tidak dijamin.
-- **Batas resource.** Membuat empat kontrak dalam satu transaksi belum diuji. Jika melewati batas, pecah menjadi dua transaksi.
+- **Penarikan saat kode berubah.** `withdraw` ikut ditolak. `emergency_withdraw` melewati pemeriksaan, hanya untuk saldo milik penanda tangan. Fungsi ini tetap memanggil kode baru, jadi keberhasilannya tidak dijamin. Jika strategi mengirim kurang dari yang diminta, vault gagal dengan `StrategyShortfall` dan saldo pengguna tidak berubah.
+- **Batas resource.** Empat kontrak muat dalam satu transaksi: sekitar 3,7 juta dari batas 400 juta instruksi di testnet.
+- **Alamat set demo** hanya bergantung pada `owner`, jadi pengunjung yang datang bersamaan tidak berebut storage.
+- **Masa hidup.** TTL awal di testnet sekitar 7 hari, jadi skrip deploy memperpanjang factory dan semua kode menjadi sekitar 120 hari.
 
 ## CLI
 
@@ -170,10 +178,10 @@ Akun sementara hanya disimpan di `sessionStorage`. Tidak ada secret di repo atau
 
 ## Yang sudah dan belum diuji
 
-**Sudah, secara lokal dengan soroban-sdk 30.0.0:** keempat error, wajib tanda tangan admin, deteksi kode yang diganti langsung, deteksi saat satu perubahan mengganti kode dua kontrak sekaligus lewat referensi Protocol 28, `check_all`, dan alur `approve_next` termasuk penolakan kembali ke kode lama.
+**Sudah, secara lokal dengan soroban-sdk 30.1.0:** keempat error, wajib tanda tangan admin, deteksi kode yang diganti langsung, deteksi saat satu perubahan mengganti kode dua kontrak sekaligus lewat referensi Protocol 28, `check_all`, dan alur `approve_next` termasuk penolakan kembali ke kode lama.
 
 **Sudah, di testnet (Fase 0):** build Wasm dan deploy hello-world, `getContractInstance` untuk membaca hash Wasm, serta akses RPC dan Friendbot dari browser.
 
 **Dibaca dari kode SDK, belum dijalankan ke jaringan:** `getExternalRefWasmHash`.
 
-**Belum:** factory dan kontrak vault.
+**Sudah, di testnet (Fase 2):** factory, kedua vault, dan skenario lengkap lewat `npm run demo`.
