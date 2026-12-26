@@ -27,6 +27,7 @@ packages/core/              pembaca hash (TypeScript), dipakai CLI dan web
 packages/cli/               CLI fuenzer-lock
 apps/web/                   website demo (Vite)
 scripts/demo.ts             menjalankan seluruh skenario di testnet (`npm run demo`)
+scripts/test-cli-testnet.ts menguji CLI terhadap kontrak sungguhan (`npm run test:testnet`)
 scripts/deploy-testnet.sh   build, deploy, dan mengisi deployments/testnet.json
 scripts/verify-hashes.sh    mencocokkan hash hasil build dengan testnet, dipakai CI
 deployments/testnet.json    contract ID dan hash Wasm
@@ -141,6 +142,7 @@ Cara `packages/core` membaca hash:
 2. Jika jenisnya `contractExecutableWasm`, ambil hash-nya.
 3. Jika `contractExecutableExternalRef`, panggil `server.getExternalRefWasmHash(ref)`.
 4. Jika token bawaan, laporkan bahwa tidak ada kode Wasm untuk dikunci.
+5. Sebelum membaca, pastikan server RPC memang melayani jaringan yang dimaksud.
 
 Isi `fuenzer.lock.json`:
 
@@ -159,7 +161,7 @@ Isi `fuenzer.lock.json`:
 }
 ```
 
-`source` bernilai `wasm` atau `externalRef`. CLI memakai exit code 0, 1, dan 2 sesuai PRD. Membaca mainnet aman karena CLI tidak mengirim transaksi.
+`source` bernilai `wasm` atau `externalRef`. CLI memakai exit code 0, 1, dan 2 sesuai PRD. Jika satu kontrak berubah dan kontrak lain gagal dibaca, hasilnya 1. Perubahan `source` dengan hash yang sama juga dianggap berubah, karena pihak yang bisa mengganti kodenya mungkin berbeda. Mainnet wajib memakai `--rpc-url` karena SDF tidak menyediakan RPC mainnet publik. Membaca mainnet aman karena CLI tidak mengirim transaksi.
 
 ## Website
 
@@ -191,6 +193,6 @@ Akun sementara hanya disimpan di `sessionStorage`. Tidak ada secret di repo atau
 
 **Sudah, di testnet (Fase 0):** build Wasm dan deploy hello-world, `getContractInstance` untuk membaca hash Wasm, serta akses RPC dan Friendbot dari browser.
 
-**Dibaca dari kode SDK, belum dijalankan ke jaringan:** `getExternalRefWasmHash`.
+**Sudah, di testnet (Fase 3):** CLI terhadap kontrak yang mengganti kodenya sendiri dan kontrak yang memakai referensi Protocol 28 (`getExternalRefWasmHash`).
 
 **Sudah, di testnet (Fase 2):** factory, kedua vault, dan skenario lengkap lewat `npm run demo`.

@@ -71,6 +71,8 @@ Dari https://github.com/stellar/stellar-dev-skill, salin empat folder ini saja k
 
 Disalin dari commit `d6062d6b9c151625dbe1d8adfca863cf76939b64`. File `LICENSE` repo asalnya (Apache-2.0) ada di setiap folder. Jangan ubah lisensi MIT proyek ini.
 
+Skill audit Cloudflare (https://github.com/cloudflare/security-audit-skill) hanya dipasang lokal di `.claude/skills/security-audit/`. Folder itu ada di `.gitignore`, jangan di-commit.
+
 **Hati-hati:** skill kontrak itu ditulis untuk Protocol 29. Untuk proyek ini:
 
 - Pakai `soroban-sdk` 30, bukan 29 seperti di contohnya.
@@ -84,6 +86,7 @@ Disalin dari commit `d6062d6b9c151625dbe1d8adfca863cf76939b64`. File `LICENSE` r
 - Referensi kode dikelola dengan `env.executable_refs().set(&tag, &hash)` dan dipasang dengan `deploy_contract(ContractExecutable::ExternalRef(...), args)`.
 - Di JavaScript: `getContractInstance(id)`, lalu `getExternalRefWasmHash(ref)` jika jenisnya `contractExecutableExternalRef`.
 - Di JS SDK 17.5.0, `getContractInstance(id)` mengembalikan `executable.type` dan `executable.wasmHash.value` (`Uint8Array`). `wasmHash` adalah objek `Hash`, jadi `Buffer.from(wasmHash)` gagal.
+- Metode RPC di JS SDK bisa menolak dengan objek biasa `{code, message}`, bukan `Error`.
 - `soroban-sdk` 30 menolak `cargo build` biasa untuk target Wasm.
 - Tidak ada paket npm `@stellar/stellar-cli`. `cargo install stellar-cli` butuh memori besar, jadi pakai rilis GitHub.
 
