@@ -24,6 +24,9 @@ coverage/
 .claude/settings.local.json
 .claude/worktrees/
 
+# Installed locally, not part of this repository
+.claude/skills/security-audit/
+
 # Editor and OS
 .DS_Store
 .idea/
