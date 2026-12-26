@@ -42,13 +42,15 @@ Bukti (hello-world, testnet):
 
 ## Fase 1: Library (27 Des, siang)
 
-- [ ] Struktur repo, lisensi MIT, dan CI dasar (format, lint, tes)
-- [ ] `approve`, `check`, `check_all`, `approve_next`, `revoke`, `current_hash`, dan `LockError`
-- [ ] Tes untuk keempat error dan tanda tangan admin
-- [ ] Tes kode diganti langsung, lalu disetujui ulang
-- [ ] Tes satu perubahan Protocol 28 terdeteksi di dua kontrak
-- [ ] Tes `check_all`: semua cocok, satu berubah, dan satu belum disetujui
-- [ ] Tes `approve_next`: sebelum upgrade, sesudah upgrade, kembali ke kode lama, dan upgrade yang tidak direncanakan
+- [x] Struktur repo, lisensi MIT, dan CI dasar (format, lint, tes)
+- [x] `approve`, `check`, `check_all`, `approve_next`, `revoke`, `current_hash`, dan `LockError`
+- [x] Tes untuk keempat error dan tanda tangan admin
+- [x] Tes kode diganti langsung, lalu disetujui ulang
+- [x] Tes satu perubahan Protocol 28 terdeteksi di dua kontrak
+- [x] Tes `check_all`: semua cocok, satu berubah, dan satu belum disetujui
+- [x] Tes `approve_next`: sebelum upgrade, sesudah upgrade, kembali ke kode lama, dan upgrade yang tidak direncanakan
+
+Bukti: [CI hijau](https://github.com/Yogs4R/fuenzer-lock/actions/runs/51981738419), 19 tes library lulus.
 
 **Selesai jika:** semua tes lulus di CI.
 
