@@ -13,21 +13,29 @@ Target submit: **29 Desember 2026, 18.00 WIB**. Deadline resmi: 30 Desember, 03.
 
 ## Persiapan oleh saya
 
-- [ ] Repo publik `fuenzer-lock` dibuat dan terhubung ke AI agent
-- [ ] `AGENTS.md`, `PRD.md`, `ARCHITECTURE.md`, dan `PLANNING.md` ada di folder utama repo
-- [ ] Allowed domains berisi `*.stellar.org` dan `static.rust-lang.org`
+- [x] Repo publik `fuenzer-lock` dibuat dan terhubung ke AI agent
+- [x] `AGENTS.md`, `PRD.md`, `ARCHITECTURE.md`, dan `PLANNING.md` ada di folder utama repo
+- [x] Allowed domains berisi `*.stellar.org` dan `static.rust-lang.org`
 - [ ] Sudah menekan Register di halaman DoraHacks
 
 ## Fase 0: Referensi dan bukti jaringan (27 Des, pagi)
 
-- [ ] Buat `.mcp.json` sesuai isi di `AGENTS.md`
-- [ ] Salin empat skill resmi yang disebut di `AGENTS.md` ke `.claude/skills/`, beserta lisensinya
-- [ ] Commit dan push keduanya. MCP aktif di sesi berikutnya
-- [ ] Catat versi SDK dan CLI yang benar-benar dipakai di `AGENTS.md`
-- [ ] Pasang Stellar CLI v30+ dari rilis resmi GitHub dan target `wasm32v1-none`
-- [ ] Build, danai, deploy, dan panggil kontrak hello-world di testnet
-- [ ] Baca hash kontrak itu lewat `@stellar/stellar-sdk`
-- [ ] Uji RPC dan Friendbot mengizinkan akses dari browser (CORS)
+- [x] Buat `.mcp.json` sesuai isi di `AGENTS.md`
+- [x] Salin empat skill resmi yang disebut di `AGENTS.md` ke `.claude/skills/`, beserta lisensinya
+- [x] Commit dan push keduanya. MCP aktif di sesi berikutnya
+- [x] Catat versi SDK dan CLI yang benar-benar dipakai di `AGENTS.md`
+- [x] Pasang Stellar CLI v30+ dari rilis resmi GitHub dan target `wasm32v1-none`
+- [x] Build, danai, deploy, dan panggil kontrak hello-world di testnet
+- [x] Baca hash kontrak itu lewat `@stellar/stellar-sdk`
+- [x] Uji RPC dan Friendbot mengizinkan akses dari browser (CORS)
+
+Bukti (hello-world, testnet):
+
+- Contract ID: [`CCSDJXTWLDHQJ7KAMRUXYMVI526PWGDLLRS4XIZK54GPZYOGBLYBDFKN`](https://stellar.expert/explorer/testnet/contract/CCSDJXTWLDHQJ7KAMRUXYMVI526PWGDLLRS4XIZK54GPZYOGBLYBDFKN)
+- Deploy: [`0d66f62f...`](https://stellar.expert/explorer/testnet/tx/0d66f62f3b0902eebb64de08183f2f155b01d8812b905501009de8f4fea98d3b), ledger 6456138
+- Panggil `hello`: [`537de114...`](https://stellar.expert/explorer/testnet/tx/537de1146952d24f6fc8dca05a9f089579c2efd70e152ff517f1fb29c4a46a2e), ledger 6456139
+- Hash Wasm lewat JS SDK sama dengan SHA-256 file lokal: `dbafc31afc83ac36ee48ef6c2e94682dacec6f1e51bd687a80033e6f91ea7266`
+- CORS: RPC, Friendbot, dan Horizon berhasil dipanggil dari Chromium
 
 **Selesai jika:** ada contract ID dan hash transaksi yang bisa dibuka.
 **BERHENTI 1:** laporkan hasilnya. Jika gagal, jangan lanjut ke fase berikutnya.

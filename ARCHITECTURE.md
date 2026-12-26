@@ -172,6 +172,8 @@ Akun sementara hanya disimpan di `sessionStorage`. Tidak ada secret di repo atau
 
 **Sudah, secara lokal dengan soroban-sdk 30.0.0:** keempat error, wajib tanda tangan admin, deteksi kode yang diganti langsung, deteksi saat satu perubahan mengganti kode dua kontrak sekaligus lewat referensi Protocol 28, `check_all`, dan alur `approve_next` termasuk penolakan kembali ke kode lama.
 
-**Dibaca dari kode SDK, belum dijalankan ke jaringan:** metode JavaScript untuk membaca hash.
+**Sudah, di testnet (Fase 0):** build Wasm dan deploy hello-world, `getContractInstance` untuk membaca hash Wasm, serta akses RPC dan Friendbot dari browser.
 
-**Belum:** build Wasm, deploy ke testnet, factory, kontrak vault, akses RPC dari browser, dan Friendbot.
+**Dibaca dari kode SDK, belum dijalankan ke jaringan:** `getExternalRefWasmHash`.
+
+**Belum:** factory dan kontrak vault.

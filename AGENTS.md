@@ -20,7 +20,16 @@ Mulai setiap sesi dengan membaca `PLANNING.md` dan lanjutkan dari tugas pertama 
 
 Testnet memakai Protocol 30. Pakai soroban-sdk 30.x, Stellar CLI v30 atau lebih baru, `@stellar/stellar-sdk` 17.x, Node 22.12+, dan target `wasm32v1-none`.
 
-Versi yang terpasang: (isi di Fase 0)
+Versi yang dipakai di Fase 0 (26 Desember 2026):
+
+| Alat | Versi |
+|---|---|
+| soroban-sdk | 30.1.0 |
+| Stellar CLI | 30.1.0, rilis GitHub `x86_64-unknown-linux-gnu` |
+| `@stellar/stellar-sdk` | 17.5.0 |
+| Rust | 1.100.1 |
+| Node | 22.24.0 |
+| RPC testnet | 30.0.1, Protocol 30 |
 
 ## Urutan sumber kebenaran
 
@@ -74,6 +83,7 @@ Disalin dari commit `d6062d6b9c151625dbe1d8adfca863cf76939b64`. File `LICENSE` r
 - Kode baru dari `update_current_contract` baru aktif setelah pemanggilan selesai.
 - Referensi kode dikelola dengan `env.executable_refs().set(&tag, &hash)` dan dipasang dengan `deploy_contract(ContractExecutable::ExternalRef(...), args)`.
 - Di JavaScript: `getContractInstance(id)`, lalu `getExternalRefWasmHash(ref)` jika jenisnya `contractExecutableExternalRef`.
+- Di JS SDK 17.5.0, `getContractInstance(id)` mengembalikan `executable.type` dan `executable.wasmHash.value` (`Uint8Array`). `wasmHash` adalah objek `Hash`, jadi `Buffer.from(wasmHash)` gagal.
 - `soroban-sdk` 30 menolak `cargo build` biasa untuk target Wasm.
 - Tidak ada paket npm `@stellar/stellar-cli`. `cargo install stellar-cli` butuh memori besar, jadi pakai rilis GitHub.
 
