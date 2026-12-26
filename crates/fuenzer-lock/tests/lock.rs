@@ -46,6 +46,19 @@ impl Consumer {
         fuenzer_lock::check_all(&env, &deps)
     }
 
+    /// Calls `a`, then checks `b` again before it would call `b`. Calling `a`
+    /// replaces the code of `b`.
+    pub fn call_a_then_b(
+        env: Env,
+        a: Address,
+        b: Address,
+        new_b: BytesN<32>,
+    ) -> Result<(), LockError> {
+        fuenzer_lock::check_all(&env, &vec![&env, a.clone(), b.clone()])?;
+        dependency::Client::new(&env, &a).upgrade_other(&b, &new_b);
+        fuenzer_lock::check(&env, &b)
+    }
+
     pub fn current_hash(env: Env, dep: Address) -> Result<BytesN<32>, LockError> {
         fuenzer_lock::current_hash(&env, &dep)
     }
@@ -324,6 +337,23 @@ fn check_all_fails_when_one_dependency_is_not_approved() {
             .try_check_all(&vec![&s.env, a.address.clone(), b.address.clone()]),
         Err(Ok(LockError::NotApproved))
     );
+}
+
+#[test]
+fn check_before_each_call_catches_a_change_made_by_the_previous_call() {
+    let s = setup();
+    let (a, b) = (s.deploy_approved(), s.deploy_approved());
+
+    // `a` leaves the code of `b` alone, so both checks pass.
+    s.consumer.call_a_then_b(&a.address, &b.address, &s.v1);
+
+    // `b` changes while `a` runs, after `check_all` accepted it.
+    assert_eq!(
+        s.consumer.try_call_a_then_b(&a.address, &b.address, &s.v2),
+        Err(Ok(LockError::CodeChanged))
+    );
+    // The failed call reverted, including the change to `b`.
+    s.consumer.check(&b.address);
 }
 
 // approve_next

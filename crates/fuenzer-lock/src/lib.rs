@@ -14,6 +14,8 @@
 //!   Don't call it again for the same address in the same function: the host
 //!   rejects a second `require_auth` in one invocation.
 //! - Make no other call between [`check`] and the call to the dependency.
+//! - If you call several dependencies, call [`check`] again right before each
+//!   one. See [`check_all`].
 //! - Propagate the error. Ignoring the result of [`check`] removes the
 //!   protection.
 #![no_std]
@@ -161,6 +163,22 @@ pub fn check(env: &Env, dep: &Address) -> Result<(), LockError> {
 ///
 /// Include indirect dependencies: only the addresses you list are checked. An
 /// empty list passes.
+///
+/// The result only holds until the next call to another contract. If you call
+/// several dependencies in a row, the first one can cause the code of the second
+/// to change before you reach it. Call [`check`] again right before each call:
+///
+/// ```ignore
+/// // Fail early, before doing any work.
+/// fuenzer_lock::check_all(&env, &vec![&env, a.clone(), b.clone()])?;
+///
+/// fuenzer_lock::check(&env, &a)?;
+/// AClient::new(&env, &a).deposit(&vault, &amount);
+///
+/// // Calling `a` may have changed `b`, so the first result is stale.
+/// fuenzer_lock::check(&env, &b)?;
+/// BClient::new(&env, &b).deposit(&vault, &amount);
+/// ```
 pub fn check_all(env: &Env, deps: &Vec<Address>) -> Result<(), LockError> {
     deps.iter().try_for_each(|dep| check(env, &dep))
 }

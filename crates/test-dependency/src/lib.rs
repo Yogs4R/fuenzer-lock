@@ -16,6 +16,11 @@ impl TestDependency {
             .update_current_contract(ContractExecutable::Wasm(hash));
     }
 
+    /// Replace the code of another contract that runs this fixture.
+    pub fn upgrade_other(env: Env, other: Address, hash: BytesN<32>) {
+        TestDependencyClient::new(&env, &other).upgrade(&hash);
+    }
+
     /// Point a Protocol 28 executable reference owned by this contract at `hash`.
     pub fn set_ref(env: Env, tag: String, hash: BytesN<32>) {
         env.executable_refs().set(&tag, &hash);

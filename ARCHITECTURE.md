@@ -80,6 +80,15 @@ Aturan:
 - `approve` dan `revoke` juga menghapus hash berikutnya yang tersisa.
 - Library menerbitkan event `LockApproved`, `LockNextApproved`, dan `LockRevoked`.
 - Kontrak pemakai tidak boleh memanggil `require_auth` lagi untuk admin yang sama di fungsi yang sama, karena host akan menolaknya.
+- Hasil `check_all` hanya berlaku sampai panggilan berikutnya ke kontrak lain. Jika beberapa dependensi dipanggil berurutan, panggil `check` lagi tepat sebelum setiap panggilan, karena A bisa memicu perubahan kode B:
+
+  ```rust
+  fuenzer_lock::check_all(&env, &vec![&env, a.clone(), b.clone()])?; // gagal lebih awal
+  fuenzer_lock::check(&env, &a)?;
+  AClient::new(&env, &a).deposit(&vault, &amount);
+  fuenzer_lock::check(&env, &b)?; // hasil pertama sudah tidak berlaku
+  BClient::new(&env, &b).deposit(&vault, &amount);
+  ```
 - `check_all` berhenti di kegagalan pertama. Batasi jumlah dependensi sesuai batas resource jaringan.
 - Perpanjang TTL saat `approve` dan `approve_next`. Data yang hilang harus menghasilkan penolakan, bukan izin.
 
