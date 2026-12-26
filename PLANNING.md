@@ -56,15 +56,22 @@ Bukti: [CI hijau](https://github.com/Yogs4R/fuenzer-lock/actions/runs/5198173841
 
 ## Fase 2: Kontrak demo (27 Des, malam)
 
-- [ ] strategy-honest dan strategy-evil
-- [ ] vault-plain dan vault-locked
-- [ ] Tes vault: jumlah nol atau negatif, saldo kurang, dan persetujuan oleh bukan admin
-- [ ] Tes skenario utama: vault biasa rugi, vault terkunci menolak
-- [ ] Tes `emergency_withdraw` hanya untuk saldo sendiri
-- [ ] demo-factory, dipecah jika melewati batas resource
-- [ ] Deploy ke testnet dan isi `deployments/testnet.json`
-- [ ] Tinjau keamanan semua kontrak dengan checklist `security.md` dari skill Stellar
-- [ ] `npm run demo` menjalankan skenario lengkap di testnet
+- [x] strategy-honest dan strategy-evil
+- [x] vault-plain dan vault-locked
+- [x] Tes vault: jumlah nol atau negatif, saldo kurang, dan persetujuan oleh bukan admin
+- [x] Tes skenario utama: vault biasa rugi, vault terkunci menolak
+- [x] Tes `emergency_withdraw` hanya untuk saldo sendiri
+- [x] demo-factory, dipecah jika melewati batas resource
+- [x] Deploy ke testnet dan isi `deployments/testnet.json`
+- [x] Tinjau keamanan semua kontrak dengan checklist `security.md` dari skill Stellar
+- [x] `npm run demo` menjalankan skenario lengkap di testnet
+
+Bukti:
+
+- [CI hijau](https://github.com/Yogs4R/fuenzer-lock/actions/runs/51982758021): 38 tes lulus (19 library, 19 kontrak demo), dan hash build CI sama dengan testnet
+- Factory: [`CC7LVVLL...`](https://stellar.expert/explorer/testnet/contract/CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK), dibuat di [`6fa7d2bc...`](https://stellar.expert/explorer/testnet/tx/6fa7d2bc8ac43b821fc12c7bfbe0b06c9eba2fd7ddd47133e9a5adef2c92a8cb)
+- `npm run demo`: [set demo dibuat](https://stellar.expert/explorer/testnet/tx/a99e6dace9bdd5de1f0d714397c516b350e40bad26a61b85151690596d203c00), [kode diganti](https://stellar.expert/explorer/testnet/tx/e7dd064e3d3fdb6f6ce3cda16415ab69358eafb6c5508ec5fa524db8d4cb5aba), [vault biasa rugi 50 XLM](https://stellar.expert/explorer/testnet/tx/ec988cb5ab18d93319a95b6b01755445ee74735c1b25e2ad76de3b06ef00a23a). Vault terkunci menolak dengan `CodeChanged` (7002) saat simulasi, jadi tidak ada link.
+- Tinjauan keamanan: `docs/SECURITY-REVIEW.md`
 
 **Selesai jika:** `npm run demo` mencetak link transaksi yang asli.
 **BERHENTI 2:** tunjukkan hasilnya dan tunggu persetujuan saya.
