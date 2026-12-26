@@ -1,4 +1,4 @@
-//! Test fixture only: anyone can replace its code. Never deploy it.
+//! Test fixture only: anyone can replace its code. Never use it for anything else.
 #![no_std]
 
 use soroban_sdk::{
