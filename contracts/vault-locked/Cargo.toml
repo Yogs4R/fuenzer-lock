@@ -1,0 +1,15 @@
+[package]
+name = "vault-locked"
+description = "Demo vault that checks its strategy with fuenzer-lock before every call."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+doctest = false
+
+[dependencies]
+fuenzer-lock = { workspace = true }
+soroban-sdk = { workspace = true }
