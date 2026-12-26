@@ -1,0 +1,106 @@
+# Rencana kerja: Fuenzer Lock
+
+Target submit: **29 Desember 2026, 18.00 WIB**. Deadline resmi: 30 Desember, 03.00 WIB.
+
+## Aturan untuk AI agent
+
+- Baca `AGENTS.md`, `PRD.md`, dan `ARCHITECTURE.md` sebelum mulai. Jika bertentangan dengan kenyataan, perbarui dokumennya dan beri tahu saya.
+- Kerjakan fase secara berurutan. Centang tugas di file ini, lalu commit dan push setiap tugas selesai.
+- **BERHENTI** hanya di tiga titik yang ditandai, atau jika ada hambatan yang butuh tindakan saya.
+- Jangan mencentang tugas yang belum dijalankan. Sertakan bukti: hasil tes, contract ID, atau hash transaksi.
+- Hanya testnet. Jangan pernah meminta secret key wallet asli atau menyimpan secret di repo.
+- Saya bekerja dari HP. Lapor singkat dalam bahasa Indonesia. Kode, README, dan website memakai bahasa Inggris.
+
+## Persiapan oleh saya
+
+- [ ] Repo publik `fuenzer-lock` dibuat dan terhubung ke AI agent
+- [ ] `AGENTS.md`, `PRD.md`, `ARCHITECTURE.md`, dan `PLANNING.md` ada di folder utama repo
+- [ ] Allowed domains berisi `*.stellar.org` dan `static.rust-lang.org`
+- [ ] Sudah menekan Register di halaman DoraHacks
+
+## Fase 0: Referensi dan bukti jaringan (27 Des, pagi)
+
+- [ ] Buat `.mcp.json` sesuai isi di `AGENTS.md`
+- [ ] Salin empat skill resmi yang disebut di `AGENTS.md` ke `.claude/skills/`, beserta lisensinya
+- [ ] Commit dan push keduanya. MCP aktif di sesi berikutnya
+- [ ] Catat versi SDK dan CLI yang benar-benar dipakai di `AGENTS.md`
+- [ ] Pasang Stellar CLI v30+ dari rilis resmi GitHub dan target `wasm32v1-none`
+- [ ] Build, danai, deploy, dan panggil kontrak hello-world di testnet
+- [ ] Baca hash kontrak itu lewat `@stellar/stellar-sdk`
+- [ ] Uji RPC dan Friendbot mengizinkan akses dari browser (CORS)
+
+**Selesai jika:** ada contract ID dan hash transaksi yang bisa dibuka.
+**BERHENTI 1:** laporkan hasilnya. Jika gagal, jangan lanjut ke fase berikutnya.
+
+## Fase 1: Library (27 Des, siang)
+
+- [ ] Struktur repo, lisensi MIT, dan CI dasar (format, lint, tes)
+- [ ] `approve`, `check`, `check_all`, `approve_next`, `revoke`, `current_hash`, dan `LockError`
+- [ ] Tes untuk keempat error dan tanda tangan admin
+- [ ] Tes kode diganti langsung, lalu disetujui ulang
+- [ ] Tes satu perubahan Protocol 28 terdeteksi di dua kontrak
+- [ ] Tes `check_all`: semua cocok, satu berubah, dan satu belum disetujui
+- [ ] Tes `approve_next`: sebelum upgrade, sesudah upgrade, kembali ke kode lama, dan upgrade yang tidak direncanakan
+
+**Selesai jika:** semua tes lulus di CI.
+
+## Fase 2: Kontrak demo (27 Des, malam)
+
+- [ ] strategy-honest dan strategy-evil
+- [ ] vault-plain dan vault-locked
+- [ ] Tes vault: jumlah nol atau negatif, saldo kurang, dan persetujuan oleh bukan admin
+- [ ] Tes skenario utama: vault biasa rugi, vault terkunci menolak
+- [ ] Tes `emergency_withdraw` hanya untuk saldo sendiri
+- [ ] demo-factory, dipecah jika melewati batas resource
+- [ ] Deploy ke testnet dan isi `deployments/testnet.json`
+- [ ] Tinjau keamanan semua kontrak dengan checklist `security.md` dari skill Stellar
+- [ ] `npm run demo` menjalankan skenario lengkap di testnet
+
+**Selesai jika:** `npm run demo` mencetak link transaksi yang asli.
+**BERHENTI 2:** tunjukkan hasilnya dan tunggu persetujuan saya.
+
+## Fase 3: CLI (28 Des, siang)
+
+- [ ] `packages/core` membaca hash, termasuk referensi Protocol 28
+- [ ] Perintah `hash`, `add`, `check`, dan `update`
+- [ ] Tes exit code 0, 1, dan 2, termasuk saat jaringan mati
+- [ ] Uji nyata: `add`, ganti kode strategi, lalu `check` menghasilkan 1
+
+**Selesai jika:** CLI bisa dijalankan dari clone baru dengan perintah di README.
+
+## Fase 4: Website (28 Des malam sampai 29 Des pagi)
+
+- [ ] Alur empat langkah, dirancang untuk layar HP lebih dulu
+- [ ] Akun sementara dan satu set kontrak per pengunjung
+- [ ] Status loading, error, dan tombol coba lagi
+- [ ] Rekaman hasil sebagai cadangan, diberi label jelas
+- [ ] Bagian "How to install" dan "Limits"
+- [ ] Rilis ke GitHub Pages dan uji alur penuh dari link publiknya
+
+**Selesai jika:** skenario selesai dari link publik tanpa wallet.
+
+## Fase 5: Siap submit (29 Des, siang)
+
+- [ ] README: masalah, pengguna, cara pasang, cara menjalankan, contract ID, hash transaksi, batasan, roadmap, perbandingan
+- [ ] Clone ke folder kosong, lalu ikuti README dari awal
+- [ ] Periksa tidak ada secret di riwayat git
+- [ ] Terjemahkan PRD dan ARCHITECTURE ke bahasa Inggris di `docs/`
+- [ ] Siapkan teks submission DoraHacks
+
+**BERHENTI 3:** saya mencoba website dari HP dan memeriksa README.
+
+- [ ] Saya submit di DoraHacks sebelum 18.00 WIB
+
+## Jika waktu kurang
+
+Buang dari atas ke bawah:
+
+1. Video, subdomain, dan contoh GitHub Action
+2. Skenario Protocol 28 di website (tesnya tetap ada)
+3. Perintah `update` di CLI
+4. `approve_next` di library, dipindah ke Roadmap README
+5. Satu set kontrak per pengunjung, diganti rekaman ditambah `npm run demo`
+
+Jangan dibuang: library beserta tesnya, `hash`, `add`, dan `check` di CLI, `npm run demo`, serta bagian batasan di README.
+
+Batas keras: jika Fase 2 belum selesai pada 28 Desember pukul 15.00 WIB, langsung terapkan nomor 1, 2, dan 5.
