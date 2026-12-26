@@ -36,7 +36,20 @@ jobs:
       # The tests import the compiled contracts, so the Wasm has to exist first.
       - name: Build contracts
         run: stellar contract build --locked
+      - name: Compare with the contracts on testnet
+        run: ./scripts/verify-hashes.sh
       - name: Lint
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - name: Test
         run: cargo test --workspace --locked
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
