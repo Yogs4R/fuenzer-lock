@@ -78,10 +78,17 @@ Bukti:
 
 ## Fase 3: CLI (28 Des, siang)
 
-- [ ] `packages/core` membaca hash, termasuk referensi Protocol 28
-- [ ] Perintah `hash`, `add`, `check`, dan `update`
-- [ ] Tes exit code 0, 1, dan 2, termasuk saat jaringan mati
-- [ ] Uji nyata: `add`, ganti kode strategi, lalu `check` menghasilkan 1
+- [x] `packages/core` membaca hash, termasuk referensi Protocol 28
+- [x] Perintah `hash`, `add`, `check`, dan `update`
+- [x] Tes exit code 0, 1, dan 2, termasuk saat jaringan mati
+- [x] Uji nyata: `add`, ganti kode strategi, lalu `check` menghasilkan 1
+
+Bukti:
+
+- [CI hijau](https://github.com/Yogs4R/fuenzer-lock/actions/runs/51987164508): 43 tes Rust dan 15 tes CLI lulus
+- `npm run test:testnet`: [kode strategi diganti](https://stellar.expert/explorer/testnet/tx/2dd36f8c13d4ed18112d0b9e84187a5f3bc8f2fc6aaa16aab3543dcd80756714), lalu `check` menghasilkan 1
+- Referensi Protocol 28 di [`CA6SDCNM...`](https://stellar.expert/explorer/testnet/contract/CA6SDCNMVSWJ3QDM67NQMAOM7Q4NCQL2LJKYLVG45OJMACEVE2WZAEOU): `hash` benar, dan setelah [referensi diubah](https://stellar.expert/explorer/testnet/tx/e34c4c950671b22fe0309c3cd346af0d17b45c8054248282c842bfc7415861ff) `check` menghasilkan 1
+- Clone baru: `npm ci`, `hash`, `add`, dan `check` berjalan sesuai README
 
 **Selesai jika:** CLI bisa dijalankan dari clone baru dengan perintah di README.
 
