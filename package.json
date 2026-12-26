@@ -6,10 +6,17 @@
   "engines": {
     "node": ">=22.12.0"
   },
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
+    "prepare": "npm run build",
+    "build": "tsc -b packages/core packages/cli",
+    "typecheck": "tsc -b packages/core packages/cli && tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test packages/cli/test/*.test.ts",
+    "test:testnet": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-cli-testnet.ts",
     "demo": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/demo.ts",
-    "deploy:testnet": "./scripts/deploy-testnet.sh",
-    "typecheck": "tsc"
+    "deploy:testnet": "./scripts/deploy-testnet.sh"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.5.0"

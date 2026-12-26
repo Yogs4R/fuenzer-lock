@@ -6,15 +6,13 @@
 // It creates two throwaway accounts funded by Friendbot. Their keys stay in
 // memory and are gone when the script ends.
 
-import { Keypair, Networks, contract, rpc } from "@stellar/stellar-sdk";
+import { Keypair, contract, rpc } from "@stellar/stellar-sdk";
 import deployment from "../deployments/testnet.json" with { type: "json" };
+import { EXPLORER, connect, hex, send, server, type Tx } from "./testnet.ts";
 
-const RPC_URL = "https://soroban-testnet.stellar.org";
-const EXPLORER = "https://stellar.expert/explorer/testnet";
 const XLM = 10_000_000n;
 const CODE_CHANGED = 7002;
 
-type Tx<T> = Promise<contract.AssembledTransaction<T>>;
 type Result = contract.Result<void>;
 
 interface DemoSet {
@@ -40,29 +38,6 @@ interface Token {
   balance(args: { id: string }): Tx<bigint>;
 }
 
-const server = new rpc.Server(RPC_URL);
-
-function connect<T>(contractId: string, signer: Keypair): Promise<contract.Client & T> {
-  return contract.Client.from<T>({
-    contractId,
-    rpcUrl: RPC_URL,
-    networkPassphrase: Networks.TESTNET,
-    publicKey: signer.publicKey(),
-    ...contract.basicNodeSigner(signer, Networks.TESTNET),
-  });
-}
-
-/** Sign, send, wait for the ledger, and print the link of the transaction. */
-async function send<T>(label: string, pending: Tx<T>): Promise<T> {
-  const sent = await (await pending).signAndSend();
-  const status = sent.getTransactionResponse?.status;
-  if (status !== rpc.Api.GetTransactionStatus.SUCCESS) {
-    throw new Error(`${label}: transaction ended as ${status}`);
-  }
-  console.log(`  ok  ${label}\n      ${EXPLORER}/tx/${sent.sendTransactionResponse?.hash}`);
-  return sent.result;
-}
-
 async function read(pending: Tx<bigint>): Promise<bigint> {
   return (await pending).result;
 }
@@ -71,7 +46,6 @@ function expect(condition: boolean, message: string): void {
   if (!condition) throw new Error(`Unexpected result: ${message}`);
 }
 
-const hex = (hash: string) => Uint8Array.from(Buffer.from(hash, "hex"));
 const xlm = (stroops: bigint) => `${Number(stroops) / Number(XLM)} XLM`;
 
 async function main(): Promise<void> {

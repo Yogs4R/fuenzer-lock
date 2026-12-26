@@ -1,0 +1,22 @@
+{
+  "name": "@fuenzer-lock/core",
+  "description": "Read the code hash of a Stellar smart contract. Works in Node.js and in browsers.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yogs4R/fuenzer-lock.git"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  }
+}
