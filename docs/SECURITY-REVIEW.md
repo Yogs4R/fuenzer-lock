@@ -1,8 +1,14 @@
 # Security review
 
-Self-review of the library and the demo contracts, using the checklist in
-`.claude/skills/stellar-smart-contracts/security.md`. Date: 2026-12-26. This is
-not an audit, and no third party has audited this code.
+Self-review of the library and the demo contracts, in two passes:
+
+1. The checklist in `.claude/skills/stellar-smart-contracts/security.md`.
+2. A focused review with the method of Cloudflare's
+   [security-audit-skill](https://github.com/cloudflare/security-audit-skill)
+   (commit `ff8913c`), done by one AI agent. The skill's full audit, with
+   separate reviewers and verifiers, was not run.
+
+Date: 2026-12-26. No third party has audited this code.
 
 ## Checklist
 
@@ -23,7 +29,21 @@ not an audit, and no third party has audited this code.
 | Emergency controls | `revoke_strategy` stops deposits and normal withdrawals. `emergency_withdraw` skips the check. |
 | Deployed Wasm matches the source | CI rebuilds the contracts and compares the hashes with `deployments/testnet.json`. There is no SEP-55 attestation. |
 
-## Fixed during the review
+## Findings of the second pass
+
+Each finding was reproduced with a test first. None can be detected by a contract
+on Stellar today, so the fix is documentation and the contract code is unchanged.
+
+| # | Severity | Finding | Test |
+|---|---|---|---|
+| 1 | High | An operator can install other code, forge a balance in storage, and restore the approved code. `check` passes, and the operator can withdraw new deposits. | `restoring_the_approved_code_hides_forged_data` |
+| 2 | Medium | `emergency_withdraw` runs unapproved code. If the user signs every authorization the simulation asks for, that code can take the rest of their wallet. | `emergency_withdraw_is_only_safe_with_a_reviewed_signature` |
+| 3 | Medium | A contract that uses `check` to authenticate its caller can be fooled: the caller switches to an approved hash while its old code still runs. | `check_does_not_authenticate_a_caller` |
+
+Also confirmed by a test: calling `require_auth` for the admin before `approve`
+in the same function fails, as documented.
+
+## Fixed during the first pass
 
 - `vault-locked.withdraw` read a token balance between the hash check and the
   strategy call. The check now comes immediately before the call.
@@ -32,6 +52,7 @@ not an audit, and no third party has audited this code.
 
 ## Accepted risks
 
+- The three findings above. They are listed as limits in the library docs.
 - Money a strategy already holds is at risk once its code changes. See the test
   `funds_deposited_before_the_change_are_still_at_risk`.
 - `emergency_withdraw` runs unapproved code. A malicious strategy can make it

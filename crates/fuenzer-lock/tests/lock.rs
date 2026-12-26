@@ -34,6 +34,16 @@ impl Consumer {
         fuenzer_lock::approve_next(&env, &Self::admin(&env), &dep, &next)
     }
 
+    /// Wrong on purpose: `approve` already asks for the admin's signature.
+    pub fn approve_with_extra_auth(
+        env: Env,
+        dep: Address,
+        expected: BytesN<32>,
+    ) -> Result<(), LockError> {
+        Self::admin(&env).require_auth();
+        fuenzer_lock::approve(&env, &Self::admin(&env), &dep, &expected)
+    }
+
     pub fn revoke(env: Env, dep: Address) {
         fuenzer_lock::revoke(&env, &Self::admin(&env), &dep)
     }
@@ -246,6 +256,30 @@ fn assert_admin_signed(s: &Setup, function: &str) {
         }
         other => panic!("unexpected authorization: {other:?}"),
     }
+}
+
+#[test]
+fn a_second_require_auth_for_the_admin_fails() {
+    let s = setup();
+    let dep = s.deploy();
+    assert!(s
+        .consumer
+        .try_approve_with_extra_auth(&dep.address, &s.v1)
+        .is_err());
+}
+
+// Limits
+
+/// `check` says which code a contract runs when you call it. It can't identify
+/// the contract that is calling you, which may have switched code just before.
+#[test]
+fn check_does_not_authenticate_a_caller() {
+    let s = setup();
+    let dep = s.deploy_approved();
+    dep.upgrade(&s.v2);
+
+    // v2 is not approved, but it is v2 that runs while this check passes.
+    dep.switch_and_get_checked(&s.consumer.address, &s.v1);
 }
 
 // Direct upgrade

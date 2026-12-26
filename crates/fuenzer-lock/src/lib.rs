@@ -16,8 +16,23 @@
 //! - Make no other call between [`check`] and the call to the dependency.
 //! - If you call several dependencies, call [`check`] again right before each
 //!   one. See [`check_all`].
+//! - Don't use [`check`] to authenticate the contract that called you. A caller
+//!   can switch its code to an approved hash just before the call, while its old
+//!   code keeps running.
 //! - Propagate the error. Ignoring the result of [`check`] removes the
 //!   protection.
+//!
+//! # Limits
+//!
+//! - The lock compares code, not data, and only at the moment of the call. Whoever
+//!   controls an upgradeable dependency can install other code, use it to rewrite
+//!   the dependency's storage, and restore the approved code. The hash matches
+//!   again and [`check`] passes. Prefer dependencies whose upgrades are
+//!   time-locked or controlled by a multisig, and watch for upgrades.
+//! - Funds a dependency already holds are at risk once its code changes.
+//! - If your contract has an exit that skips [`check`], it runs unapproved code
+//!   in a transaction the user signs. Tell users to refuse any extra call, such
+//!   as a token transfer, that the simulation asks them to authorize.
 #![no_std]
 
 use soroban_sdk::{
@@ -105,7 +120,8 @@ pub fn approve(
 /// Approve the next version of an already approved dependency, before it is
 /// deployed, so a planned upgrade doesn't interrupt your contract.
 ///
-/// The current version stays accepted until [`check`] sees the next one.
+/// The current version stays accepted until [`check`] sees the next one. To
+/// cancel a planned upgrade, call [`approve`] again with the current hash.
 pub fn approve_next(
     env: &Env,
     admin: &Address,

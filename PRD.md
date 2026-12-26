@@ -78,10 +78,12 @@ Token, fitur AI, backend, login, database, dukungan mainnet, dan perlindungan un
 
 1. Hanya melindungi kontrak yang memasangnya.
 2. **Dana yang sudah tersimpan di dependensi sebelum kodenya berubah tetap berisiko.** Fuenzer Lock menghentikan dana baru.
-3. Hash sama tidak menjamin perilaku sama, karena data dan pengaturan kontrak bisa berubah.
+3. Hash sama tidak menjamin perilaku sama, karena data dan pengaturan kontrak bisa berubah. Pemilik dependensi bisa memasang kode lain, memalsukan data, lalu mengembalikan kode yang disetujui, dan pemeriksaan tetap lolos.
 4. Dependensi tidak langsung hanya diperiksa jika didaftarkan ke `check_all`. Fuenzer Lock tidak menemukannya secara otomatis.
 5. Keamanannya bergantung pada kunci admin. Sarankan admin multisig.
-6. Belum diaudit.
+6. `emergency_withdraw` menjalankan kode yang belum disetujui. Pengguna harus menolak izin tambahan, misalnya transfer token, yang muncul di simulasi.
+7. `check` tidak bisa dipakai untuk memastikan identitas kontrak pemanggil.
+8. Belum diaudit pihak ketiga.
 
 ## Roadmap (ditulis di README, tidak dibangun sekarang)
 
