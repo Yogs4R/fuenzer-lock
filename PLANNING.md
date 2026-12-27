@@ -114,7 +114,7 @@ Bukti:
 ## Fase 5: Siap submit (29 Des, siang)
 
 - [x] README: masalah, pengguna, cara pasang, cara menjalankan, contract ID, hash transaksi, batasan, roadmap, perbandingan
-- [ ] Clone ke folder kosong, lalu ikuti README dari awal
+- [x] Clone ke folder kosong, lalu ikuti README dari awal (commit `9adb8fa`: CLI, `npm run demo`, 47 tes Rust, 15 tes CLI, build website; [CI hijau](https://github.com/Yogs4R/fuenzer-lock/actions/runs/52039591901))
 - [x] Periksa tidak ada secret di riwayat git
 - [x] Terjemahkan PRD dan ARCHITECTURE ke bahasa Inggris di `docs/`
 - [x] Siapkan teks submission DoraHacks
