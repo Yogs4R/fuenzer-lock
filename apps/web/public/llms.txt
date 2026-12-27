@@ -1,0 +1,64 @@
+# Fuenzer Lock
+
+> A Rust library and CLI for Stellar. Your contract refuses to pay another contract while its code is not the one you approved.
+
+An upgradeable contract can get new code at any time. Fuenzer Lock stores the hash of the code you reviewed and compares it with the running code in the same transaction as the payment. If they differ, the transaction is undone. It also follows the shared code references introduced in Protocol 28.
+
+Status: testnet demo, not audited. License: MIT. Author: Yogs4R.
+
+## Install the Rust library
+
+Needs soroban-sdk 30.
+
+```sh
+cargo add fuenzer-lock --git https://github.com/Yogs4R/fuenzer-lock
+```
+
+```rust
+// Once, with the admin address from your own storage:
+fuenzer_lock::approve(&env, &admin, &dep, &hash)?;
+
+// Right before every call:
+fuenzer_lock::check(&env, &dep)?;
+client.deposit(&vault, &amount);
+```
+
+Make no other call between `check` and the payment.
+
+## Install the command line tool
+
+Needs Node.js 22.12 or newer. It only reads from the network and never asks for a secret key.
+
+```sh
+git clone https://github.com/Yogs4R/fuenzer-lock.git
+cd fuenzer-lock
+npm ci
+npm install -g ./packages/cli
+```
+
+Then, in your own project:
+
+```sh
+fuenzer-lock add <name> <contract>
+fuenzer-lock check
+```
+
+`check` exits with 0 if every contract matches, 1 if one changed, and 2 if the network could not be read.
+
+## Limits
+
+- Money already inside the other contract is still at risk. Fuenzer Lock stops new payments, not a theft of what is already there.
+- A swap that is undone before you pay goes unnoticed. An owner can change the code, edit the records, and put the approved code back.
+- Contracts behind the other contract need their own approval. Only the addresses you list are checked.
+- Only contracts that use the library can refuse a payment. The command line tool can only warn.
+- No third party has audited it.
+
+## Documentation
+
+- [README](https://github.com/Yogs4R/fuenzer-lock/blob/main/README.md): installation, commands, errors, proof on testnet and all limits
+- [Architecture](https://github.com/Yogs4R/fuenzer-lock/blob/main/docs/ARCHITECTURE.md): how the contracts, library, tool and website work
+- [Security review](https://github.com/Yogs4R/fuenzer-lock/blob/main/docs/SECURITY-REVIEW.md): the project's own review, not a third-party audit
+- [Library source and rules for integrators](https://github.com/Yogs4R/fuenzer-lock/blob/main/crates/fuenzer-lock/src/lib.rs)
+- [Complete example vault](https://github.com/Yogs4R/fuenzer-lock/blob/main/contracts/vault-locked/src/lib.rs)
+- [Demo](https://lock.fuenzer.web.id/): runs the attack on Stellar testnet, no wallet needed
+- [Privacy](https://lock.fuenzer.web.id/privacy)

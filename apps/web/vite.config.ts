@@ -4,5 +4,9 @@ import { defineConfig } from "vite";
 // address, build with BASE_PATH=/fuenzer-lock/
 export default defineConfig({
   base: process.env.BASE_PATH ?? "/",
-  build: { target: "es2022" },
+  build: {
+    target: "es2022",
+    // GitHub Pages serves privacy.html at /privacy.
+    rolldownOptions: { input: ["index.html", "privacy.html"] },
+  },
 });

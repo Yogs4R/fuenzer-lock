@@ -1,6 +1,3 @@
-import "@fontsource-variable/schibsted-grotesk/wght.css";
-import "@fontsource-variable/martian-mono/standard.css";
-import "./style.css";
 import { setUpControls } from "./controls.ts";
 import type { View } from "./demo.ts";
 import { setUpGitHubButton } from "./github.ts";

@@ -43,7 +43,7 @@ On wide screens "How it works" sits under the transactions text and "What it can
 
 | Section | Content |
 |---|---|
-| Navbar | Name, Demo, How it works, Install, FAQ, GitHub button. On a phone, from the right: a hamburger icon, then the GitHub button. The menu opens over the demo without moving it. No hamburger on desktop |
+| Navbar | Logo and name, Demo, How it works, Install, FAQ, GitHub button. On a phone, from the right: a hamburger icon, then the GitHub button. The menu opens over the demo without moving it. No hamburger on desktop |
 | Demo (`#demo`) | Left: headline, intro, hash grid, approved hash. Right: one panel with "Plain vault" and "Locked vault", then the button |
 | Transactions | "Every step is a real transaction", list with explorer links. Steps that have not happened say "not yet" |
 | Shared code (`#shared`) | The Protocol 28 demo: two contracts, one change, both payments refused |
@@ -52,7 +52,7 @@ On wide screens "How it works" sits under the transactions text and "What it can
 | What it can't do | Three limits, always visible, never hidden in the FAQ |
 | Questions (`#faq`) | Five questions in native `<details>` |
 | Closing call | Dark background, joined with the footer. "Know when the code you pay has changed." with "Add it to your contract" and "Run the demo" |
-| Footer | Made by Yogs4R (https://github.com/Yogs4R), MIT license, not audited, Docs, Security review, Report, GitHub. Centered on a phone |
+| Footer | Made by Yogs4R (https://github.com/Yogs4R), MIT license, not audited, Docs, Security review, Report, Privacy, GitHub. Centered on a phone |
 
 Every install command must be run from a clean folder before release. If a command differs from the mockup, the page follows the real command.
 
@@ -65,6 +65,14 @@ Every install command must be run from a clean folder before release. If a comma
 - The API allows 60 requests an hour per visitor address. Cache the count in `sessionStorage` for 10 minutes.
 - If the request fails, hide the count and keep the button. Never show an invented number.
 - The whole button links to the repository.
+
+## Logo
+
+The shield with the hash grid, used for the favicon, the navbar (28 px) and the preview image (`apps/web/public/og.png`, 1200 x 630). The favicon has a white tile behind it so it stays visible in dark browser tabs. Don't redraw or recolor it.
+
+## Privacy page
+
+`/privacy` uses the same header and footer with one text column, 680 px at most. It has no JavaScript.
 
 ## Flow
 
@@ -101,4 +109,4 @@ Every amount, hash and link comes from the network. The refusal has no transacti
 
 ## Avoid
 
-Any company logo except the GitHub mark, invented numbers or testimonials, gradients, glass effects, dark crypto look, icon card grids, emoji, badges above the headline, 3D padlocks, slogans.
+Any company logo except the GitHub mark and our own, invented numbers or testimonials, gradients, glass effects, dark crypto look, icon card grids, emoji, badges above the headline, 3D padlocks, slogans.

@@ -3,38 +3,65 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Fuenzer Lock: when the code changes, the money stops</title>
+    <title>Fuenzer Lock | Smart Contract Dependency Guard</title>
     <meta
       name="description"
-      content="A Stellar contract library and CLI that refuses to pay another contract while its code is not the one you approved. Try the attack on testnet, no wallet needed."
+      content="A Rust library and CLI for Stellar. Your contract refuses to pay another contract while its code is not the one you approved."
     />
     <meta name="theme-color" content="#F7F8F8" />
     <link rel="canonical" href="https://lock.fuenzer.web.id/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lock.fuenzer.web.id/" />
     <meta property="og:site_name" content="Fuenzer Lock" />
-    <meta property="og:title" content="When the code changes, the money stops." />
+    <meta property="og:title" content="Fuenzer Lock | Smart Contract Dependency Guard" />
     <meta
       property="og:description"
-      content="A Stellar contract library that refuses to pay another contract while its code is not the one you approved."
+      content="A Rust library and CLI for Stellar. Your contract refuses to pay another contract while its code is not the one you approved."
     />
     <meta property="og:image" content="https://lock.fuenzer.web.id/og.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="A 64-character code hash with 59 characters turned red, next to the words: When the code changes, the money stops."
+      content="A 64-character code hash with 59 characters turned red, below the words: When the code changes, the money stops."
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fuenzer Lock | Smart Contract Dependency Guard" />
+    <meta
+      name="twitter:description"
+      content="A Rust library and CLI for Stellar. Your contract refuses to pay another contract while its code is not the one you approved."
+    />
+    <meta name="twitter:image" content="https://lock.fuenzer.web.id/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Fuenzer Lock",
+        "description": "A Rust library and CLI for Stellar. Your contract refuses to pay another contract while its code is not the one you approved.",
+        "url": "https://lock.fuenzer.web.id/",
+        "image": "https://lock.fuenzer.web.id/og.png",
+        "codeRepository": "https://github.com/Yogs4R/fuenzer-lock",
+        "programmingLanguage": ["Rust", "TypeScript"],
+        "license": "https://spdx.org/licenses/MIT.html",
+        "author": {
+          "@type": "Person",
+          "name": "Yogs4R",
+          "url": "https://github.com/Yogs4R"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
     <a class="skip" href="#demo">Skip to the demo</a>
     <header class="navbar">
-      <a class="name" href="#demo">Fuenzer Lock</a>
+      <a class="name" href="#demo"
+        ><img src="/logo.png" alt="" width="28" height="28" />Fuenzer Lock</a
+      >
       <nav id="menu" aria-label="Sections">
         <a href="#demo">Demo</a>
         <a href="#how">How it works</a>
@@ -345,6 +372,7 @@ npm install -g ./packages/cli</code></pre>
             >Security review</a
           >
           <a href="https://github.com/Yogs4R/fuenzer-lock/issues">Report</a>
+          <a href="privacy">Privacy</a>
           <a href="https://github.com/Yogs4R/fuenzer-lock">GitHub</a>
         </nav>
       </div>

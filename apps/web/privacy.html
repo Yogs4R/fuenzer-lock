@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy | Fuenzer Lock</title>
+    <meta
+      name="description"
+      content="What the Fuenzer Lock website stores in your browser and which services it contacts. No cookies, no analytics."
+    />
+    <meta name="theme-color" content="#F7F8F8" />
+    <link rel="canonical" href="https://lock.fuenzer.web.id/privacy" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a class="name" href="./"
+        ><img src="/logo.png" alt="" width="28" height="28" />Fuenzer Lock</a
+      >
+      <a class="back" href="./">Back to the demo</a>
+    </header>
+
+    <main class="prose">
+      <h1>Privacy</h1>
+      <p>
+        This website has no cookies, no analytics, no ads and no sign-in. It never asks for your
+        wallet. Last updated on December 27, 2026.
+      </p>
+
+      <h2>What stays in your browser</h2>
+      <p>The site uses your browser's session storage, which is cleared when you close the tab:</p>
+      <ul>
+        <li>
+          The throwaway testnet accounts the demo creates, including their secret keys, and your
+          progress. The keys are never sent anywhere. They hold test money with no value.
+        </li>
+        <li>The number of GitHub stars, reused for 10 minutes.</li>
+      </ul>
+
+      <h2>Which services your browser contacts</h2>
+      <p>Like any website you visit, each of them can see your IP address.</p>
+      <ul>
+        <li>
+          <strong>GitHub Pages</strong> hosts this site. GitHub logs visitors' IP addresses for
+          security. See the
+          <a
+            href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+            >GitHub privacy statement</a
+          >.
+        </li>
+        <li><strong>The GitHub API</strong> returns the number of stars when the page opens.</li>
+        <li>
+          <strong>The Stellar testnet server</strong> (soroban-testnet.stellar.org) reads the code
+          of the demo contracts and receives your demo transactions.
+        </li>
+        <li>
+          <strong>Friendbot</strong> (friendbot.stellar.org) gives the throwaway accounts test money
+          when you start a demo. It receives their public addresses.
+        </li>
+      </ul>
+      <p>The fonts are part of this site, so no font service is contacted.</p>
+
+      <h2>Testnet transactions are public</h2>
+      <p>
+        Every step of the demo is a real transaction on Stellar testnet. Anyone can see it, and this
+        site can't delete it. It contains the throwaway accounts, not your name or your wallet.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        <a href="https://github.com/Yogs4R/fuenzer-lock/issues">Ask on GitHub</a>. Issues are
+        public, so leave out personal details. The
+        <a href="https://github.com/Yogs4R/fuenzer-lock/tree/main/apps/web">code of this site</a> is
+        public too.
+      </p>
+    </main>
+
+    <footer class="footer dark">
+      <div>
+        <p>Made by <a href="https://github.com/Yogs4R">Yogs4R</a>. MIT license. Not audited.</p>
+        <nav aria-label="Project">
+          <a href="https://github.com/Yogs4R/fuenzer-lock#readme">Docs</a>
+          <a href="https://github.com/Yogs4R/fuenzer-lock/blob/main/docs/SECURITY-REVIEW.md"
+            >Security review</a
+          >
+          <a href="https://github.com/Yogs4R/fuenzer-lock/issues">Report</a>
+          <a href="privacy" aria-current="page">Privacy</a>
+          <a href="https://github.com/Yogs4R/fuenzer-lock">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
