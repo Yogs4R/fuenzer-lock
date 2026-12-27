@@ -1,5 +1,6 @@
 {
   "name": "@fuenzer-lock/core",
+  "private": true,
   "description": "Read the code hash of a Stellar smart contract. Works in Node.js and in browsers.",
   "version": "0.1.0",
   "license": "MIT",

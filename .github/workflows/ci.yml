@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call: # release.yml
 
 permissions:
   contents: read
@@ -56,6 +57,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build -w @fuenzer-lock/web
+      - run: ./scripts/test-package.sh
 
   # Runs once Settings > Pages > Source is "GitHub Actions".
   deploy:

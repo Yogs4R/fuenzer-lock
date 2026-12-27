@@ -5,6 +5,10 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+keywords = ["stellar", "soroban", "smart-contracts", "security"]
+categories = ["no-std", "cryptography::cryptocurrencies"]
+# The tests need the contracts of this repository.
+exclude = ["tests", "test_snapshots"]
 
 [lib]
 doctest = false

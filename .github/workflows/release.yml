@@ -1,0 +1,125 @@
+name: Release
+
+# Push a tag like v0.1.0, or create a release with a new tag on GitHub. See
+# docs/RELEASING.md.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.ref_name }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check the tag, the versions and the branch
+        id: version
+        run: |
+          version="${TAG#v}"
+          npm_version="$(jq -r .version packages/cli/package.json)"
+          crate_version="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "fuenzer-lock") | .version')"
+          if [ "$version" != "$npm_version" ] || [ "$version" != "$crate_version" ]; then
+            echo "::error::Tag $TAG, packages/cli/package.json $npm_version and Cargo.toml $crate_version must be the same version"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$TAG is not on main"
+            exit 1
+          fi
+          case "$version" in *-*) prerelease=true ;; *) prerelease=false ;; esac
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+
+  ci:
+    needs: verify
+    uses: ./.github/workflows/ci.yml
+    # A called workflow can't ask for more than its caller has. Only the deploy
+    # job uses the last two, and it doesn't run for tags.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+  npm:
+    needs: [verify, ci]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm provenance
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      DIST_TAG: ${{ needs.verify.outputs.prerelease == 'true' && 'next' || 'latest' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      # Builds run without the token, and only the finished package is published.
+      - run: npm ci && npm pack -w fuenzer-lock
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::warning::NPM_TOKEN is not set, so nothing is published to npm"
+          elif npm view "fuenzer-lock@$VERSION" version >/dev/null 2>&1; then
+            echo "fuenzer-lock $VERSION is already on npm"
+          else
+            npm publish "./fuenzer-lock-$VERSION.tgz" --provenance --access public --tag "$DIST_TAG"
+          fi
+
+  crates:
+    needs: [verify, ci]
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo package -p fuenzer-lock --locked
+      - name: Publish to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          if [ -z "$CARGO_REGISTRY_TOKEN" ]; then
+            echo "::warning::CARGO_REGISTRY_TOKEN is not set, so nothing is published to crates.io"
+          elif curl -fsS https://index.crates.io/fu/en/fuenzer-lock 2>/dev/null | jq -e --arg v "$VERSION" -s 'any(.vers == $v)' >/dev/null; then
+            echo "fuenzer-lock $VERSION is already on crates.io"
+          else
+            cargo publish -p fuenzer-lock --locked --no-verify
+          fi
+
+  github-release:
+    needs: [verify, npm, crates]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PRERELEASE: ${{ needs.verify.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Create the release, or fill in the one made on the website
+        run: |
+          ./scripts/release-notes.sh "$TAG" > "$RUNNER_TEMP/notes.md"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --prerelease="$PRERELEASE"
+          else
+            gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --prerelease="$PRERELEASE"
+          fi

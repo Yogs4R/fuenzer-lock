@@ -6,7 +6,8 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Yogs4R/fuenzer-lock.git"
+    "url": "git+https://github.com/Yogs4R/fuenzer-lock.git",
+    "directory": "packages/cli"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -16,10 +17,25 @@
   },
   "files": [
     "bin",
-    "dist"
+    "dist/main.js"
   ],
   "dependencies": {
-    "@fuenzer-lock/core": "0.1.0",
     "@stellar/stellar-sdk": "17.5.0"
+  },
+  "author": "Yogs4R",
+  "homepage": "https://github.com/Yogs4R/fuenzer-lock#readme",
+  "keywords": [
+    "stellar",
+    "soroban",
+    "smart-contracts",
+    "security",
+    "cli"
+  ],
+  "scripts": {
+    "prepack": "tsc -b && rolldown src/main.ts --file dist/main.js --format esm --platform node --external @stellar/stellar-sdk"
+  },
+  "devDependencies": {
+    "@fuenzer-lock/core": "0.1.0",
+    "rolldown": "1.6.0"
   }
 }
