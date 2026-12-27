@@ -26,6 +26,7 @@ coverage/
 
 # Installed locally, not part of this repository
 .claude/skills/security-audit/
+.claude/skills/impeccable/
 
 # Editor and OS
 .DS_Store
