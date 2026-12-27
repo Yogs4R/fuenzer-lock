@@ -55,7 +55,9 @@ export function setUpReveal(): void {
         moves.get(target)!(target as HTMLElement);
       }
     },
-    { rootMargin: "0px 0px -10% 0px" },
+    // Less than the footer's height, or the last part of the page would never show
+    // on a tall screen.
+    { rootMargin: "0px 0px -40px 0px" },
   );
   for (const [selector, move] of MOVES) {
     for (const group of document.querySelectorAll(selector)) {
