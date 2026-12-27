@@ -62,37 +62,38 @@
 
     <main>
       <section id="demo" class="demo" aria-labelledby="headline">
-        <div class="demo-copy">
+        <div>
           <h1 id="headline">When the code changes, the money stops.</h1>
-          <p>
+          <p class="intro">
             Your contract pays another contract. Its owner can replace the code at any time. Fuenzer
             Lock refuses to pay while the code is not the one you approved.
           </p>
-        </div>
-
-        <div class="demo-state">
           <div class="code-heading">
-            <h2>Code of the other contract</h2>
+            <h2>Code running now</h2>
             <p id="code-status" class="code-status" aria-hidden="true"></p>
           </div>
           <div id="hash" class="hash" role="img" aria-label="Code hash, loading"></div>
+          <p class="approved"><span>Approved code</span><span id="approved-hash"></span></p>
+        </div>
+        <div>
           <div class="vaults">
             <section class="vault" id="plain" aria-labelledby="plain-name">
               <h2 id="plain-name">Plain vault</h2>
+              <p class="vault-kind">No check</p>
               <div class="squares" role="img"></div>
-              <p class="held"></p>
-              <p class="outcome"></p>
+              <p class="amount"></p>
+              <p class="amount-label"></p>
+              <p class="explanation"></p>
             </section>
             <section class="vault" id="locked" aria-labelledby="locked-name">
-              <h2 id="locked-name">With Fuenzer Lock</h2>
+              <h2 id="locked-name">Locked vault</h2>
+              <p class="vault-kind">Fuenzer Lock</p>
               <div class="squares" role="img"></div>
-              <p class="held"></p>
-              <p class="outcome"></p>
+              <p class="amount"></p>
+              <p class="amount-label"></p>
+              <p class="explanation"></p>
             </section>
           </div>
-        </div>
-
-        <div class="demo-action">
           <p class="recorded-label" role="status" hidden></p>
           <button class="button next" type="button" aria-disabled="true">
             Reading the code from testnet...
@@ -106,26 +107,43 @@
         </div>
       </section>
 
-      <section class="section" id="transactions" aria-labelledby="transactions-title">
-        <div>
-          <h2 id="transactions-title">Every step is a real transaction</h2>
-          <p>
-            The demo runs on the Stellar testnet with accounts made for this visit. Open any
-            transaction in the explorer and check it yourself.
-          </p>
-        </div>
-        <div>
-          <p id="transactions-recorded" class="recorded-label" hidden>
-            These transactions are from the recorded run.
-          </p>
-          <p id="transactions-empty" class="empty">
-            Nothing yet. Each transaction appears here once testnet confirms it.
-          </p>
-          <ul id="transactions-list" class="transactions"></ul>
-        </div>
-      </section>
+      <div class="section pair">
+        <section aria-labelledby="transactions-title">
+          <div id="transactions">
+            <h2 id="transactions-title">Every step is a real transaction</h2>
+            <p>
+              The demo creates its own accounts and contracts on Stellar testnet. Open any link to
+              check it yourself. A refused payment is never sent, so it has no link.
+            </p>
+          </div>
+          <div>
+            <p id="transactions-recorded" class="recorded-label" hidden>
+              These transactions are from the recorded run.
+            </p>
+            <ul id="transactions-list" class="transactions"></ul>
+          </div>
+        </section>
+        <section class="second" id="how" aria-labelledby="how-title">
+          <div>
+            <h2 id="how-title">How it works</h2>
+            <p>A contract's hash identifies its code. Different code has a different hash.</p>
+          </div>
+          <dl class="steps">
+            <dt>Approve</dt>
+            <dd>You review the contract you depend on, then store the hash of its code.</dd>
+            <dt>Check</dt>
+            <dd>
+              Before every payment, your contract compares that hash with the code running now.
+            </dd>
+            <dt>Refuse</dt>
+            <dd>
+              Different code? The whole transaction is cancelled and the money stays where it was.
+            </dd>
+          </dl>
+        </section>
+      </div>
 
-      <section class="section" id="shared" aria-labelledby="shared-title">
+      <section class="section shared" id="shared" aria-labelledby="shared-title">
         <div>
           <h2 id="shared-title">One change can replace the code of many contracts</h2>
           <p>
@@ -134,15 +152,15 @@
             contract really runs.
           </p>
           <div class="shared-action">
-          <p class="recorded-label" role="status" hidden></p>
-          <button class="button next" type="button" aria-disabled="true">
-            Reading the code from testnet...
-          </button>
-          <p class="note"><span class="step"></span>Testnet, no real money.</p>
-          <p class="problem" role="alert" hidden></p>
-          <button class="button secondary see-recorded" type="button" hidden>
-            See a recorded run
-          </button>
+            <p class="recorded-label" role="status" hidden></p>
+            <button class="button next" type="button" aria-disabled="true">
+              Reading the code from testnet...
+            </button>
+            <p class="note"><span class="step"></span>Testnet, no real money.</p>
+            <p class="problem" role="alert" hidden></p>
+            <button class="button secondary see-recorded" type="button" hidden>
+              See a recorded run
+            </button>
           </div>
         </div>
         <div>
@@ -162,176 +180,174 @@
             <div class="hash" role="img" aria-label="Code hash, loading"></div>
             <p class="outcome"></p>
           </section>
-          <ul id="shared-transactions" class="transactions"></ul>
         </div>
+        <ul id="shared-transactions" class="transactions"></ul>
       </section>
 
-      <section class="section" id="how" aria-labelledby="how-title">
-        <div>
-          <h2 id="how-title">How it works</h2>
-          <p>
-            Every Stellar contract has a hash that identifies its code. Different code has a
-            different hash.
-          </p>
-        </div>
-        <ol class="steps">
-          <li>
-            <h3>Approve</h3>
+      <div class="section pair">
+        <section aria-labelledby="install-title">
+          <div id="install">
+            <h2 id="install-title">Install</h2>
             <p>
-              You review the other contract's code and approve its hash. Your contract stores that
-              hash. Only your admin can change it.
-            </p>
-          </li>
-          <li>
-            <h3>Check</h3>
-            <p>
-              Right before it pays, your contract reads the hash the other contract runs now and
-              compares the two. This happens inside the same transaction.
-            </p>
-          </li>
-          <li>
-            <h3>Refuse</h3>
-            <p>
-              If the hashes differ, the call fails and the whole transaction is undone. The payment
-              never leaves the wallet.
-            </p>
-          </li>
-        </ol>
-      </section>
-
-      <section class="section" id="install" aria-labelledby="install-title">
-        <div>
-          <h2 id="install-title">Install</h2>
-          <p>
-            The library refuses the payment. The command line tool warns you earlier, in your
-            terminal or in CI.
-          </p>
-        </div>
-        <div>
-          <div class="tabs" role="tablist" aria-labelledby="install-title" hidden>
-            <button type="button" role="tab" id="tab-library" aria-controls="panel-library">
-              Rust library
-            </button>
-            <button type="button" role="tab" id="tab-cli" aria-controls="panel-cli">
-              Command line
-            </button>
-          </div>
-          <div role="tabpanel" id="panel-library" aria-labelledby="tab-library">
-            <p>In your contract's folder, with soroban-sdk 30:</p>
-            <div class="snippet"><pre tabindex="0"><code>cargo add fuenzer-lock --git https://github.com/Yogs4R/fuenzer-lock</code></pre></div>
-            <p>Let your admin approve the hash they reviewed:</p>
-            <div class="snippet"><pre tabindex="0"><code>pub fn approve_strategy(env: Env, expected: BytesN&lt;32&gt;) -&gt; Result&lt;(), LockError&gt; {
-    // Read the admin from storage. Never take it from the caller.
-    fuenzer_lock::approve(&amp;env, &amp;admin(&amp;env), &amp;strategy(&amp;env), &amp;expected)
-}</code></pre></div>
-            <p>Check right before the call, with nothing in between:</p>
-            <div class="snippet"><pre tabindex="0"><code>fuenzer_lock::check(&amp;env, &amp;strategy)?;
-StrategyClient::new(&amp;env, &amp;strategy).deposit(&amp;vault, &amp;amount);</code></pre></div>
-            <p>
-              <a href="https://github.com/Yogs4R/fuenzer-lock/blob/main/contracts/vault-locked/src/lib.rs">See a complete vault</a>
+              The library checks payments while your contract runs. The command line tool tells you
+              about changes before you ship.
             </p>
           </div>
-          <div role="tabpanel" id="panel-cli" aria-labelledby="tab-cli">
-            <p>Needs Node.js 22.12 or newer:</p>
-            <div class="snippet"><pre tabindex="0"><code>git clone https://github.com/Yogs4R/fuenzer-lock.git
+          <div>
+            <div class="tabs" role="tablist" aria-labelledby="install-title" hidden>
+              <button type="button" role="tab" id="tab-library" aria-controls="panel-library">
+                Rust library
+              </button>
+              <button type="button" role="tab" id="tab-cli" aria-controls="panel-cli">
+                Command line
+              </button>
+            </div>
+            <div role="tabpanel" id="panel-library" aria-labelledby="tab-library">
+              <div class="snippet">
+                <h3>Add the library</h3>
+                <pre><code>cargo add fuenzer-lock --git https://github.com/Yogs4R/fuenzer-lock</code></pre>
+              </div>
+              <div class="snippet">
+                <h3>Approve the code once</h3>
+                <pre><code>// admin comes from your own storage
+fuenzer_lock::approve(&amp;env, &amp;admin, &amp;dep, &amp;hash)?;</code></pre>
+              </div>
+              <div class="snippet">
+                <h3>Check before every call</h3>
+                <pre><code>fuenzer_lock::check(&amp;env, &amp;dep)?;
+client.deposit(&amp;vault, &amp;amount);</code></pre>
+              </div>
+              <p>
+                Needs soroban-sdk 30.
+                <a
+                  href="https://github.com/Yogs4R/fuenzer-lock/blob/main/contracts/vault-locked/src/lib.rs"
+                  >See a complete vault</a
+                >
+              </p>
+            </div>
+            <div role="tabpanel" id="panel-cli" aria-labelledby="tab-cli">
+              <div class="snippet">
+                <h3>Get the tool</h3>
+                <pre><code>git clone https://github.com/Yogs4R/fuenzer-lock.git
 cd fuenzer-lock
 npm ci
-npm install -g ./packages/cli</code></pre></div>
-            <p>In your own project, record a contract you depend on:</p>
-            <div class="snippet"><pre tabindex="0"><code>fuenzer-lock add factory CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK</code></pre></div>
-            <p>Then check it, for example in CI:</p>
-            <div class="snippet"><pre tabindex="0"><code>fuenzer-lock check</code></pre></div>
+npm install -g ./packages/cli</code></pre>
+              </div>
+              <div class="snippet">
+                <h3>Record a contract, in your own project</h3>
+                <pre><code>fuenzer-lock add factory CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK</code></pre>
+              </div>
+              <div class="snippet">
+                <h3>Check it, for example in CI</h3>
+                <pre><code>fuenzer-lock check</code></pre>
+              </div>
+              <p>
+                Needs Node.js 22.12 or newer. The exit code is 0 if every contract matches, 1 if one
+                changed, and 2 if the network could not be read.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="second" id="limits" aria-labelledby="limits-title">
+          <div>
+            <h2 id="limits-title">What it can't do</h2>
             <p>
-              The exit code is 0 if every contract matches, 1 if one changed, and 2 if the network
-              could not be read.
+              <a href="https://github.com/Yogs4R/fuenzer-lock/blob/main/docs/SECURITY-REVIEW.md"
+                >Read the security review</a
+              >
             </p>
           </div>
-        </div>
-      </section>
-
-      <section class="section" id="limits" aria-labelledby="limits-title">
-        <div>
-          <h2 id="limits-title">What it can't do</h2>
-          <p><a href="https://github.com/Yogs4R/fuenzer-lock/blob/main/docs/SECURITY-REVIEW.md">Read the security review</a></p>
-        </div>
-        <ul class="limits">
-          <li>
-            <strong>Money already inside the other contract is still at risk.</strong> Fuenzer Lock
-            stops new payments, not a theft of what is already there.
-          </li>
-          <li>
-            <strong>A swap that is undone before you pay goes unnoticed.</strong> An owner can
-            change the code, edit the records, and put the approved code back.
-          </li>
-          <li>
-            <strong>Contracts behind the other contract need their own approval.</strong> Only the
-            addresses you list are checked.
-          </li>
-        </ul>
-      </section>
+          <ul class="limits">
+            <li>
+              <strong>Money already inside the other contract is still at risk.</strong> Fuenzer
+              Lock stops new payments, not a theft of what is already there.
+            </li>
+            <li>
+              <strong>A swap that is undone before you pay goes unnoticed.</strong> An owner can
+              change the code, edit the records, and put the approved code back.
+            </li>
+            <li>
+              <strong>Contracts behind the other contract need their own approval.</strong> Only the
+              addresses you list are checked.
+            </li>
+          </ul>
+        </section>
+      </div>
 
       <section class="section" id="faq" aria-labelledby="faq-title">
-        <div><h2 id="faq-title">Questions</h2></div>
+        <div>
+          <h2 id="faq-title">Questions</h2>
+          <p>
+            Something else?
+            <a href="https://github.com/Yogs4R/fuenzer-lock/issues">Ask on GitHub</a>
+          </p>
+        </div>
         <div class="questions">
           <details>
-            <summary>What if the other contract ships a good update?</summary>
+            <summary>Do I have to change my contract?</summary>
             <p>
-              Payments stop until your admin approves the new hash. If you know about the update in
-              advance, approve the next hash early and your contract switches over without a pause.
+              Yes. Your contract has to approve the code and check it before it pays. If you can't
+              change your contract, the command line tool can still warn you, but it can't stop a
+              payment.
             </p>
           </details>
           <details>
-            <summary>Do I need the library and the command line tool?</summary>
+            <summary>What if the other team ships a normal upgrade?</summary>
             <p>
-              The library is the part that refuses. The command line tool only warns you, because
-              code can still change after it looks. It is useful on its own if you can't change your
-              contract.
+              Payments stop until your admin approves the new hash. If you know the new version in
+              advance, approve its hash early and payments continue without a pause.
             </p>
           </details>
           <details>
-            <summary>Can users withdraw after the code changes?</summary>
+            <summary>Why not check the code once, before launch?</summary>
             <p>
-              That is your contract's decision. The demo vault stops normal withdrawals and offers an
-              emergency exit that skips the check. That exit runs code nobody approved, so users
-              should refuse any extra transfer it asks them to sign.
+              Because the owner can replace it later, even right after you looked. The library
+              checks in the same transaction as the payment.
             </p>
           </details>
           <details>
-            <summary>Has it been audited?</summary>
+            <summary>Does it catch upgrades through a shared reference?</summary>
             <p>
-              No third party has audited it. An AI-assisted self-review found three limits that
-              contracts on Stellar can't detect today. They are documented, and each has a test.
+              Yes. It follows the reference to the code that runs. The
+              <a href="#shared">second demo</a> shows one change that affects two contracts.
             </p>
           </details>
           <details>
-            <summary>Is the demo safe to run?</summary>
+            <summary>Can I use it with real money?</summary>
             <p>
-              Yes. It needs no wallet and uses testnet money that has no value. The keys are made in
-              your browser and stay in this tab.
+              Not yet. No third party has audited it, and it has only run on testnet. Our own
+              <a href="https://github.com/Yogs4R/fuenzer-lock/blob/main/docs/SECURITY-REVIEW.md"
+                >security review</a
+              >
+              lists what it can't detect.
             </p>
           </details>
         </div>
       </section>
 
-      <section class="closing" aria-labelledby="closing-title">
-        <h2 id="closing-title">Know when the code you pay has changed.</h2>
-        <div class="closing-actions">
-          <a class="button" href="#install">Add it to your contract</a>
-          <a class="button secondary" href="#demo">Run the demo</a>
+      <section class="closing dark" aria-labelledby="closing-title">
+        <div>
+          <h2 id="closing-title">Know when the code you pay has changed.</h2>
+          <div class="closing-actions">
+            <a class="button" href="#install">Add it to your contract</a>
+            <a class="button secondary" href="#demo">Run the demo</a>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <p>
-        Made by <a href="https://github.com/Yogs4R">Yogs4R</a>. MIT license. Not audited.
-      </p>
-      <nav aria-label="Project">
-        <a href="https://github.com/Yogs4R/fuenzer-lock#readme">Docs</a>
-        <a href="https://github.com/Yogs4R/fuenzer-lock/blob/main/docs/SECURITY-REVIEW.md">Security review</a>
-        <a href="https://github.com/Yogs4R/fuenzer-lock/issues">Report a problem</a>
-        <a href="https://github.com/Yogs4R/fuenzer-lock">GitHub</a>
-      </nav>
+    <footer class="footer dark">
+      <div>
+        <p>Made by <a href="https://github.com/Yogs4R">Yogs4R</a>. MIT license. Not audited.</p>
+        <nav aria-label="Project">
+          <a href="https://github.com/Yogs4R/fuenzer-lock#readme">Docs</a>
+          <a href="https://github.com/Yogs4R/fuenzer-lock/blob/main/docs/SECURITY-REVIEW.md"
+            >Security review</a
+          >
+          <a href="https://github.com/Yogs4R/fuenzer-lock/issues">Report</a>
+          <a href="https://github.com/Yogs4R/fuenzer-lock">GitHub</a>
+        </nav>
+      </div>
     </footer>
     <p id="announcer" class="visually-hidden" aria-live="polite"></p>
   </body>

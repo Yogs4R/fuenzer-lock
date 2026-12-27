@@ -2,6 +2,7 @@
 
 import { readContractCode } from "@fuenzer-lock/core";
 import deployment from "../../../deployments/testnet.json" with { type: "json" };
+import { MAIN_LABELS } from "./labels.ts";
 import { DemoError, getServer, read, sleep } from "./network.ts";
 import {
   Demo,
@@ -51,7 +52,7 @@ const steps: Step<View, DemoSet>[] = [
         id: "create",
         busy: "Creating your contracts...",
         run: async (session) => {
-          const value = await transact(session, "create", "Create your set of contracts", {
+          const value = await transact(session, "create", MAIN_LABELS.create, {
             signer: session.visitor,
             contract: deployment.contracts.demoFactory,
             method: "create",
@@ -66,7 +67,7 @@ const steps: Step<View, DemoSet>[] = [
         busy: "Approving...",
         run: async (session) => {
           const hash = session.view.hash!;
-          await transact(session, "approve", "Approve the code", {
+          await transact(session, "approve", MAIN_LABELS.approve, {
             signer: session.visitor,
             contract: contracts(session).locked_vault,
             method: "approve_strategy",
@@ -84,7 +85,7 @@ const steps: Step<View, DemoSet>[] = [
         id: "deposit-plain",
         busy: "Depositing in the plain vault...",
         run: async (session) => {
-          await deposit(session, "deposit-plain", "plain", FIRST_DEPOSIT);
+          await deposit(session, "deposit-plain", "plain", FIRST_DEPOSIT, MAIN_LABELS.depositPlain);
           session.view.plain.held = await balance(contracts(session).plain_strategy);
         },
       },
@@ -92,7 +93,13 @@ const steps: Step<View, DemoSet>[] = [
         id: "deposit-locked",
         busy: "Depositing in the locked vault...",
         run: async (session) => {
-          await deposit(session, "deposit-locked", "locked", FIRST_DEPOSIT);
+          await deposit(
+            session,
+            "deposit-locked",
+            "locked",
+            FIRST_DEPOSIT,
+            MAIN_LABELS.depositLocked,
+          );
           session.view.locked.held = await balance(contracts(session).locked_strategy);
         },
       },
@@ -123,7 +130,7 @@ const steps: Step<View, DemoSet>[] = [
         id: "attack-plain",
         busy: "Depositing in the plain vault...",
         run: async (session) => {
-          await deposit(session, "attack-plain", "plain", SECOND_DEPOSIT);
+          await deposit(session, "attack-plain", "plain", SECOND_DEPOSIT, MAIN_LABELS.attackPlain);
           const { plain_vault, plain_strategy } = contracts(session);
           const [owed, held] = await Promise.all([
             vaultBalance(session, plain_vault),
@@ -180,8 +187,14 @@ export async function configuredHash(contract: string): Promise<string> {
   return toHex(config.strategy_hash);
 }
 
-function deposit(session: DemoSession, action: string, vault: "plain" | "locked", amount: number) {
-  return transact(session, action, `Deposit ${amount} XLM in the ${vault} vault`, {
+function deposit(
+  session: DemoSession,
+  action: string,
+  vault: "plain" | "locked",
+  amount: number,
+  label: string,
+) {
+  return transact(session, action, label, {
     signer: session.visitor,
     contract: contracts(session)[`${vault}_vault`],
     method: "deposit",
@@ -190,12 +203,17 @@ function deposit(session: DemoSession, action: string, vault: "plain" | "locked"
 }
 
 async function replaceCode(session: DemoSession, action: string, vault: "plain" | "locked") {
-  await transact(session, action, `Replace the code behind the ${vault} vault`, {
-    signer: session.operator,
-    contract: contracts(session)[`${vault}_strategy`],
-    method: "upgrade",
-    args: [hashArg(deployment.wasmHashes.strategyEvil)],
-  });
+  await transact(
+    session,
+    action,
+    vault === "plain" ? MAIN_LABELS.replacePlain : MAIN_LABELS.replaceLocked,
+    {
+      signer: session.operator,
+      contract: contracts(session)[`${vault}_strategy`],
+      method: "upgrade",
+      args: [hashArg(deployment.wasmHashes.strategyEvil)],
+    },
+  );
 }
 
 /** The hash both strategies run. They always change together in this demo. */

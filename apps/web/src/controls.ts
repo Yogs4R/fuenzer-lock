@@ -5,6 +5,8 @@ import type { Demo, Progress, Recording } from "./runner.ts";
 
 interface Options<V extends Progress> {
   root: HTMLElement;
+  /** Said next to the button when the demo is finished. */
+  conclusion: string;
   /** Loaded after the page is visible, because the Stellar SDK is large. */
   load(): Promise<Demo<V, unknown>>;
   loadRecording(): Promise<Recording<V>>;
@@ -96,7 +98,9 @@ export function setUpControls<V extends Progress>(options: Options<V>): void {
 
   function showStep(step: number, buttons: string[], last: string): void {
     const next = buttons[step];
-    stepLabel.textContent = next ? `Step ${step + 1} of ${buttons.length}. ` : "Demo finished. ";
+    stepLabel.textContent = next
+      ? `Step ${step + 1} of ${buttons.length}. `
+      : `${options.conclusion} `;
     setButton(next ?? last, false);
   }
 

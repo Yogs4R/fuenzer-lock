@@ -37,20 +37,22 @@ The states differ by pattern, not only by color.
 
 ## Layout
 
-Phone first at 390 px. The headline, hash, vaults and button fit in about one phone screen. From about 960 px every section has two columns.
+Phone first at 390 px. The headline, hash, vaults and button fit in about one phone screen. From about 960 px every section has two columns. A phone in desktop mode is about 980 px wide, so it gets them too.
+
+On wide screens "How it works" sits under the transactions text and "What it can't do" under the install text, so the left column has no large gaps. On a phone every section comes one after another. Thin lines separate the sections.
 
 | Section | Content |
 |---|---|
 | Navbar | Name, Demo, How it works, Install, FAQ, GitHub button. On a phone, from the right: a hamburger icon, then the GitHub button. The menu opens over the demo without moving it. No hamburger on desktop |
-| Demo (`#demo`) | Headline, intro, hash grid, two vaults, one button |
-| Transactions | "Every step is a real transaction", list with explorer links |
+| Demo (`#demo`) | Left: headline, intro, hash grid, approved hash. Right: one panel with "Plain vault" and "Locked vault", then the button |
+| Transactions | "Every step is a real transaction", list with explorer links. Steps that have not happened say "not yet" |
 | Shared code (`#shared`) | The Protocol 28 demo: two contracts, one change, both payments refused |
 | How it works (`#how`) | Approve, Check, Refuse |
-| Install (`#install`) | Two tabs, "Rust library" and "Command line", with a Copy button on every snippet |
+| Install (`#install`) | Two tabs, "Rust library" and "Command line", dark code blocks with a title and "Copy" above each |
 | What it can't do | Three limits, always visible, never hidden in the FAQ |
 | Questions (`#faq`) | Five questions in native `<details>` |
-| Closing call | "Know when the code you pay has changed." with "Add it to your contract" and "Run the demo" |
-| Footer | Made by Yogs4R (https://github.com/Yogs4R), MIT license, not audited, Docs, Security review, Report a problem, GitHub |
+| Closing call | Dark background, joined with the footer. "Know when the code you pay has changed." with "Add it to your contract" and "Run the demo" |
+| Footer | Made by Yogs4R (https://github.com/Yogs4R), MIT license, not audited, Docs, Security review, Report, GitHub. Centered on a phone |
 
 Every install command must be run from a clean folder before release. If a command differs from the mockup, the page follows the real command.
 
@@ -73,7 +75,7 @@ One button moves through the demo:
 | 1 | Approve this code | Status: "Same as approved" |
 | 2 | Deposit 100 XLM in each vault | 10 solid squares in each vault |
 | 3 | Replace the code | Hash flips, status counts the changed characters |
-| 4 | Deposit 50 XLM more | Plain: 5 stolen squares. Locked: 5 kept squares, "CodeChanged 7002" |
+| 4 | Deposit 50 XLM more | Plain: 5 stolen squares, "50 XLM stolen". Locked: 5 kept squares, "0 XLM stolen". The list shows "CodeChanged 7002" |
 | End | Start over | New accounts and a new demo set |
 
 Real testnet steps take several seconds. While waiting, the button says what is happening ("Depositing...") and stays disabled. On failure, say what failed and offer "Try again" and "See a recorded run". A recorded run is labelled with its date.

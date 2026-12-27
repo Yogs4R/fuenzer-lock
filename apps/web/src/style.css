@@ -13,6 +13,7 @@
   --sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
   --mono: "Martian Mono Variable", ui-monospace, monospace;
   --gutter: 16px;
+  --page: min(100% - 2 * var(--gutter), 1128px);
 }
 
 *,
@@ -33,6 +34,8 @@ h1,
 h2,
 h3,
 p,
+dl,
+dd,
 pre,
 ul,
 ol {
@@ -101,13 +104,14 @@ button {
   display: flex;
   align-items: center;
   gap: 4px;
-  max-width: 1200px;
-  min-height: 52px;
+  width: var(--page);
+  min-height: 60px;
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  border-bottom: 1px solid var(--line-light);
 }
 
 .name {
+  font-size: 18px;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -136,7 +140,7 @@ button {
 
 .navbar nav {
   position: absolute;
-  inset: 100% 0 auto;
+  inset: 100% calc(-1 * var(--gutter)) auto;
   z-index: 10;
   display: none;
   padding: 8px var(--gutter);
@@ -205,13 +209,19 @@ button {
 
 .demo {
   display: grid;
-  gap: 16px;
-  max-width: 1200px;
+  gap: 24px;
+  width: var(--page);
   margin: 0 auto;
-  padding: 8px var(--gutter) 40px;
+  padding: 24px 0;
 }
 
-h1 {
+.demo > *,
+.section > * {
+  min-width: 0;
+}
+
+h1,
+.closing h2 {
   font-size: 32px;
   font-weight: 700;
   line-height: 1.06;
@@ -219,34 +229,35 @@ h1 {
   text-wrap: balance;
 }
 
-.demo-copy p {
-  margin-top: 10px;
+.intro {
+  max-width: 34em;
+  margin-top: 8px;
   color: var(--secondary);
-  font-size: 15px;
   text-wrap: pretty;
 }
 
-.demo-state,
-.demo-action {
-  min-width: 0;
-}
-
-.demo h2 {
-  font-size: 14px;
+.demo h2,
+.contract h3 {
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.3;
 }
 
-.code-heading {
+.code-heading,
+.approved {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
 }
 
+.demo .code-heading {
+  margin-top: 20px;
+}
+
 .code-status {
   color: var(--secondary);
-  font-size: 14px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
   text-align: right;
@@ -267,10 +278,10 @@ h1 {
 .hash span {
   display: grid;
   place-items: center;
-  height: 24px;
+  height: 28px;
   background: var(--cell);
   border-radius: 1px;
-  font: 500 12px/1 var(--mono);
+  font: 500 14px/1 var(--mono);
 }
 
 .hash span.changed {
@@ -288,30 +299,54 @@ h1 {
   }
 }
 
+.approved {
+  margin-top: 8px;
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+#approved-hash {
+  font: 400 12px/1.5 var(--mono);
+}
+
+/* One panel with a line in the middle: the same money, two outcomes. */
 .vaults {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.vault {
-  min-width: 0;
-  padding: 10px;
+  margin-bottom: 16px;
   background: var(--panel);
   border: 1px solid var(--line-light);
   border-radius: 2px;
 }
 
+.vault {
+  min-width: 0;
+  padding: 12px;
+}
+
+.vault + .vault {
+  border-left: 1px solid var(--line-light);
+}
+
+.demo .vault h2 {
+  font-size: 16px;
+}
+
+.vault-kind,
+.amount-label {
+  color: var(--secondary);
+  font-size: 14px;
+}
+
 .squares {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
-  margin: 8px 0;
+  gap: 3px;
+  margin: 10px 0 8px;
 }
 
 .squares span {
-  height: 24px;
+  height: 26px;
   border: 1px solid var(--empty);
   border-radius: 1px;
 }
@@ -324,8 +359,8 @@ h1 {
 .squares .stolen {
   background: repeating-linear-gradient(
     135deg,
-    var(--changed) 0 2px,
-    transparent 2px 6px
+    var(--changed) 0 3px,
+    transparent 3px 5px
   );
   border-color: var(--changed);
 }
@@ -334,40 +369,42 @@ h1 {
   border: 2px solid var(--action);
 }
 
-.vault p {
-  font: 500 12px/1.5 var(--mono);
+.amount {
+  font: 700 24px/1.3 var(--mono);
+  letter-spacing: -0.03em;
 }
 
-/* Two lines stay reserved, so the button never moves. */
-.outcome {
-  min-height: 3em;
-  color: var(--action);
+.amount.stolen {
+  color: var(--changed);
 }
 
-#plain .outcome {
-  color: var(--changed-text);
-}
-
-.outcome span {
-  display: block;
-}
-
-.outcome .error-code {
-  color: var(--text);
+/* The lines stay reserved, so the button never moves. */
+.explanation {
+  min-height: 4.2em;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
 .button {
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: 48px;
-  padding: 10px 20px;
+  min-height: 52px;
+  padding: 10px 22px;
   color: #ffffff;
   background: var(--action);
   border: 1px solid var(--action);
   border-radius: 2px;
+  font-size: 17px;
   font-weight: 600;
   text-decoration: none;
+}
+
+.button.secondary {
+  color: var(--text);
+  background: var(--panel);
+  border-color: var(--text);
 }
 
 @media (hover: hover) {
@@ -378,12 +415,6 @@ h1 {
   .button.secondary:hover {
     background: var(--cell);
   }
-}
-
-.button.secondary {
-  color: var(--text);
-  background: var(--panel);
-  border-color: var(--text);
 }
 
 .button[aria-disabled="true"] {
@@ -397,7 +428,6 @@ h1 {
   margin-top: 8px;
   color: var(--secondary);
   font-size: 14px;
-  text-align: center;
 }
 
 .recorded-label {
@@ -426,113 +456,111 @@ h1 {
 
 .section {
   display: grid;
-  gap: 24px;
-  max-width: 1200px;
+  gap: 20px;
+  width: var(--page);
   margin: 0 auto;
-  padding: 48px var(--gutter);
-  scroll-margin-top: 8px;
+  padding: 40px 0;
+  border-top: 1px solid var(--line-light);
 }
 
-.section > * {
-  min-width: 0;
-}
-
-.section h2,
-.closing h2 {
-  font-size: 28px;
+.section h2 {
+  font-size: 26px;
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 .section h2 + p {
-  max-width: 46ch;
-  margin-top: 12px;
+  max-width: 34em;
+  margin-top: 6px;
   color: var(--secondary);
 }
 
-.section h3 {
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
 .transactions li {
-  border-top: 1px solid var(--line);
-}
-
-.transactions li:last-child {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-light);
 }
 
 .transactions a,
 .transactions div {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
   align-items: center;
-  gap: 2px 16px;
-  min-height: 48px;
-  padding: 8px 0;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 45px;
   color: inherit;
   text-decoration: none;
 }
 
-.transactions a:hover {
-  background: var(--panel);
+.transactions .mono,
+.transactions .reason {
+  font: 400 13px/1.5 var(--mono);
 }
 
 .transactions .mono {
   color: var(--action);
-  font: 500 12px/1.5 var(--mono);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
+.transactions a:hover .mono {
+  text-decoration-thickness: 2px;
+}
+
 .transactions .reason,
-.empty {
+.transactions .waiting {
   color: var(--secondary);
 }
 
-.transactions div {
-  grid-template-columns: none;
-}
-
-.transactions .reason {
-  font-size: 14px;
-}
-
-.empty {
-  padding: 12px 0;
-  border-block: 1px solid var(--line);
-}
-
 .shared-action {
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
-.contract {
-  margin-bottom: 24px;
+.contract + .contract {
+  margin-top: 20px;
 }
 
-.section .contract h3 {
-  font-size: 14px;
-}
-
-.contract .outcome {
+.outcome {
+  display: flex;
+  justify-content: space-between;
+  min-height: 1.5em;
   margin-top: 8px;
+  color: var(--action);
   font: 500 12px/1.5 var(--mono);
 }
 
-.steps li + li {
-  margin-top: 24px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
+.outcome .error-code {
+  color: var(--text);
 }
 
-.steps p {
-  max-width: 60ch;
-  margin-top: 6px;
+/* Two sections that share the space beside a long column on wide screens. */
+.pair {
+  gap: 40px;
+}
+
+.pair > section {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.pair .second {
+  padding-top: 40px;
+  border-top: 1px solid var(--line-light);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px 32px;
+}
+
+.steps dt {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.steps dd {
   color: var(--secondary);
 }
 
@@ -540,43 +568,55 @@ h1 {
 
 .tabs {
   display: flex;
-  border-bottom: 1px solid var(--line);
+  gap: 20px;
+  border-bottom: 1px solid var(--line-light);
 }
 
 .tabs button {
-  min-height: 48px;
+  min-height: 44px;
   margin-bottom: -1px;
-  padding: 0 16px;
+  padding: 0;
   color: var(--secondary);
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
+  font-weight: 500;
 }
 
 .tabs [aria-selected="true"] {
   color: var(--text);
   border-bottom-color: var(--text);
-  font-weight: 600;
 }
 
-[role="tabpanel"] p {
-  max-width: 60ch;
-  margin-top: 20px;
+[role="tabpanel"] > p {
+  margin-top: 16px;
+  color: var(--secondary);
 }
 
 .snippet {
   display: grid;
-  margin-top: 8px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 2px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.snippet h3 {
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .snippet pre {
-  overflow-x: auto;
-  padding: 14px;
-  font: 400 12px/1.7 var(--mono);
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  padding: 14px 16px;
+  color: var(--background);
+  background: var(--text);
+  border-radius: 2px;
+  font: 400 13px/1.65 var(--mono);
+  font-stretch: 87.5%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .snippet code {
@@ -584,88 +624,137 @@ h1 {
 }
 
 .copy {
-  justify-self: end;
-  min-width: 88px;
+  min-width: 44px;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0;
+  color: var(--action);
   background: none;
   border: 0;
-  border-top: 1px solid var(--line-light);
-  border-left: 1px solid var(--line-light);
   font-size: 14px;
   font-weight: 600;
+  text-align: right;
 }
 
 .copy:hover {
-  background: var(--cell);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Limits and questions */
 
-.limits li {
-  max-width: 60ch;
-  padding: 16px 0;
-  border-top: 1px solid var(--text);
-  font-size: 17px;
+.limits {
+  display: grid;
+  gap: 12px;
 }
 
-.limits li:last-child {
-  border-bottom: 1px solid var(--text);
+.limits li {
+  color: var(--secondary);
+}
+
+.limits strong {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .questions details {
-  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-light);
 }
 
-.questions details:last-child {
-  border-bottom: 1px solid var(--line);
+.questions details:first-child {
+  border-top: 1px solid var(--line-light);
 }
 
 .questions summary {
-  padding: 14px 0;
-  font-weight: 600;
+  /* Wrapped lines align with the text, not with the triangle. */
+  padding: 14px 4px 14px 22px;
+  text-indent: -18px;
+  font-size: 17px;
+  font-weight: 500;
   cursor: pointer;
-}
-
-.questions summary::marker {
-  color: var(--secondary);
 }
 
 .questions p {
   max-width: 60ch;
-  padding: 0 0 18px;
+  padding: 0 4px 18px 22px;
   color: var(--secondary);
 }
 
 /* End of the page */
 
-.closing {
+.dark {
+  color: var(--background);
+  background: var(--text);
+}
+
+.dark > div {
+  width: var(--page);
+  margin: 0 auto;
+}
+
+.dark a {
+  color: inherit;
+}
+
+.dark :focus-visible {
+  outline-color: #ffffff;
+}
+
+.closing > div {
   display: grid;
   gap: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 48px var(--gutter) 64px;
+  padding: 48px 0 40px;
 }
 
 .closing-actions {
-  display: grid;
-  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.footer {
+.closing .button {
+  width: auto;
+  color: var(--text);
+  background: var(--background);
+  border-color: var(--background);
+}
+
+.closing .button.secondary {
+  color: var(--background);
+  background: none;
+  border-color: #525a61;
+}
+
+@media (hover: hover) {
+  .closing .button:hover {
+    background: #ffffff;
+  }
+
+  .closing .button.secondary:hover {
+    background: none;
+    border-color: var(--background);
+  }
+}
+
+.footer > div {
   display: grid;
+  justify-items: center;
   gap: 8px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px var(--gutter) 40px;
-  border-top: 1px solid var(--line);
+  padding: 20px 0 28px;
+  color: #b4babf;
+  border-top: 1px solid #2c3135;
   font-size: 15px;
+  text-align: center;
+}
+
+.footer a {
+  color: var(--background);
 }
 
 .footer nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 24px;
+  justify-content: center;
+  gap: 0 20px;
 }
 
 .footer nav a {
@@ -683,113 +772,88 @@ h1 {
     display: none;
   }
 
-  .navbar {
-    min-height: 64px;
-  }
-
   .navbar nav {
     position: static;
     display: flex;
-    gap: 24px;
-    margin-right: 24px;
+    gap: 28px;
+    margin-right: 28px;
     padding: 0;
     background: none;
     border: 0;
   }
 
   .hash span {
-    height: 40px;
-    font-size: 16px;
+    height: 34px;
+    font-size: 15px;
   }
 
   .contract .hash span {
     height: 28px;
-    font-size: 13px;
+    font-size: 14px;
   }
 
-  .snippet pre {
-    font-size: 13px;
+  .squares span {
+    height: 46px;
   }
 
-  .transactions div {
-    grid-template-columns: 1fr auto;
+  .amount {
+    font-size: 26px;
   }
 
-  .closing-actions {
-    display: flex;
+  .explanation {
+    min-height: 2.8em;
   }
 
-  .closing-actions .button {
-    width: auto;
-  }
-
-  .footer {
+  .footer > div {
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
-
-  .hash {
-    gap: 3px;
-  }
-
-  .squares span {
-    height: 36px;
-  }
-
-  .vault {
-    padding: 16px;
-  }
-
-  .vaults {
-    gap: 16px;
-  }
 }
 
+/* A phone in desktop mode is about 980 px wide, so it gets two columns too. */
 @media (min-width: 960px) {
-  .demo {
-    grid-template: auto 1fr / 5fr 6fr;
-    gap: 32px 64px;
-    padding-block: 56px 96px;
+  .demo,
+  .section,
+  .closing > div {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 56px;
   }
 
-  .demo-state {
+  h1,
+  .closing h2 {
+    font-size: clamp(36px, 3.6vw, 46px);
+  }
+
+  .closing > div {
+    align-items: end;
+  }
+
+  /* A short text beside a long column leaves a gap. The next section fills it. */
+  .pair {
+    grid-template-rows: auto 1fr;
+    row-gap: 32px;
+  }
+
+  .pair > section:first-child {
+    display: contents;
+  }
+
+  .pair > section:first-child > :last-child {
     grid-area: 1 / 2 / 3;
   }
 
-  h1 {
-    font-size: 56px;
-    line-height: 1.02;
+  .pair .second {
+    padding-top: 32px;
   }
 
-  .demo-copy p {
-    max-width: 46ch;
-    margin-top: 20px;
-    font-size: 18px;
+  /* The transactions fill the space under the text. */
+  .shared {
+    grid-template-rows: auto 1fr;
   }
 
-  .demo-action,
-  .shared-action {
-    max-width: 380px;
-  }
-
-  .section {
-    grid-template-columns: 5fr 6fr;
-    gap: 64px;
-    padding-block: 80px;
-  }
-
-  .section h2,
-  .closing h2 {
-    font-size: 36px;
-  }
-
-  .closing {
-    padding-block: 80px 112px;
-  }
-
-  .note {
-    text-align: left;
+  .shared > :nth-child(2) {
+    grid-area: 1 / 2 / 3;
   }
 }
 

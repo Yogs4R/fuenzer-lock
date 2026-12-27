@@ -57,6 +57,7 @@ export function setUpTabs(): void {
 }
 
 export function setUpCopyButtons(): void {
+  let count = 0;
   for (const snippet of document.querySelectorAll<HTMLElement>(".snippet")) {
     const button = document.createElement("button");
     button.type = "button";
@@ -73,6 +74,8 @@ export function setUpCopyButtons(): void {
       button.textContent = copied ? "Copied" : "Select and copy";
       setTimeout(() => (button.textContent = "Copy"), 2_000);
     });
-    snippet.append(button);
+    const title = snippet.querySelector("h3")!;
+    button.setAttribute("aria-describedby", (title.id = `snippet-${++count}`));
+    title.after(button);
   }
 }

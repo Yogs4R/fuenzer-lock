@@ -4,6 +4,7 @@
 import { readContractCode } from "@fuenzer-lock/core";
 import deployment from "../../../deployments/testnet.json" with { type: "json" };
 import { configuredHash } from "./demo.ts";
+import { SHARED_LABELS } from "./labels.ts";
 import { DemoError, getServer, sleep } from "./network.ts";
 import {
   Demo,
@@ -44,7 +45,7 @@ const approve = (letter: "a" | "b") => ({
   busy: `Approving contract ${letter.toUpperCase()}...`,
   run: async (session: SharedSession) => {
     const [hash] = session.view.hashes!;
-    const label = `Approve the code of contract ${letter.toUpperCase()}`;
+    const label = letter === "a" ? SHARED_LABELS.approveA : SHARED_LABELS.approveB;
     await transact(session, `approve-${letter}`, label, {
       signer: session.visitor,
       contract: contracts(session)[`vault_${letter}`],
@@ -64,7 +65,7 @@ const steps: Step<SharedView, SharedSet>[] = [
         id: "create",
         busy: "Creating two contracts...",
         run: async (session) => {
-          const value = await transact(session, "create", "Create two contracts that share code", {
+          const value = await transact(session, "create", SHARED_LABELS.create, {
             signer: session.visitor,
             contract: deployment.contracts.sharedCode,
             method: "create",
@@ -85,7 +86,7 @@ const steps: Step<SharedView, SharedSet>[] = [
         id: "replace",
         busy: "Replacing the code...",
         run: async (session) => {
-          await transact(session, "replace", "Replace the shared code, once", {
+          await transact(session, "replace", SHARED_LABELS.replace, {
             signer: session.operator,
             contract: deployment.contracts.sharedCode,
             method: "replace",

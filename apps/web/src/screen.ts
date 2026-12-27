@@ -2,6 +2,7 @@
 
 import type { View } from "./demo.ts";
 import { HashGrid } from "./hash-grid.ts";
+import { MAIN_LABELS, MAIN_REFUSED, SHARED_LABELS, SHARED_REFUSED } from "./labels.ts";
 import type { Transaction } from "./runner.ts";
 import type { SharedView } from "./shared.ts";
 
@@ -23,24 +24,50 @@ export function drawMain(view: View, recorded: boolean): void {
   const change = mainGrid.draw(view.hash, view.approved);
   const { plain, locked } = view;
 
-  drawSquares(vaults.plain.squares, plain.held, "stolen", plain.stolen);
-  vaults.plain.held.textContent = `${plain.held} XLM held`;
-  setLines(vaults.plain.outcome, plain.stolen > 0 ? [`${plain.stolen} XLM stolen`] : []);
-
+  const codeChanged = view.approved !== undefined && view.hash !== view.approved;
   const refused = locked.refusedWith !== undefined;
+  find("#approved-hash").textContent = view.approved
+    ? `${view.approved.slice(0, 8)}...${view.approved.slice(-8)}`
+    : "None yet";
+
+  drawSquares(vaults.plain.squares, plain.held, "stolen", plain.stolen);
   drawSquares(vaults.locked.squares, locked.held, "kept", locked.kept);
-  vaults.locked.held.textContent = `${locked.held} XLM held`;
-  setLines(
-    vaults.locked.outcome,
-    refused ? [`${locked.kept} XLM kept`, `CodeChanged ${locked.refusedWith}`] : [],
-  );
+  if (refused) {
+    drawText(
+      vaults.plain,
+      plain.stolen,
+      "stolen",
+      `Sent ${plain.stolen} XLM to the new code. The operator took it.`,
+    );
+    drawText(vaults.locked, 0, "stolen", `Refused. The ${locked.kept} XLM never left your wallet.`);
+  } else {
+    const waiting = "Waiting for the first deposit.";
+    drawText(
+      vaults.plain,
+      plain.held,
+      "held",
+      codeChanged ? "Doesn't look at the code." : plain.held ? "Paid without a check." : waiting,
+    );
+    drawText(
+      vaults.locked,
+      locked.held,
+      "held",
+      codeChanged
+        ? "Will check before it pays."
+        : locked.held
+          ? "Checked the code, then paid."
+          : waiting,
+    );
+  }
+  vaults.plain.amount.classList.toggle("stolen", plain.stolen > 0);
 
   drawTransactions(
     find("#transactions-list"),
     view.transactions,
-    refused ? `Deposit ${locked.kept} XLM in the locked vault` : undefined,
+    Object.values(MAIN_LABELS),
+    MAIN_REFUSED,
+    locked.refusedWith,
   );
-  find("#transactions-empty").hidden = view.transactions.length > 0;
   find("#transactions-recorded").hidden = !recorded;
 
   if (refused) {
@@ -62,7 +89,9 @@ export function drawShared(view: SharedView): void {
   drawTransactions(
     find("#shared-transactions"),
     view.transactions,
-    view.refusedWith && "Both deposits",
+    Object.values(SHARED_LABELS),
+    SHARED_REFUSED,
+    view.refusedWith?.[0],
   );
   if (view.refusedWith) announce("Both payments refused.");
   else if (changes[0]) announce(`Both contracts: ${changes[0]}`);
@@ -73,32 +102,43 @@ function announce(text: string): void {
   if (announcer.textContent !== text) announcer.textContent = text;
 }
 
+/** Confirmed transactions link to the explorer. The others say "not yet". */
 function drawTransactions(
   list: HTMLElement,
   transactions: Transaction[],
-  refused: string | undefined,
+  labels: string[],
+  refusedLabel: string,
+  refusedWith: number | undefined,
 ): void {
-  const items: HTMLElement[] = transactions.map(({ label, hash }) => {
+  const confirmed = transactions.map(({ label, hash }) => {
     const link = document.createElement("a");
     link.href = EXPLORER + hash;
     link.target = "_blank";
     link.rel = "noopener";
-    link.append(span(label), span(`${hash.slice(0, 8)}...`, "mono"));
+    link.append(span(label), span(hash.slice(0, 8), "mono"));
     link.setAttribute("aria-label", `${label}, opens the explorer in a new tab`);
     return link;
   });
-  if (refused !== undefined) {
-    const row = document.createElement("div");
-    row.append(span(refused), span("Refused in simulation, nothing was sent", "reason"));
-    items.push(row);
-  }
+  const waiting = labels.slice(transactions.length).map((label) => row(label, "not yet"));
+  const refused =
+    refusedWith === undefined
+      ? row(refusedLabel, "not yet")
+      : row(refusedLabel, `CodeChanged ${refusedWith}`);
+  refused.classList.toggle("waiting", refusedWith === undefined);
+  waiting.forEach((item) => item.classList.add("waiting"));
   list.replaceChildren(
-    ...items.map((item) => {
-      const row = document.createElement("li");
-      row.append(item);
-      return row;
+    ...[...confirmed, ...waiting, refused].map((item) => {
+      const entry = document.createElement("li");
+      entry.append(item);
+      return entry;
     }),
   );
+}
+
+function row(label: string, result: string): HTMLElement {
+  const element = document.createElement("div");
+  element.append(span(label), span(result, "reason"));
+  return element;
 }
 
 function drawSquares(
@@ -117,6 +157,17 @@ function drawSquares(
   element.setAttribute("aria-label", label);
 }
 
+function drawText(
+  vault: { amount: HTMLElement; label: HTMLElement; explanation: HTMLElement },
+  amount: number,
+  label: string,
+  explanation: string,
+): void {
+  vault.amount.textContent = `${amount} XLM`;
+  vault.label.textContent = label;
+  vault.explanation.textContent = explanation;
+}
+
 /** The first line is the outcome, the second an error code. */
 function setLines(element: HTMLElement, lines: string[]): void {
   element.replaceChildren(...lines.map((line, index) => span(line, index ? "error-code" : "")));
@@ -128,8 +179,9 @@ function vault(selector: string) {
   element.append(...squares);
   return {
     squares: { element, squares },
-    held: find(`${selector} p.held`),
-    outcome: find(`${selector} .outcome`),
+    amount: find(`${selector} .amount`),
+    label: find(`${selector} .amount-label`),
+    explanation: find(`${selector} .explanation`),
   };
 }
 
