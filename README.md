@@ -21,6 +21,7 @@
 
 <p align="center">
   <a href="https://lock.fuenzer.web.id"><b>Try the demo</b></a> •
+  <a href="https://youtu.be/SzLDwWX6FGI"><b>Watch the video</b></a> •
   <a href="#the-problem">About</a> •
   <a href="#preview">Preview</a> •
   <a href="#install-the-library">Library</a> •
