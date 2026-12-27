@@ -81,6 +81,11 @@ button {
   outline-offset: 2px;
 }
 
+/* A section gets the focus after a jump. It needs no frame. */
+[tabindex="-1"]:not(a, button):focus {
+  outline: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

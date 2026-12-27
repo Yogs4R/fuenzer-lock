@@ -104,17 +104,9 @@ Every amount, hash and link comes from the network. The refusal has no transacti
 
 ## Motion
 
-Each part moves into place once, when the visitor scrolls to it:
+Motion shows a result, not decoration: changed hash characters flip, vault squares pop in when money moves, and answers unfold. Nothing moves in on load or while scrolling.
 
-| Part | Motion |
-|---|---|
-| Headings, text, limits, questions | Rise, one after another |
-| Transactions, How it works | Lines slide in from the left, one after another |
-| Hashes | Cells grow to full size diagonally. The first one does this on load |
-| Code blocks | Stretch from left to right |
-| Vault squares | Pop in one at a time when money moves |
-
-Scrolling never hides anything. A part is only shifted, and only while it is just below the screen, so a screenshot of the whole page is complete.
+Links to a section scroll smoothly and keep the address free of `#`.
 
 ## Accessibility
 

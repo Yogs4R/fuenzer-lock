@@ -129,7 +129,7 @@ Tambahan sebelum rilis (27 Des):
 - [x] `fuenzer-lock history`: di testnet kode [diganti](https://stellar.expert/explorer/testnet/tx/21ea9d7843fdc1f6080dba535163e62269b72d6d67cc0acf22077a44081078ac) lalu [dikembalikan](https://stellar.expert/explorer/testnet/tx/5b413ca05832c9d86ef6d9215cb93d4aaeb88b22c317c91d87b8dce1bad8cee0), `check` menghasilkan 0 dan `history` menampilkan keduanya. Perubahan referensi Protocol 28 terbukti tidak menghasilkan event dan ditulis sebagai batasan
 - [x] [Rilis `v0.1.0`](https://github.com/Yogs4R/fuenzer-lock/releases/tag/v0.1.0) ke GitHub, npm, dan crates.io. `npx fuenzer-lock` dan `cargo add fuenzer-lock` dijalankan dari folder kosong
 - [x] "Check a contract" di website: kontrak biasa, kode bersama, token bawaan, ID salah, kontrak tidak ada, dan jaringan mati diuji di 390 dan 1280px. Hanya ID yang valid yang dikirim
-- [x] Animasi scroll tidak menyembunyikan apa pun: opacity terendah 1 selama scroll, screenshot satu halaman penuh lengkap di 390 dan 1280px
+- [x] Animasi masuk saat scroll dihapus agar rapi, dan link antarbagian tidak menambah `#` di alamat
 
 **BERHENTI 3:** saya mencoba website dari HP dan memeriksa README.
 

@@ -30,6 +30,32 @@ export function setUpMenu(): void {
   });
 }
 
+/** Links to a section scroll there and leave the address without a "#". */
+export function setUpLinks(): void {
+  document.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    const section = link && document.querySelector<HTMLElement>(link.hash);
+    if (!section) return;
+    event.preventDefault();
+    section.scrollIntoView();
+    // Like the browser does, so the Tab key continues from there.
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+  });
+
+  // A shared link such as /#install still works. Jump there at once: a smooth
+  // scroll would miss it, because the lists above are filled in the meantime.
+  const arrive = () => {
+    if (!location.hash) return;
+    const section = document.getElementById(location.hash.slice(1));
+    history.replaceState(null, "", location.pathname + location.search);
+    section?.scrollIntoView({ behavior: "instant" });
+  };
+  if (document.readyState === "complete") arrive();
+  else addEventListener("load", () => setTimeout(arrive));
+}
+
 /** Without JavaScript both panels are visible, so the tabs are added here. */
 export function setUpTabs(): void {
   const list = document.querySelector<HTMLElement>("[role=tablist]")!;
