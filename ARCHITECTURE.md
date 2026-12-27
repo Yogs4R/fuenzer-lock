@@ -23,14 +23,18 @@ contracts/strategy-evil/    versi jahat, khusus demo
 contracts/vault-plain/      vault tanpa pengaman
 contracts/vault-locked/     vault dengan fuenzer-lock
 contracts/demo-factory/     membuat satu set demo per pengunjung
+contracts/shared-code/      dua strategi yang memakai satu referensi kode Protocol 28
 packages/core/              pembaca hash (TypeScript), dipakai CLI dan web
 packages/cli/               CLI fuenzer-lock
 apps/web/                   website demo (Vite)
 scripts/demo.ts             menjalankan seluruh skenario di testnet (`npm run demo`)
+scripts/record-runs.ts      merekam kedua demo website (`npm run record`)
 scripts/test-cli-testnet.ts menguji CLI terhadap kontrak sungguhan (`npm run test:testnet`)
 scripts/deploy-testnet.sh   build, deploy, dan mengisi deployments/testnet.json
 scripts/verify-hashes.sh    mencocokkan hash hasil build dengan testnet, dipakai CI
 deployments/testnet.json    contract ID dan hash Wasm
+deployments/recorded-runs.json  hasil demo asli, cadangan saat testnet bermasalah
+DESIGN.md                   tampilan website
 AGENTS.md                   aturan dan referensi untuk semua AI agent
 CLAUDE.md                   penunjuk singkat ke AGENTS.md
 .mcp.json                   server MCP dokumentasi Stellar
@@ -116,6 +120,7 @@ Token yang dipakai adalah XLM testnet lewat kontrak token bawaannya, jadi tidak 
 | vault-plain | `deposit`, `withdraw`, `balance` |
 | vault-locked | Sama, ditambah `approve_strategy`, `approve_next_strategy`, `revoke_strategy`, `emergency_withdraw` |
 | demo-factory | `create(owner, operator)` membuat dua strategi dan dua vault, satu set per owner |
+| shared-code | `create(owner, operator)` membuat dua strategi yang memakai satu referensi kode, masing-masing dengan vault terkunci. `replace(owner, hash)` mengganti kode keduanya sekaligus (khusus operator) |
 
 Keputusan penting:
 
@@ -175,6 +180,14 @@ Isi `fuenzer.lock.json`:
 
 Penolakan biasanya sudah terlihat saat simulasi, sehingga tidak menghasilkan transaksi di ledger. Tampilkan error `CodeChanged` dari simulasi dan jelaskan hal itu. Jangan membuat link transaksi palsu.
 
+Setiap transaksi dicatat sebelum dikirim. Jika jawabannya hilang, percobaan berikutnya mencari transaksi itu dulu, jadi deposit tidak terkirim dua kali. Halaman yang dimuat ulang melanjutkan dari langkah terakhir.
+
+Demo kedua (`#shared`) memakai kontrak `shared-code`: satu transaksi mengganti kode dua kontrak, lalu kedua vault menolak.
+
+Jika testnet bermasalah, halaman menawarkan "Try again" dan rekaman dari `deployments/recorded-runs.json` yang diberi label.
+
+Rilis: GitHub Actions men-deploy `apps/web` ke GitHub Pages setelah semua tes lulus. Base path mengikuti pengaturan Pages: `/` di domain sendiri, `/fuenzer-lock/` di alamat bawaan. Untuk build manual, pakai variabel `BASE_PATH`.
+
 Akun sementara hanya disimpan di `sessionStorage`. Tidak ada secret di repo atau di hasil build.
 
 ## Risiko keamanan
@@ -196,3 +209,7 @@ Akun sementara hanya disimpan di `sessionStorage`. Tidak ada secret di repo atau
 **Sudah, di testnet (Fase 3):** CLI terhadap kontrak yang mengganti kodenya sendiri dan kontrak yang memakai referensi Protocol 28 (`getExternalRefWasmHash`).
 
 **Sudah, di testnet (Fase 2):** factory, kedua vault, dan skenario lengkap lewat `npm run demo`.
+
+**Sudah, di testnet lewat browser (Fase 4):** kedua demo website, termasuk satu perubahan referensi Protocol 28 yang membuat dua vault menolak.
+
+**Belum:** membaca mainnet lewat CLI.

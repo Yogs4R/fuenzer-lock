@@ -1,16 +1,87 @@
-# fuenzer-lock
+# Fuenzer Lock
 
-package-lock for smart contracts: if a dependency's code changes, your contract
-stops sending it money.
+**package-lock for smart contracts: if a dependency's code changes, your
+contract stops sending it money.**
 
-- **Library** (`crates/fuenzer-lock`): your Stellar contract checks the code hash
-  of a dependency in the same transaction, right before it calls it.
-- **CLI** (`packages/cli`): records the hashes of the contracts you depend on and
-  fails in CI when one changes.
+Fuenzer Lock is a Rust library for Stellar smart contracts, with a command line
+tool and a [demo you can run in one command](#run-the-demo). It refuses to pay
+while the code is not the one you approved.
 
-Not audited. The demo runs on testnet only.
+Testnet demo. Not audited.
 
-## CLI
+## The problem
+
+DeFi contracts often send money to contracts written by someone else: a vault
+pays a strategy, an aggregator pays a pool. If that other contract can be
+upgraded, its owner can replace the code at any time. Your contract doesn't
+notice and keeps paying.
+
+Since Protocol 28, contracts can also share one code reference. Whoever controls
+the reference replaces the code of all of them with one change.
+
+## Who it is for
+
+- **Developers of vaults, escrows and aggregators** add the library, so their
+  contract stops paying when a dependency's code changes.
+- **Teams that depend on contracts they can't change** run the command line tool
+  in CI, so they hear about a change before they release.
+
+## How it works
+
+1. **Approve.** Your admin reviews the dependency's code and approves its hash.
+2. **Check.** Right before it pays, your contract compares the hash the
+   dependency runs now with the approved one, in the same transaction.
+3. **Refuse.** If they differ, the call fails and the transaction is undone.
+
+## Install the library
+
+In your contract's folder, with `soroban-sdk` 30:
+
+```sh
+cargo add fuenzer-lock --git https://github.com/Yogs4R/fuenzer-lock
+```
+
+```rust
+use fuenzer_lock::LockError;
+
+/// `expected` is the hash the admin reviewed.
+pub fn approve_strategy(env: Env, expected: BytesN<32>) -> Result<(), LockError> {
+    // Read the admin from storage. Never take it from the caller.
+    fuenzer_lock::approve(&env, &admin(&env), &strategy(&env), &expected)
+}
+
+pub fn deposit(env: Env, user: Address, amount: i128) -> Result<(), LockError> {
+    user.require_auth();
+    let strategy = strategy(&env);
+    // Move tokens and update balances here, before the check.
+    fuenzer_lock::check(&env, &strategy)?;
+    StrategyClient::new(&env, &strategy).deposit(&env.current_contract_address(), &amount);
+    Ok(())
+}
+```
+
+`admin` and `strategy` read addresses your contract stored when it was deployed.
+[`vault-locked`](contracts/vault-locked/src/lib.rs) is a complete example.
+
+| Function | What it does |
+|---|---|
+| `approve` | Approves the code a dependency runs now, if it is the hash you reviewed |
+| `approve_next` | Approves the next version early, so a planned upgrade doesn't stop payments |
+| `check`, `check_all` | Fail unless the dependencies run approved code |
+| `revoke` | Withdraws an approval |
+| `current_hash` | Reads the hash a dependency runs now |
+
+| Error | Meaning |
+|---|---|
+| `NotApproved` 7001 | Nobody approved this dependency |
+| `CodeChanged` 7002 | It no longer runs the approved code |
+| `NotAContract` 7003 | The address has no Wasm code |
+| `HashMismatch` 7004 | The reviewed hash is not the one it runs now |
+
+Read the [rules for integrators](crates/fuenzer-lock/src/lib.rs) before you use
+it. The most important one: make no other call between `check` and the payment.
+
+## Install the command line tool
 
 Needs Node.js 22.12 or newer.
 
@@ -18,10 +89,14 @@ Needs Node.js 22.12 or newer.
 git clone https://github.com/Yogs4R/fuenzer-lock.git
 cd fuenzer-lock
 npm ci
+npm install -g ./packages/cli
+```
 
-npx fuenzer-lock hash CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK
-npx fuenzer-lock add factory CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK
-npx fuenzer-lock check
+Then, in your own project:
+
+```sh
+fuenzer-lock add factory CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK
+fuenzer-lock check
 ```
 
 | Command | What it does |
@@ -31,30 +106,109 @@ npx fuenzer-lock check
 | `check [--json]` | Compares every recorded contract with the network |
 | `update <name> [--yes]` | Shows the old and new hash, then records the new one |
 
-Commit `fuenzer.lock.json` and run `check` in CI:
-
-| Exit code | Meaning |
-|---|---|
-| 0 | Every contract matches |
-| 1 | At least one contract changed |
-| 2 | Could not check, for example because the network is down |
+Commit `fuenzer.lock.json` and run `check` in CI. It exits with 0 if every
+contract matches, 1 if one changed, and 2 if it could not check, for example
+because the network is down.
 
 The default network is testnet. For mainnet, pass `--network mainnet` and
 `--rpc-url` with a server from the
 [provider list](https://developers.stellar.org/docs/data/apis/rpc/providers).
-The CLI only reads: it sends no transactions and never asks for a secret key.
+Reading mainnet has not been tested. The tool only reads: it sends no
+transactions and never asks for a secret key.
 
-The CLI is an early warning. Code can still change after the check, which is why
-the library checks inside the transaction.
+It is an early warning. Code can still change after it looks, which is why the
+library checks inside the transaction.
 
-## Demo
+## Run the demo
+
+In the cloned folder, after `npm ci`:
 
 ```sh
 npm run demo
 ```
 
-It runs the attack on testnet with throwaway accounts: a plain vault loses the
-deposit, and a vault with fuenzer-lock refuses to send it.
+It takes about 40 seconds and runs the attack on testnet with throwaway
+accounts. Two vaults get the same deposits, and then the strategies' code is
+replaced. The plain vault loses the next deposit. The vault with Fuenzer Lock
+refuses to send it.
+
+To run the website locally: `npm run dev -w @fuenzer-lock/web`
+
+## Proof on testnet
+
+| Contract | ID |
+|---|---|
+| Demo factory | [`CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK`](https://stellar.expert/explorer/testnet/contract/CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK) |
+| Shared code (Protocol 28) | [`CCLXVWTVWO2SH3X6OG3IU5VWG2O6XDQNYMXNRG5Y6THYIVSX5NBOJLDD`](https://stellar.expert/explorer/testnet/contract/CCLXVWTVWO2SH3X6OG3IU5VWG2O6XDQNYMXNRG5Y6THYIVSX5NBOJLDD) |
+
+One run of the demo, recorded on 27 December 2026:
+
+| Step | Transaction |
+|---|---|
+| Create your set of contracts | [`5c5a854fbdef883f4a27d08935b9a886df83afa0baaaabc1783b6bd2e30eaa90`](https://stellar.expert/explorer/testnet/tx/5c5a854fbdef883f4a27d08935b9a886df83afa0baaaabc1783b6bd2e30eaa90) |
+| Approve the code | [`f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3`](https://stellar.expert/explorer/testnet/tx/f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3) |
+| Deposit 100 XLM in the plain vault | [`9da30c96666483f012fb609f06f91fe5eb9155d6adabe4066782fd7be662b27b`](https://stellar.expert/explorer/testnet/tx/9da30c96666483f012fb609f06f91fe5eb9155d6adabe4066782fd7be662b27b) |
+| Deposit 100 XLM in the locked vault | [`d3694130b24622c54ba23040b0d462d5ba3a4e34967fc70a7ca95633e044f350`](https://stellar.expert/explorer/testnet/tx/d3694130b24622c54ba23040b0d462d5ba3a4e34967fc70a7ca95633e044f350) |
+| Replace the code behind the plain vault | [`20d266c2728a370d2666830ed2ab7497fb310ab2e37055994a992f7cec84f021`](https://stellar.expert/explorer/testnet/tx/20d266c2728a370d2666830ed2ab7497fb310ab2e37055994a992f7cec84f021) |
+| Replace the code behind the locked vault | [`f3f8b3188ddaf6b101bc8fd05496d7d53a900263abee7764ac0cd7641fb04de2`](https://stellar.expert/explorer/testnet/tx/f3f8b3188ddaf6b101bc8fd05496d7d53a900263abee7764ac0cd7641fb04de2) |
+| Deposit 50 XLM in the plain vault | [`0d29bb10968379df96cd228c7399121a1663986f1604e39b764395148ab10849`](https://stellar.expert/explorer/testnet/tx/0d29bb10968379df96cd228c7399121a1663986f1604e39b764395148ab10849) |
+| Deposit 50 XLM in the locked vault | Refused: `CodeChanged` 7002 |
+
+One change to shared code, two contracts:
+
+| Step | Transaction |
+|---|---|
+| Create two contracts that share code | [`8474078424b6ca1691ccf51bcd783403813eb67a165d666990ffdba4056819ec`](https://stellar.expert/explorer/testnet/tx/8474078424b6ca1691ccf51bcd783403813eb67a165d666990ffdba4056819ec) |
+| Approve the code of contract A | [`6cbe6440e43147a92473192fa25ad900940a685dd7d469a696ba73c8539b0248`](https://stellar.expert/explorer/testnet/tx/6cbe6440e43147a92473192fa25ad900940a685dd7d469a696ba73c8539b0248) |
+| Approve the code of contract B | [`644ecd541e67816b679a0a83f340f0bc477c8b73b209e29692013ef905a517d6`](https://stellar.expert/explorer/testnet/tx/644ecd541e67816b679a0a83f340f0bc477c8b73b209e29692013ef905a517d6) |
+| Replace the shared code, once | [`2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709`](https://stellar.expert/explorer/testnet/tx/2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709) |
+| Deposit in both vaults | Refused: `CodeChanged` 7002, twice |
+
+A refused deposit fails while it is simulated, so it is never sent and has no
+transaction. CI rebuilds the contracts and compares them with the hashes in
+[deployments/testnet.json](deployments/testnet.json).
+
+## Limits
+
+1. **Money already inside the other contract is still at risk.** Fuenzer Lock
+   stops new payments, not a theft of what is already there.
+2. **A swap that is undone before you pay goes unnoticed.** An owner can change
+   the code, edit the records, and put the approved code back. The hash matches
+   again, and new deposits can be stolen. Prefer dependencies whose upgrades are
+   time-locked or need several signers, and watch for upgrades.
+3. **Contracts behind the other contract need their own approval.** Only the
+   addresses you list in `check_all` are checked.
+4. It protects only contracts that use the library.
+5. It is as safe as the admin key. Use a multisig admin.
+6. An exit that skips the check, like the demo vault's `emergency_withdraw`, runs
+   code nobody approved. Users should refuse any extra transfer it asks them to
+   sign.
+7. `check` can't prove who called your contract.
+8. No third party has audited it.
+
+Tests demonstrate limits 1, 2, 6 and 7. See the
+[security review](docs/SECURITY-REVIEW.md).
+
+## Roadmap
+
+- `fuenzer-lock history`: list past code changes of a contract, to catch swaps
+  that were undone
+- A maximum amount per dependency, to limit what an owner can steal
+- Finding indirect dependencies automatically
+- Packages on crates.io and npm
+- A third-party audit
+
+## Other projects
+
+These projects work on related problems. Some fit your case better, and they can
+be used together.
+
+| Project | What it does | How Fuenzer Lock differs |
+|---|---|---|
+| [Keyholder](https://github.com/bagusardin25/Keyholder) | Shows who can change a contract's code, before you trust it | Acts after a change, inside your contract |
+| [Proofgate](https://github.com/Soro-merge/proofgate) | Blocks a contract's own upgrade until attesters approve and a delay has passed | Installed by the contract that pays, without help from the other side |
+| [SoroGuard](https://github.com/bldalex21-hub/soroguard) | Scans source code and stores the results on-chain | Doesn't judge code, only notices that it changed |
+| [Asset Guard](https://github.com/dnxcore/asset-guard) | Checks that a token comes from the right issuer | Checks the code of Wasm contracts, not tokens |
 
 ## Development
 
@@ -62,10 +216,12 @@ deposit, and a vault with fuenzer-lock refuses to send it.
 stellar contract build      # Stellar CLI v30 or newer. The tests need the Wasm
 cargo test
 npm test
-npm run test:testnet        # the CLI against real contracts, about 1 minute
+npm run test:testnet        # the command line tool against real contracts
+npm run record              # record a new demo run for the website
 ```
 
-Limits and known risks are in [docs/SECURITY-REVIEW.md](docs/SECURITY-REVIEW.md).
+More: [product requirements](docs/PRD.md), [architecture](docs/ARCHITECTURE.md),
+[security review](docs/SECURITY-REVIEW.md).
 
 ## License
 

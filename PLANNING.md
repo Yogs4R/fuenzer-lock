@@ -94,22 +94,30 @@ Bukti:
 
 ## Fase 4: Website (28 Des malam sampai 29 Des pagi)
 
-- [ ] Alur empat langkah, dirancang untuk layar HP lebih dulu
-- [ ] Akun sementara dan satu set kontrak per pengunjung
-- [ ] Status loading, error, dan tombol coba lagi
-- [ ] Rekaman hasil sebagai cadangan, diberi label jelas
-- [ ] Bagian "How to install" dan "Limits"
+- [x] Alur empat langkah, dirancang untuk layar HP lebih dulu
+- [x] Akun sementara dan satu set kontrak per pengunjung
+- [x] Status loading, error, dan tombol coba lagi
+- [x] Rekaman hasil sebagai cadangan, diberi label jelas
+- [x] Bagian "How to install" dan "Limits"
 - [ ] Rilis ke GitHub Pages dan uji alur penuh dari link publiknya
+
+Bukti:
+
+- Kedua demo selesai di Chromium pada lebar 390px dan 1280px dengan testnet asli, tanpa scroll horizontal
+- Friendbot gagal, RPC mati, dan jawaban yang hilang setelah transaksi terkirim: "Try again" berhasil, deposit tidak terkirim dua kali
+- Navigasi keyboard dan reduced motion diuji
+- Perintah Install dijalankan dari folder kosong: library ter-compile, CLI `hash`, `add`, dan `check` menghasilkan 0
+- Skenario Protocol 28: [satu perubahan](https://stellar.expert/explorer/testnet/tx/2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709) mengganti kode dua kontrak, kedua vault menolak
 
 **Selesai jika:** skenario selesai dari link publik tanpa wallet.
 
 ## Fase 5: Siap submit (29 Des, siang)
 
-- [ ] README: masalah, pengguna, cara pasang, cara menjalankan, contract ID, hash transaksi, batasan, roadmap, perbandingan
+- [x] README: masalah, pengguna, cara pasang, cara menjalankan, contract ID, hash transaksi, batasan, roadmap, perbandingan
 - [ ] Clone ke folder kosong, lalu ikuti README dari awal
-- [ ] Periksa tidak ada secret di riwayat git
-- [ ] Terjemahkan PRD dan ARCHITECTURE ke bahasa Inggris di `docs/`
-- [ ] Siapkan teks submission DoraHacks
+- [x] Periksa tidak ada secret di riwayat git
+- [x] Terjemahkan PRD dan ARCHITECTURE ke bahasa Inggris di `docs/`
+- [x] Siapkan teks submission DoraHacks
 
 **BERHENTI 3:** saya mencoba website dari HP dan memeriksa README.
 
