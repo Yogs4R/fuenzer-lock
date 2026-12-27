@@ -168,6 +168,8 @@ Isi `fuenzer.lock.json`:
 
 `source` bernilai `wasm` atau `externalRef`. CLI memakai exit code 0, 1, dan 2 sesuai PRD. Jika satu kontrak berubah dan kontrak lain gagal dibaca, hasilnya 1. Perubahan `source` dengan hash yang sama juga dianggap berubah, karena pihak yang bisa mengganti kodenya mungkin berbeda. Mainnet wajib memakai `--rpc-url` karena SDF tidak menyediakan RPC mainnet publik. Membaca mainnet aman karena CLI tidak mengirim transaksi.
 
+`history` membaca event sistem `executable_update` lewat `getEvents`. Satu permintaan hanya memindai 10.000 ledger, jadi CLI mengikuti cursor sampai ledger terbaru dan gagal (exit code 2) jika pencarian terputus. Perubahan referensi Protocol 28 tidak menghasilkan event, jadi untuk kontrak yang memakainya hasil terbaiknya 2.
+
 ## Website
 
 1. Browser membuat dua akun testnet sementara: pengunjung dan operator strategi.

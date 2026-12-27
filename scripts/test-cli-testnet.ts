@@ -77,9 +77,18 @@ async function main(): Promise<void> {
   assert.ok(added.includes(wasmHashes.strategyHonest));
   cli(0, "check");
   const strategy = await connect<Strategy>(strategyId, key);
+  cli(0, "history", "strategy");
   const evil = hex(wasmHashes.strategyEvil);
   await send("replace the strategy's code", strategy.upgrade({ hash: evil }));
   assert.ok(cli(1, "check").includes(wasmHashes.strategyEvil));
+
+  console.log("\n   The operator puts the recorded code back");
+  const honest = hex(wasmHashes.strategyHonest);
+  await send("restore the recorded code", strategy.upgrade({ hash: honest }));
+  cli(0, "check");
+  const undone = cli(1, "history", "strategy");
+  assert.match(undone, /replaced 2 times[^]*recorded code runs again/);
+  assert.ok(undone.includes(wasmHashes.strategyEvil));
 
   console.log("\n2. A contract that runs code through a Protocol 28 reference");
   const wasm = readFileSync(FIXTURE);
@@ -95,13 +104,18 @@ async function main(): Promise<void> {
   const shown = cli(0, "hash", userId);
   assert.ok(shown.includes(fixtureHash));
   assert.ok(shown.includes(`externalRef (owner ${ownerId}, tag "${TAG}")`));
-  cli(0, "update", "strategy", "--yes");
   cli(0, "add", "referenced", userId);
   cli(0, "check");
   await send("point the reference at v2", owner.set_ref({ tag: TAG, hash: evil }));
   const changed = cli(1, "check");
   assert.match(changed, /match +strategy\n[^]*changed +referenced/);
   assert.ok(changed.includes(wasmHashes.strategyEvil));
+  assert.match(cli(1, "history", "referenced"), /without an event/);
+  await send("point the reference back at v1", owner.set_ref({ tag: TAG, hash: hex(fixtureHash) }));
+  cli(0, "check");
+  // Neither change left an event, so the answer has to be "unknown".
+  assert.match(cli(2, "history", "referenced"), /leaves no event/);
+  await send("point the reference at v2 again", owner.set_ref({ tag: TAG, hash: evil }));
   cli(0, "update", "referenced", "--yes");
   cli(0, "check");
 

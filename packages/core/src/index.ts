@@ -1,5 +1,7 @@
 import { Address, Networks, StrKey, rpc } from "@stellar/stellar-sdk";
 
+export * from "./history.ts";
+
 export const NETWORKS = {
   testnet: {
     passphrase: Networks.TESTNET as string,
@@ -14,12 +16,17 @@ export type Network = keyof typeof NETWORKS;
 /** Where a contract's code hash comes from. */
 export type CodeSource = "wasm" | "externalRef";
 
+/** A Protocol 28 executable reference: the owner can change the code. */
+export interface CodeReference {
+  owner: string;
+  tag: string;
+}
+
 export interface ContractCode {
   /** SHA-256 of the running Wasm, in lowercase hex. */
   wasmHash: string;
   source: CodeSource;
-  /** Protocol 28 executable reference: the owner can change the code. */
-  ref?: { owner: string; tag: string };
+  ref?: CodeReference;
 }
 
 /** The subset of `rpc.Server` this package uses. */
@@ -91,7 +98,7 @@ export async function readContractCode(
   }
 }
 
-function toHex(bytes: Uint8Array): string {
+export function toHex(bytes: Uint8Array): string {
   if (bytes.length !== 32) {
     throw new Error("The RPC server returned an invalid Wasm hash");
   }

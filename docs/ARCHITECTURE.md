@@ -93,6 +93,11 @@ contract instance, and follows a Protocol 28 reference if there is one.
 because someone else may now control the code. If one contract changed and another
 can't be read, the exit code is 1.
 
+`history` reads the system event `executable_update` with `getEvents`. One request
+searches 10,000 ledgers at most, so the tool follows the cursor to the newest
+ledger and exits with 2 if the search breaks off. A change of a Protocol 28
+reference emits no event, so for contracts that use one the best answer is 2.
+
 ## Website
 
 A static site without a backend. The browser creates two throwaway testnet

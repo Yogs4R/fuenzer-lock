@@ -4,8 +4,10 @@ import {
   NETWORKS,
   connect,
   isNetwork,
+  readCodeHistory,
   readContractCode,
   type ContractCode,
+  type Executable,
   type Network,
 } from "@fuenzer-lock/core";
 import {
@@ -29,6 +31,7 @@ Usage:
   fuenzer-lock add <name> <contract>    Record a contract in ${LOCKFILE}
   fuenzer-lock check [--json]           Compare every recorded contract
   fuenzer-lock update <name> [--yes]    Accept the new code of a contract
+  fuenzer-lock history <name>           List code changes, also ones that were undone
 
 Options:
   --network <testnet|mainnet>   Default: the one in ${LOCKFILE}, else testnet
@@ -36,6 +39,7 @@ Options:
   --help
 
 Exit codes: 0 everything matches, 1 something changed, 2 could not check.
+history exits with 0 only if it could search back to the day of recording.
 It only reads from the network and never asks for a secret key.`;
 
 interface Options {
@@ -97,6 +101,7 @@ async function run(argv: string[]): Promise<number> {
   if (command === "add" && args.length === 2) return add(first, second, options);
   if (command === "check" && args.length === 0) return check(options);
   if (command === "update" && args.length === 1) return update(first, options);
+  if (command === "history" && args.length === 1) return history(first, options);
   console.error(USAGE);
   return FAILED;
 }
@@ -181,10 +186,7 @@ async function check(options: Options): Promise<number> {
 
 async function update(name: string, options: Options): Promise<number> {
   const lock = await requireLockfile();
-  if (!Object.hasOwn(lock.contracts, name)) {
-    throw new Error("That name is not recorded. Use: fuenzer-lock add <name> <contract>");
-  }
-  const locked = lock.contracts[name]!;
+  const locked = lockedContract(lock, name);
   const server = await connect(networkFor(lock, options), options.rpcUrl);
   const code = await readContractCode(server, locked.id);
   if (compare(locked, code).status === "match") {
@@ -203,6 +205,82 @@ async function update(name: string, options: Options): Promise<number> {
   await saveLockfile(lock);
   console.log(`Updated ${name}`);
   return MATCH;
+}
+
+/**
+ * List the code changes the RPC server still knows. `check` compares two moments
+ * and can't see a change that was undone in between.
+ */
+async function history(name: string, options: Options): Promise<number> {
+  const lock = await requireLockfile();
+  const locked = lockedContract(lock, name);
+  const recordedAt = new Date(locked.recordedAt);
+  if (Number.isNaN(recordedAt.getTime())) {
+    throw new Error(`${LOCKFILE} is not valid: recordedAt of "${name}" is not a date`);
+  }
+  const server = await connect(networkFor(lock, options), options.rpcUrl);
+  const code = await readContractCode(server, locked.id);
+  const { start, end, changes } = await readCodeHistory(server, locked.id);
+
+  const matchesRecord = (to: Executable) =>
+    to.source === locked.source && (to.source !== "wasm" || to.wasmHash === locked.wasmHash);
+  let known = changes.filter(({ closedAt }) => closedAt < recordedAt).length;
+  // The server was still behind when the contract was recorded, so this change
+  // came after the code that was recorded.
+  while (known > 0 && !matchesRecord(changes[known - 1]!.to)) known--;
+  const since = changes.slice(known);
+
+  console.log(`${name}  ${locked.id}`);
+  console.log(`recorded  ${time(recordedAt)}  ${locked.wasmHash}`);
+  console.log(`searched  ${time(start.closedAt)} to ${time(end.closedAt)}`);
+  console.log(`          ledger ${start.ledger} to ${end.ledger}`);
+  changes.forEach(({ closedAt, transaction, from, to }, index) => {
+    const note = index < known ? "  before it was recorded" : "";
+    console.log(`\nchanged   ${time(closedAt)}${note}`);
+    console.log(`          from ${describeExecutable(from)}`);
+    console.log(`          to   ${describeExecutable(to)}`);
+    console.log(`          transaction ${printable(transaction)}`);
+  });
+  console.log("");
+
+  const isCurrent = compare(locked, code).status === "match";
+  const gaps: string[] = [];
+  if (start.closedAt > recordedAt) {
+    gaps.push(
+      `The server has no events from before ${time(start.closedAt)}. ` +
+        "Earlier changes since you recorded it are unknown.",
+    );
+  }
+  if ([locked, code, ...since.flatMap(({ from, to }) => [from, to])].some(isReference)) {
+    gaps.push("A change of a code reference leaves no event, so this list can't show it.");
+  }
+
+  if (since.length > 0) {
+    const times = since.length === 1 ? "once" : `${since.length} times`;
+    console.log(`The code was replaced ${times} since you recorded it.`);
+    console.log(
+      isCurrent
+        ? "The recorded code runs again now, so check alone would not tell you."
+        : `It runs other code now: ${code.wasmHash}`,
+    );
+  } else if (!isCurrent) {
+    console.log(`It runs other code than recorded, without an event: ${code.wasmHash}`);
+  } else if (gaps.length > 0) {
+    console.log("No change found, but the search is incomplete.");
+  } else {
+    console.log("The code was not replaced since you recorded it.");
+  }
+  for (const gap of gaps) console.log(gap);
+
+  if (since.length > 0 || !isCurrent) return CHANGED;
+  return gaps.length > 0 ? FAILED : MATCH;
+}
+
+function lockedContract(lock: Lockfile, name: string): LockedContract {
+  if (!Object.hasOwn(lock.contracts, name)) {
+    throw new Error("That name is not recorded. Use: fuenzer-lock add <name> <contract>");
+  }
+  return lock.contracts[name]!;
 }
 
 function compare(
@@ -254,6 +332,21 @@ async function confirm(question: string): Promise<boolean> {
 function describeSource({ source, ref }: ContractCode): string {
   if (!ref) return source;
   return `${source} (owner ${ref.owner}, tag "${printable(ref.tag)}")`;
+}
+
+function isReference({ source }: { source: string }): boolean {
+  return source === "externalRef";
+}
+
+function describeExecutable(executable: Executable): string {
+  if (executable.source === "wasm") return executable.wasmHash;
+  const { owner, tag } = executable.ref;
+  return `reference (owner ${owner}, tag "${printable(tag)}")`;
+}
+
+/** UTC, to the second. */
+function time(date: Date): string {
+  return `${date.toISOString().slice(0, 19)}Z`;
 }
 
 /** The SDK rejects with plain objects as well as with errors. */

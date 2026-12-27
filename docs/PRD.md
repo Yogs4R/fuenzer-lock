@@ -61,6 +61,9 @@ looks. The library checks inside the transaction that makes the call.
 - C2. `add <name> <contract>` records a contract in `fuenzer.lock.json`.
 - C3. `check` compares every contract with its record.
 - C4. `update <name>` shows the old and new hash and asks before recording.
+- C5. `history <name>` shows every code change the RPC server still has, also
+  undone ones, and the period it searched. It exits with 0 only if that period
+  reaches back to the recording and has no change.
 - C5. Exit codes: 0 match, 1 changed, 2 could not check. A network problem never
   counts as a match.
 - C6. It only reads. It never asks for or stores a secret key.

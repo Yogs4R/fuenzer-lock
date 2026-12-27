@@ -20,7 +20,8 @@ shared code reference can replace the code of many contracts at once.
 hash of the code they reviewed. Right before every payment, in the same
 transaction, your contract compares that hash with the code the other contract
 runs now. It refuses to pay while the code is not the one you approved. A command
-line tool runs the same comparison in CI, as an early warning.
+line tool runs the same comparison in CI, as an early warning. Its `history` command
+lists code swaps that were undone, as far back as the server keeps events.
 
 **What you can try.** The website runs the attack live on testnet, from a phone,
 without a wallet. Two vaults get the same deposits. Then the code behind them is

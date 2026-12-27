@@ -43,7 +43,7 @@ fuenzer-lock add <name> <contract>
 fuenzer-lock check
 ```
 
-`check` exits with 0 if every contract matches, 1 if one changed, and 2 if the network could not be read.
+`check` exits with 0 if every contract matches, 1 if one changed, and 2 if the network could not be read. `fuenzer-lock history <name>` lists code changes that were undone, as far back as the RPC server keeps events.
 
 ## Limits
 

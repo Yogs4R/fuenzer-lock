@@ -99,7 +99,7 @@ Bukti:
 - [x] Status loading, error, dan tombol coba lagi
 - [x] Rekaman hasil sebagai cadangan, diberi label jelas
 - [x] Bagian "How to install" dan "Limits"
-- [ ] Rilis ke GitHub Pages dan uji alur penuh dari link publiknya
+- [x] Rilis ke GitHub Pages dan uji alur penuh dari link publiknya (27 Des, https://lock.fuenzer.web.id: kedua demo selesai di 390, 980, dan 1280px lewat HTTPS)
 
 Bukti:
 
@@ -126,6 +126,7 @@ Tambahan sebelum rilis (27 Des):
 - [x] Semua teks utama terbaca tanpa JavaScript
 - [x] README, CONTRIBUTING, SECURITY, dan CODE_OF_CONDUCT
 - [x] Alur rilis `release.yml` ditulis. Paket npm dipasang dan dijalankan dari folder kosong, `cargo publish --dry-run` lulus
+- [x] `fuenzer-lock history`: di testnet kode [diganti](https://stellar.expert/explorer/testnet/tx/21ea9d7843fdc1f6080dba535163e62269b72d6d67cc0acf22077a44081078ac) lalu [dikembalikan](https://stellar.expert/explorer/testnet/tx/5b413ca05832c9d86ef6d9215cb93d4aaeb88b22c317c91d87b8dce1bad8cee0), `check` menghasilkan 0 dan `history` menampilkan keduanya. Perubahan referensi Protocol 28 terbukti tidak menghasilkan event dan ditulis sebagai batasan
 - [ ] Rilis `v0.1.0` ke GitHub, npm, dan crates.io (perlu `NPM_TOKEN` dan `CARGO_REGISTRY_TOKEN`)
 
 **BERHENTI 3:** saya mencoba website dari HP dan memeriksa README.

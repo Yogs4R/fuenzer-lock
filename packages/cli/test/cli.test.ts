@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { Address, Networks, StrKey, xdr } from "@stellar/stellar-sdk";
+import { Address, Networks, StrKey, nativeToScVal, xdr, type rpc } from "@stellar/stellar-sdk";
 
 const BIN = fileURLToPath(new URL("../bin/fuenzer-lock.js", import.meta.url));
 const contractId = (n: number) => StrKey.encodeContract(new Uint8Array(32).fill(n));
@@ -41,6 +41,14 @@ let refHash: string;
 let passphrase: string;
 let respond: ((body: string) => { status: number; body: string }) | undefined;
 
+/** Code changes the fake server knows, and the ledgers it keeps. */
+let events: { ledger: number; id: string; from: xdr.ScVal; to: xdr.ScVal }[];
+let failEvents: (request: number) => object | undefined;
+let eventRequests: number;
+const OLDEST = 10_000;
+const LATEST = 45_000;
+const closedAt = (ledger: number) => Math.floor(Date.now() / 1_000) - (LATEST - ledger) * 5;
+
 let server: Server;
 let rpcUrl: string;
 let cwd: string;
@@ -54,6 +62,9 @@ beforeEach(async () => {
   refHash = V1;
   passphrase = Networks.TESTNET;
   respond = undefined;
+  events = [];
+  failEvents = () => undefined;
+  eventRequests = 0;
   server = createServer(async (request, response) => {
     let body = "";
     for await (const chunk of request) body += chunk;
@@ -75,9 +86,24 @@ function stopServer(): Promise<void> {
   return new Promise((resolve) => server.close(() => resolve()));
 }
 
-function answer(request: { id: number; method: string; params?: { keys: string[] } }): string {
+interface Request {
+  id: number;
+  method: string;
+  params?: { keys: string[] };
+}
+
+function answer(request: Request): string {
   const reply = (result: unknown) => JSON.stringify({ jsonrpc: "2.0", id: request.id, result });
   if (request.method === "getNetwork") return reply({ passphrase, protocolVersion: "30" });
+  if (request.method === "getHealth") {
+    return reply({ status: "healthy", latestLedger: LATEST, oldestLedger: OLDEST });
+  }
+  if (request.method === "getLedgers") {
+    const { startLedger } = request.params as unknown as { startLedger: number };
+    const ledger = { sequence: startLedger, ledgerCloseTime: String(closedAt(startLedger)) };
+    return reply({ ledgers: [{ ...ledger, hash: "", headerXdr: "", metadataXdr: "" }] });
+  }
+  if (request.method === "getEvents") return answerEvents(request);
   assert.equal(request.method, "getLedgerEntries");
   const entries = request.params!.keys.flatMap((encoded) => {
     const key = xdr.LedgerKey.fromXDR(encoded, "base64");
@@ -91,7 +117,9 @@ function answer(request: { id: number; method: string; params?: { keys: string[]
     } else {
       const executable = executables.get(id);
       if (!executable) return [];
-      val = xdr.ScVal.scvContractInstance(new xdr.ScContractInstance({ executable, storage: null }));
+      val = xdr.ScVal.scvContractInstance(
+        new xdr.ScContractInstance({ executable, storage: null }),
+      );
     }
     const data = new xdr.ContractDataEntry({
       ext: xdr.ExtensionPoint.v0(),
@@ -105,6 +133,55 @@ function answer(request: { id: number; method: string; params?: { keys: string[]
   });
   return reply({ entries, latestLedger: 100 });
 }
+
+/** Like the real server: 10,000 ledgers per request, then a cursor. */
+function answerEvents({ id, params }: Request): string {
+  const error = failEvents(++eventRequests);
+  if (error) return JSON.stringify({ jsonrpc: "2.0", id, error });
+  const { startLedger, filters, pagination } = params as unknown as {
+    startLedger?: number;
+    filters: rpc.Api.EventFilter[];
+    pagination: { cursor?: string; limit: number };
+  };
+  const [cursorLedger = 0n, cursorIndex = 0n] =
+    pagination.cursor === undefined
+      ? []
+      : [BigInt(pagination.cursor.split("-")[0]!) >> 32n, BigInt(pagination.cursor.split("-")[1]!)];
+  const first = startLedger ?? Number(cursorLedger);
+  const last = Math.min(first + 9_999, LATEST);
+  assert.deepEqual(filters[0]?.topics?.[0]?.[1], "**");
+  const found = events
+    .map((event, index) => ({ ...event, index: BigInt(index + 1) }))
+    .filter(({ id }) => filters[0]!.contractIds!.includes(id))
+    .filter(({ ledger, index }) => ledger >= first && ledger <= last && index > cursorIndex % MAX)
+    .slice(0, pagination.limit);
+  const token = (ledger: number, index: bigint) => `${BigInt(ledger) << 32n}-${index}`;
+  const full = found.length === pagination.limit;
+  return JSON.stringify({
+    jsonrpc: "2.0",
+    id,
+    result: {
+      events: found.map(({ ledger, id: contract, from, to, index }) => ({
+        type: "system",
+        ledger,
+        ledgerClosedAt: new Date(closedAt(ledger) * 1_000).toISOString(),
+        contractId: contract,
+        id: token(ledger, index),
+        txHash: `${index}`.padStart(64, "0"),
+        topic: [xdr.ScVal.scvSymbol("executable_update"), from, to].map((v) => v.toXDR("base64")),
+        value: xdr.ScVal.scvVec([]).toXDR("base64"),
+      })),
+      cursor: full ? token(found.at(-1)!.ledger, found.at(-1)!.index) : token(last, MAX),
+      latestLedger: LATEST,
+      oldestLedger: OLDEST,
+      latestLedgerCloseTime: String(closedAt(LATEST)),
+      oldestLedgerCloseTime: String(closedAt(OLDEST)),
+    },
+  });
+}
+
+/** Marks a cursor behind the last event of a ledger. */
+const MAX = 4_294_967_295n;
 
 interface Output {
   code: number | null;
@@ -222,7 +299,9 @@ test("check exits with 2 when the network is down", async () => {
 
   const json = await online("check", "--json");
   assert.equal(json.code, 2);
-  assert.ok(JSON.parse(json.stdout).contracts.every((c: { status: string }) => c.status === "error"));
+  assert.ok(
+    JSON.parse(json.stdout).contracts.every((c: { status: string }) => c.status === "error"),
+  );
   assert.equal((await online("hash", A)).code, 2);
 });
 
@@ -305,6 +384,124 @@ test("update shows both hashes and needs a confirmation", async () => {
   assert.equal((await online("update", "unknown", "--yes")).code, 2);
 });
 
+const wasmValue = (hash: string) =>
+  xdr.ScVal.scvVec([xdr.ScVal.scvSymbol("Wasm"), xdr.ScVal.scvBytes(bytes(hash))]);
+
+function change(ledger: number, from: string, to: string, id = A): void {
+  events.push({ ledger, id, from: wasmValue(from), to: wasmValue(to) });
+}
+
+async function recordAt(name: string, ledger: number): Promise<void> {
+  const lock = await readLock();
+  lock.contracts[name].recordedAt = new Date(closedAt(ledger) * 1_000).toISOString();
+  await writeFile(lockPath(), JSON.stringify(lock));
+}
+
+test("history exits with 0 when the whole time since recording was searched", async () => {
+  await addBoth();
+  await recordAt("vault", 20_000);
+  change(30_000, V1, V2, OWNER); // another contract
+  const result = await online("history", "vault");
+  assert.equal(result.code, 0, result.stderr);
+  assert.match(result.stdout, /was not replaced since/);
+  assert.match(result.stdout, /ledger 10020 to 45000/);
+  assert.equal(eventRequests, 4);
+});
+
+test("history shows a change that was undone, which check can't see", async () => {
+  await addBoth();
+  await recordAt("vault", 20_000);
+  // More than one request apart, so an empty page must not end the search.
+  change(20_100, V1, V2);
+  change(44_990, V2, V1);
+  assert.equal((await online("check")).code, 0);
+  const result = await online("history", "vault");
+  assert.equal(result.code, 1);
+  assert.match(result.stdout, /replaced 2 times/);
+  assert.match(result.stdout, /recorded code runs again/);
+  assert.match(
+    result.stdout,
+    new RegExp(`from ${V1}\\n +to +${V2}\\n[^]*from ${V2}\\n +to +${V1}`),
+  );
+});
+
+test("history reads every page when one is full", async () => {
+  await addBoth();
+  await recordAt("vault", 20_000);
+  for (let i = 0; i < 125; i++) (change(30_000, V1, V2), change(30_000, V2, V1));
+  const result = await online("history", "vault");
+  assert.equal(result.code, 1);
+  assert.match(result.stdout, /replaced 250 times/);
+});
+
+test("history separates changes from before the recording", async () => {
+  await addBoth();
+  await recordAt("vault", 20_000);
+  change(15_000, V2, V1);
+  const before = await online("history", "vault");
+  assert.equal(before.code, 0);
+  assert.match(before.stdout, /before it was recorded/);
+
+  // The recorded code was read before this change, even if the clock disagrees.
+  change(19_999, V1, V2);
+  executables.set(A, wasm(V2));
+  const after = await online("history", "vault");
+  assert.equal(after.code, 1);
+  assert.match(after.stdout, /replaced once[^]*It runs other code now/);
+});
+
+test("history never calls an incomplete search safe", async () => {
+  await addBoth();
+  await recordAt("vault", 5_000);
+  const old = await online("history", "vault");
+  assert.equal(old.code, 2);
+  assert.match(old.stdout, /search is incomplete/);
+  assert.match(old.stdout, /no events from before/);
+
+  const reference = await online("history", "pool");
+  assert.equal(reference.code, 2);
+  assert.match(reference.stdout, /code reference leaves no event/);
+
+  refHash = V2;
+  const changed = await online("history", "pool");
+  assert.equal(changed.code, 1);
+  assert.match(changed.stdout, /other code than recorded, without an event/);
+});
+
+test("history shows a switch to a reference", async () => {
+  await addBoth();
+  const ref = xdr.ScVal.scvVec([
+    xdr.ScVal.scvSymbol("ExternalRef"),
+    nativeToScVal(
+      { owner: new Address(OWNER), tag: "\u001b[2J" },
+      { type: { owner: ["symbol", null], tag: ["symbol", "string"] } },
+    ),
+  ]);
+  await recordAt("vault", 20_000);
+  events.push({ ledger: 30_000, id: A, from: wasmValue(V1), to: ref });
+  executables.set(A, externalRef());
+  const result = await online("history", "vault");
+  assert.equal(result.code, 1, result.stderr);
+  assert.ok(result.stdout.includes(`to   reference (owner ${OWNER}, tag "?[2J")`));
+  assert.match(result.stdout, /leaves no event/);
+});
+
+test("history exits with 2 when the search breaks off", async () => {
+  await addBoth();
+  change(44_000, V1, V2);
+  failEvents = (request) => (request >= 3 ? { code: -32603, message: "broken" } : undefined);
+  const broken = await online("history", "vault");
+  assert.equal(broken.code, 2);
+  assert.doesNotMatch(broken.stdout, /not replaced/);
+
+  // A busy server gets another chance.
+  eventRequests = 0;
+  failEvents = (request) => (request === 2 ? { code: -32001, message: "busy" } : undefined);
+  assert.equal((await online("history", "vault")).code, 1);
+
+  assert.equal((await online("history", "unknown")).code, 2);
+});
+
 test("text from the network can't control the terminal", async () => {
   executables.set(B, externalRef("\u001b[2J\u009b1m"));
   const result = await online("hash", B);
@@ -319,6 +516,8 @@ test("wrong usage exits with 2, and --help with 0", async () => {
     ["hash"],
     ["add", "vault"],
     ["check", "extra"],
+    ["history"],
+    ["history", "vault", "--json"],
     ["check", "--yes"],
     ["hash", A, "--json"],
     ["hash", A, "--network", "futurenet"],

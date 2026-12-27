@@ -18,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="https://lock.fuenzer.web.id"><b>Try the demo</b></a> •
   <a href="#the-problem">About</a> •
   <a href="#preview">Preview</a> •
   <a href="#install-the-library">Library</a> •
@@ -32,7 +33,7 @@
 ---
 
 Fuenzer Lock is a Rust library for Stellar smart contracts, with a command line
-tool and a [demo you can run in one command](#run-the-demo). It refuses to pay
+tool and a [demo you can try in your browser](https://lock.fuenzer.web.id). It refuses to pay
 while the code is not the one you approved.
 
 > [!WARNING]
@@ -145,10 +146,18 @@ fuenzer-lock check
 | `add <name> <contract>` | Records a contract in `fuenzer.lock.json` |
 | `check [--json]` | Compares every recorded contract with the network |
 | `update <name> [--yes]` | Shows the old and new hash, then records the new one |
+| `history <name>` | Lists code changes the server still knows, also ones that were undone |
 
 Commit `fuenzer.lock.json` and run `check` in CI. It exits with 0 if every
 contract matches, 1 if one changed, and 2 if it could not check, for example
 because the network is down.
+
+`history` finds what `check` can't: code that was replaced and then put back. It
+prints the period it searched. RPC servers keep events for a limited time, about
+7 days on testnet. It exits with 0 only if it could search back to the day you
+recorded the contract and found no change, with 1 if the code changed, and with 2
+if it can't know. A change of a Protocol 28 code reference leaves no event, so for
+contracts that use one the answer is 2 at best.
 
 The default network is testnet. For mainnet, pass `--network mainnet` and
 `--rpc-url` with a server from the
@@ -161,7 +170,8 @@ library checks inside the transaction.
 
 ## Run the demo
 
-In the cloned folder, after `npm ci`:
+Open [lock.fuenzer.web.id](https://lock.fuenzer.web.id). You need no wallet. Or
+run it in the terminal, in the cloned folder, after `npm ci`:
 
 ```sh
 npm run demo
@@ -204,6 +214,13 @@ One change to shared code, two contracts:
 | Replace the shared code, once | [`2adf10a1`](https://stellar.expert/explorer/testnet/tx/2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709) |
 | Deposit in both vaults | Refused: `CodeChanged` 7002, twice |
 
+Code replaced and put back, which only `history` shows:
+
+| Step | Transaction |
+|---|---|
+| Replace the code | [`21ea9d78`](https://stellar.expert/explorer/testnet/tx/21ea9d7843fdc1f6080dba535163e62269b72d6d67cc0acf22077a44081078ac) |
+| Put the recorded code back | [`5b413ca0`](https://stellar.expert/explorer/testnet/tx/5b413ca05832c9d86ef6d9215cb93d4aaeb88b22c317c91d87b8dce1bad8cee0) |
+
 A refused deposit fails while it is simulated, so it is never sent and has no
 transaction. CI rebuilds the contracts and compares them with the hashes in
 [deployments/testnet.json](deployments/testnet.json).
@@ -215,7 +232,8 @@ transaction. CI rebuilds the contracts and compares them with the hashes in
 2. **A swap that is undone before you pay goes unnoticed.** An owner can change
    the code, edit the records, and put the approved code back. The hash matches
    again, and new deposits can be stolen. Prefer dependencies whose upgrades are
-   time-locked or need several signers, and watch for upgrades.
+   time-locked or need several signers, and run `fuenzer-lock history` to see
+   swaps afterwards.
 3. **Contracts behind the other contract need their own approval.** Only the
    addresses you list in `check_all` are checked.
 4. It protects only contracts that use the library.
@@ -231,8 +249,6 @@ Tests demonstrate limits 1, 2, 6 and 7. See the
 
 ## Roadmap
 
-- `fuenzer-lock history`: list past code changes of a contract, to catch swaps
-  that were undone
 - A maximum amount per dependency, to limit what an owner can steal
 - Finding indirect dependencies automatically
 - Packages on crates.io and npm

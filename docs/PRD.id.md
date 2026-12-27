@@ -53,6 +53,7 @@ CLI saja tidak cukup karena kode bisa berubah setelah pemeriksaan. Library memer
 - C2. `add <nama> <contract>` mencatat kontrak ke `fuenzer.lock.json`.
 - C3. `check` membandingkan semua kontrak dengan catatan.
 - C4. `update <nama>` memperbarui catatan setelah menampilkan hash lama dan baru serta meminta konfirmasi.
+- C5. `history <nama>` menampilkan setiap pergantian kode yang masih disimpan server RPC, termasuk yang sudah dikembalikan, beserta rentang yang diperiksa. Exit code 0 hanya jika rentangnya mencakup sejak kontrak dicatat dan tidak ada pergantian.
 - C5. Exit code: 0 cocok, 1 ada yang berubah, 2 gagal memeriksa. Gangguan jaringan tidak boleh dianggap cocok.
 - C6. CLI hanya membaca data. CLI tidak pernah meminta atau menyimpan secret key.
 
