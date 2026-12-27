@@ -1,26 +1,25 @@
-// The demo as data: four steps, each made of small actions. Every action is
-// recorded once the network confirms it, so a retry or a page reload continues
-// where it stopped.
+// The main demo: the same deposits and the same attack on two vaults.
 
 import { readContractCode } from "@fuenzer-lock/core";
-import { Address, Keypair, nativeToScVal } from "@stellar/stellar-sdk";
-import deployment from "../../../deployments/testnet.json";
+import deployment from "../../../deployments/testnet.json" with { type: "json" };
+import { DemoError, getServer, read, sleep } from "./network.ts";
 import {
-  DemoError,
-  Refused,
-  confirm,
-  fund,
-  getServer,
-  read,
-  send,
-  sleep,
-  type Call,
-  type Pending,
-} from "./network.ts";
+  Demo,
+  STROOPS,
+  address,
+  contracts,
+  depositArgs,
+  fundAccounts,
+  hashArg,
+  publicKey,
+  refusal,
+  toHex,
+  transact,
+  type Progress,
+  type Session,
+  type Step,
+} from "./runner.ts";
 
-const STORAGE_KEY = "fuenzer-lock-demo";
-const STROOPS = 10_000_000;
-const CODE_CHANGED = 7002;
 const FIRST_DEPOSIT = 100;
 const SECOND_DEPOSIT = 50;
 
@@ -31,51 +30,23 @@ interface DemoSet {
   locked_vault: string;
 }
 
-export interface Transaction {
-  label: string;
-  hash: string;
-}
-
-/** What the page shows. Amounts are in XLM and come from the network. */
-export interface View {
-  /** Completed steps, 0 to 4. */
-  step: number;
+/** Amounts are in XLM and come from the network. */
+export interface View extends Progress {
   /** Hash the strategies run now. */
   hash?: string;
   /** Hash the visitor approved. */
   approved?: string;
   plain: { held: number; stolen: number };
   locked: { held: number; kept: number; refusedWith?: number };
-  transactions: Transaction[];
 }
 
-interface Session {
-  factory: string;
-  visitor: string;
-  operator: string;
-  set?: DemoSet;
-  done: string[];
-  pending?: Pending & { action: string };
-  view: View;
-}
+type DemoSession = Session<View, DemoSet>;
 
-interface Action {
-  id: string;
-  busy: string;
-  run(session: Session): Promise<void>;
-}
-
-export const STEPS: { button: string; actions: Action[] }[] = [
+const steps: Step<View, DemoSet>[] = [
   {
     button: "Approve this code",
     actions: [
-      {
-        id: "accounts",
-        busy: "Creating test accounts...",
-        run: async ({ visitor, operator }) => {
-          await Promise.all([visitor, operator].map((secret) => fund(publicKey(secret))));
-        },
-      },
+      fundAccounts,
       {
         id: "create",
         busy: "Creating your contracts...",
@@ -99,7 +70,7 @@ export const STEPS: { button: string; actions: Action[] }[] = [
             signer: session.visitor,
             contract: contracts(session).locked_vault,
             method: "approve_strategy",
-            args: [nativeToScVal(fromHex(hash))],
+            args: [hashArg(hash)],
           });
           session.view.approved = hash;
         },
@@ -183,80 +154,33 @@ export const STEPS: { button: string; actions: Action[] }[] = [
   },
 ];
 
-/** The hash new demo sets start with, read from the factory on testnet. */
-export async function initialHash(): Promise<string> {
-  const config = await read<{ strategy_hash: Uint8Array }>({
+export const createDemo = () =>
+  new Demo<View, DemoSet>({
+    storageKey: "fuenzer-lock-demo",
     contract: deployment.contracts.demoFactory,
+    steps,
+    emptyView: () => ({
+      step: 0,
+      plain: { held: 0, stolen: 0 },
+      locked: { held: 0, kept: 0 },
+      transactions: [],
+    }),
+    prepare: async (view) => {
+      view.hash ??= await configuredHash(deployment.contracts.demoFactory);
+    },
+  });
+
+/** The hash new sets start with, read from the contract that creates them. */
+export async function configuredHash(contract: string): Promise<string> {
+  const config = await read<{ strategy_hash: Uint8Array }>({
+    contract,
     method: "config",
     args: [],
   });
   return toHex(config.strategy_hash);
 }
 
-export class Demo {
-  #session: Session;
-
-  constructor() {
-    this.#session = load() ?? newSession();
-  }
-
-  get view(): View {
-    return this.#session.view;
-  }
-
-  /** Run the next step. `onProgress` is called whenever something changed. */
-  async next(onProgress: (busy: string) => void): Promise<void> {
-    const session = this.#session;
-    const step = STEPS[session.view.step];
-    if (!step) return;
-    for (const action of step.actions) {
-      if (session.done.includes(action.id)) continue;
-      onProgress(action.busy);
-      await action.run(session);
-      session.done.push(action.id);
-      session.pending = undefined;
-      save(session);
-      onProgress(action.busy);
-    }
-    session.view.step++;
-    save(session);
-  }
-
-  restart(): void {
-    const { hash, approved } = this.view;
-    this.#session = newSession();
-    // New sets start with the code that was approved in this one.
-    this.#session.view.hash = approved ?? hash;
-    save(this.#session);
-  }
-}
-
-async function transact(
-  session: Session,
-  action: string,
-  label: string,
-  { signer, ...call }: Call & { signer: string },
-): Promise<unknown> {
-  // An earlier attempt may have gone through after all.
-  const earlier = session.pending?.action === action ? session.pending : undefined;
-  let result = earlier && (await confirm(earlier).catch(ignoreFailedTransaction));
-  result ??= await send(Keypair.fromSecret(signer), call, (pending) => {
-    session.pending = { ...pending, action };
-    save(session);
-  });
-  if (!session.view.transactions.some(({ hash }) => hash === result.hash)) {
-    session.view.transactions.push({ label, hash: result.hash });
-  }
-  return result.value;
-}
-
-/** A failed transaction changed nothing, so the action can be sent again. */
-function ignoreFailedTransaction(error: unknown): undefined {
-  if (error instanceof DemoError && error.cause === undefined) return undefined;
-  throw error;
-}
-
-function deposit(session: Session, action: string, vault: "plain" | "locked", amount: number) {
+function deposit(session: DemoSession, action: string, vault: "plain" | "locked", amount: number) {
   return transact(session, action, `Deposit ${amount} XLM in the ${vault} vault`, {
     signer: session.visitor,
     contract: contracts(session)[`${vault}_vault`],
@@ -265,35 +189,17 @@ function deposit(session: Session, action: string, vault: "plain" | "locked", am
   });
 }
 
-function depositArgs(session: Session, amount: number) {
-  return [
-    address(publicKey(session.visitor)),
-    nativeToScVal(BigInt(amount * STROOPS), { type: "i128" }),
-  ];
-}
-
-async function replaceCode(session: Session, action: string, vault: "plain" | "locked") {
+async function replaceCode(session: DemoSession, action: string, vault: "plain" | "locked") {
   await transact(session, action, `Replace the code behind the ${vault} vault`, {
     signer: session.operator,
     contract: contracts(session)[`${vault}_strategy`],
     method: "upgrade",
-    args: [nativeToScVal(fromHex(deployment.wasmHashes.strategyEvil))],
+    args: [hashArg(deployment.wasmHashes.strategyEvil)],
   });
 }
 
-/** Simulate a call that must be refused because the code changed. */
-async function refusal(call: Call): Promise<number> {
-  try {
-    await read(call);
-  } catch (error) {
-    if (error instanceof Refused && error.code === CODE_CHANGED) return error.code;
-    throw error;
-  }
-  throw new DemoError("The locked vault did not refuse the deposit. Nothing was sent.");
-}
-
 /** The hash both strategies run. They always change together in this demo. */
-async function strategyHash(session: Session): Promise<string> {
+async function strategyHash(session: DemoSession): Promise<string> {
   const server = await getServer();
   const { plain_strategy, locked_strategy } = contracts(session);
   const previous = session.view.approved;
@@ -318,7 +224,7 @@ async function balance(id: string): Promise<number> {
   return Number(stroops) / STROOPS;
 }
 
-async function vaultBalance(session: Session, vault: string): Promise<number> {
+async function vaultBalance(session: DemoSession, vault: string): Promise<number> {
   const stroops = await read<bigint>({
     contract: vault,
     method: "balance",
@@ -326,47 +232,3 @@ async function vaultBalance(session: Session, vault: string): Promise<number> {
   });
   return Number(stroops) / STROOPS;
 }
-
-function contracts(session: Session): DemoSet {
-  if (!session.set) throw new DemoError("Your contracts are missing. Start over.");
-  return session.set;
-}
-
-function newSession(): Session {
-  return {
-    factory: deployment.contracts.demoFactory,
-    visitor: Keypair.random().secret(),
-    operator: Keypair.random().secret(),
-    done: [],
-    view: {
-      step: 0,
-      plain: { held: 0, stolen: 0 },
-      locked: { held: 0, kept: 0 },
-      transactions: [],
-    },
-  };
-}
-
-function load(): Session | undefined {
-  try {
-    const session = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "null") as Session | null;
-    return session?.factory === deployment.contracts.demoFactory ? session : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-function save(session: Session): void {
-  try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-  } catch {
-    // Without storage the demo still works, it just can't survive a reload.
-  }
-}
-
-const publicKey = (secret: string) => Keypair.fromSecret(secret).publicKey();
-const address = (id: string) => new Address(id).toScVal();
-const fromHex = (hex: string) =>
-  Uint8Array.from(hex.match(/../g) ?? [], (byte) => Number.parseInt(byte, 16));
-const toHex = (bytes: Uint8Array) =>
-  Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");

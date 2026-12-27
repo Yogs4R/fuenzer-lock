@@ -17,6 +17,7 @@
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test packages/cli/test/*.test.ts",
     "test:testnet": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-cli-testnet.ts",
     "demo": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/demo.ts",
+    "record": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/record-runs.ts",
     "deploy:testnet": "./scripts/deploy-testnet.sh"
   },
   "dependencies": {

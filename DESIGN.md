@@ -41,9 +41,10 @@ Phone first at 390 px. The headline, hash, vaults and button fit in about one ph
 
 | Section | Content |
 |---|---|
-| Navbar | Name, Demo, How it works, Install, FAQ, GitHub button. On a phone the links go behind a "Menu" button |
+| Navbar | Name, Demo, How it works, Install, FAQ, GitHub button. On a phone, from the right: a hamburger icon, then the GitHub button. The menu opens over the demo without moving it. No hamburger on desktop |
 | Demo (`#demo`) | Headline, intro, hash grid, two vaults, one button |
 | Transactions | "Every step is a real transaction", list with explorer links |
+| Shared code (`#shared`) | The Protocol 28 demo: two contracts, one change, both payments refused |
 | How it works (`#how`) | Approve, Check, Refuse |
 | Install (`#install`) | Two tabs, "Rust library" and "Command line", with a Copy button on every snippet |
 | What it can't do | Three limits, always visible, never hidden in the FAQ |
@@ -75,7 +76,7 @@ One button moves through the demo:
 | 4 | Deposit 50 XLM more | Plain: 5 stolen squares. Locked: 5 kept squares, "CodeChanged 7002" |
 | End | Start over | New accounts and a new demo set |
 
-Real testnet steps take several seconds. While waiting, the button says what is happening ("Depositing...") and stays disabled. On failure, say what failed and offer "Try again".
+Real testnet steps take several seconds. While waiting, the button says what is happening ("Depositing...") and stays disabled. On failure, say what failed and offer "Try again" and "See a recorded run". A recorded run is labelled with its date.
 Never show a result before the network confirms it.
 Every amount, hash and link comes from the network. The refusal has no transaction link because it fails in simulation.
 

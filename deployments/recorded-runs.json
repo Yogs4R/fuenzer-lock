@@ -1,0 +1,259 @@
+{
+  "main": {
+    "recordedAt": "2026-12-27T01:36:36.305Z",
+    "buttons": [
+      "Approve this code",
+      "Deposit 100 XLM in each vault",
+      "Replace the code",
+      "Deposit 50 XLM more"
+    ],
+    "views": [
+      {
+        "step": 0,
+        "plain": {
+          "held": 0,
+          "stolen": 0
+        },
+        "locked": {
+          "held": 0,
+          "kept": 0
+        },
+        "transactions": [],
+        "hash": "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6"
+      },
+      {
+        "step": 1,
+        "plain": {
+          "held": 0,
+          "stolen": 0
+        },
+        "locked": {
+          "held": 0,
+          "kept": 0
+        },
+        "transactions": [
+          {
+            "label": "Create your set of contracts",
+            "hash": "5c5a854fbdef883f4a27d08935b9a886df83afa0baaaabc1783b6bd2e30eaa90"
+          },
+          {
+            "label": "Approve the code",
+            "hash": "f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3"
+          }
+        ],
+        "hash": "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6",
+        "approved": "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6"
+      },
+      {
+        "step": 2,
+        "plain": {
+          "held": 100,
+          "stolen": 0
+        },
+        "locked": {
+          "held": 100,
+          "kept": 0
+        },
+        "transactions": [
+          {
+            "label": "Create your set of contracts",
+            "hash": "5c5a854fbdef883f4a27d08935b9a886df83afa0baaaabc1783b6bd2e30eaa90"
+          },
+          {
+            "label": "Approve the code",
+            "hash": "f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3"
+          },
+          {
+            "label": "Deposit 100 XLM in the plain vault",
+            "hash": "9da30c96666483f012fb609f06f91fe5eb9155d6adabe4066782fd7be662b27b"
+          },
+          {
+            "label": "Deposit 100 XLM in the locked vault",
+            "hash": "d3694130b24622c54ba23040b0d462d5ba3a4e34967fc70a7ca95633e044f350"
+          }
+        ],
+        "hash": "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6",
+        "approved": "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6"
+      },
+      {
+        "step": 3,
+        "plain": {
+          "held": 100,
+          "stolen": 0
+        },
+        "locked": {
+          "held": 100,
+          "kept": 0
+        },
+        "transactions": [
+          {
+            "label": "Create your set of contracts",
+            "hash": "5c5a854fbdef883f4a27d08935b9a886df83afa0baaaabc1783b6bd2e30eaa90"
+          },
+          {
+            "label": "Approve the code",
+            "hash": "f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3"
+          },
+          {
+            "label": "Deposit 100 XLM in the plain vault",
+            "hash": "9da30c96666483f012fb609f06f91fe5eb9155d6adabe4066782fd7be662b27b"
+          },
+          {
+            "label": "Deposit 100 XLM in the locked vault",
+            "hash": "d3694130b24622c54ba23040b0d462d5ba3a4e34967fc70a7ca95633e044f350"
+          },
+          {
+            "label": "Replace the code behind the plain vault",
+            "hash": "20d266c2728a370d2666830ed2ab7497fb310ab2e37055994a992f7cec84f021"
+          },
+          {
+            "label": "Replace the code behind the locked vault",
+            "hash": "f3f8b3188ddaf6b101bc8fd05496d7d53a900263abee7764ac0cd7641fb04de2"
+          }
+        ],
+        "hash": "e9ef1b6508bddc4036ed45fe8c7b03b988c6c9e4b23e08130f1548b75cd1b17e",
+        "approved": "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6"
+      },
+      {
+        "step": 4,
+        "plain": {
+          "held": 100,
+          "stolen": 50
+        },
+        "locked": {
+          "held": 100,
+          "kept": 50,
+          "refusedWith": 7002
+        },
+        "transactions": [
+          {
+            "label": "Create your set of contracts",
+            "hash": "5c5a854fbdef883f4a27d08935b9a886df83afa0baaaabc1783b6bd2e30eaa90"
+          },
+          {
+            "label": "Approve the code",
+            "hash": "f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3"
+          },
+          {
+            "label": "Deposit 100 XLM in the plain vault",
+            "hash": "9da30c96666483f012fb609f06f91fe5eb9155d6adabe4066782fd7be662b27b"
+          },
+          {
+            "label": "Deposit 100 XLM in the locked vault",
+            "hash": "d3694130b24622c54ba23040b0d462d5ba3a4e34967fc70a7ca95633e044f350"
+          },
+          {
+            "label": "Replace the code behind the plain vault",
+            "hash": "20d266c2728a370d2666830ed2ab7497fb310ab2e37055994a992f7cec84f021"
+          },
+          {
+            "label": "Replace the code behind the locked vault",
+            "hash": "f3f8b3188ddaf6b101bc8fd05496d7d53a900263abee7764ac0cd7641fb04de2"
+          },
+          {
+            "label": "Deposit 50 XLM in the plain vault",
+            "hash": "0d29bb10968379df96cd228c7399121a1663986f1604e39b764395148ab10849"
+          }
+        ],
+        "hash": "e9ef1b6508bddc4036ed45fe8c7b03b988c6c9e4b23e08130f1548b75cd1b17e",
+        "approved": "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6"
+      }
+    ]
+  },
+  "shared": {
+    "recordedAt": "2026-12-27T01:36:21.121Z",
+    "buttons": [
+      "Approve both contracts",
+      "Replace the shared code",
+      "Deposit 50 XLM for each"
+    ],
+    "views": [
+      {
+        "step": 0,
+        "transactions": [],
+        "hashes": [
+          "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6",
+          "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6"
+        ]
+      },
+      {
+        "step": 1,
+        "transactions": [
+          {
+            "label": "Create two contracts that share code",
+            "hash": "8474078424b6ca1691ccf51bcd783403813eb67a165d666990ffdba4056819ec"
+          },
+          {
+            "label": "Approve the code of contract A",
+            "hash": "6cbe6440e43147a92473192fa25ad900940a685dd7d469a696ba73c8539b0248"
+          },
+          {
+            "label": "Approve the code of contract B",
+            "hash": "644ecd541e67816b679a0a83f340f0bc477c8b73b209e29692013ef905a517d6"
+          }
+        ],
+        "hashes": [
+          "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6",
+          "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6"
+        ],
+        "approved": "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6"
+      },
+      {
+        "step": 2,
+        "transactions": [
+          {
+            "label": "Create two contracts that share code",
+            "hash": "8474078424b6ca1691ccf51bcd783403813eb67a165d666990ffdba4056819ec"
+          },
+          {
+            "label": "Approve the code of contract A",
+            "hash": "6cbe6440e43147a92473192fa25ad900940a685dd7d469a696ba73c8539b0248"
+          },
+          {
+            "label": "Approve the code of contract B",
+            "hash": "644ecd541e67816b679a0a83f340f0bc477c8b73b209e29692013ef905a517d6"
+          },
+          {
+            "label": "Replace the shared code, once",
+            "hash": "2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709"
+          }
+        ],
+        "hashes": [
+          "e9ef1b6508bddc4036ed45fe8c7b03b988c6c9e4b23e08130f1548b75cd1b17e",
+          "e9ef1b6508bddc4036ed45fe8c7b03b988c6c9e4b23e08130f1548b75cd1b17e"
+        ],
+        "approved": "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6"
+      },
+      {
+        "step": 3,
+        "transactions": [
+          {
+            "label": "Create two contracts that share code",
+            "hash": "8474078424b6ca1691ccf51bcd783403813eb67a165d666990ffdba4056819ec"
+          },
+          {
+            "label": "Approve the code of contract A",
+            "hash": "6cbe6440e43147a92473192fa25ad900940a685dd7d469a696ba73c8539b0248"
+          },
+          {
+            "label": "Approve the code of contract B",
+            "hash": "644ecd541e67816b679a0a83f340f0bc477c8b73b209e29692013ef905a517d6"
+          },
+          {
+            "label": "Replace the shared code, once",
+            "hash": "2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709"
+          }
+        ],
+        "hashes": [
+          "e9ef1b6508bddc4036ed45fe8c7b03b988c6c9e4b23e08130f1548b75cd1b17e",
+          "e9ef1b6508bddc4036ed45fe8c7b03b988c6c9e4b23e08130f1548b75cd1b17e"
+        ],
+        "approved": "26a8e406167052139016b79f75eaed9be801574912d6e84f47cc4644fbfb11b6",
+        "refusedWith": [
+          7002,
+          7002
+        ]
+      }
+    ]
+  }
+}

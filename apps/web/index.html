@@ -9,15 +9,32 @@
       content="A Stellar contract library and CLI that refuses to pay another contract while its code is not the one you approved. Try the attack on testnet, no wallet needed."
     />
     <meta name="theme-color" content="#F7F8F8" />
+    <link rel="canonical" href="https://lock.fuenzer.web.id/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lock.fuenzer.web.id/" />
+    <meta property="og:site_name" content="Fuenzer Lock" />
+    <meta property="og:title" content="When the code changes, the money stops." />
+    <meta
+      property="og:description"
+      content="A Stellar contract library that refuses to pay another contract while its code is not the one you approved."
+    />
+    <meta property="og:image" content="https://lock.fuenzer.web.id/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A 64-character code hash with 59 characters turned red, next to the words: When the code changes, the money stops."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
     <a class="skip" href="#demo">Skip to the demo</a>
     <header class="navbar">
       <a class="name" href="#demo">Fuenzer Lock</a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">
-        Menu
-      </button>
       <nav id="menu" aria-label="Sections">
         <a href="#demo">Demo</a>
         <a href="#how">How it works</a>
@@ -34,6 +51,13 @@
           <span class="github-count" hidden></span>
         </span>
       </a>
+      <button
+        class="menu-button"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="menu"
+      ></button>
     </header>
 
     <main>
@@ -49,7 +73,7 @@
         <div class="demo-state">
           <div class="code-heading">
             <h2>Code of the other contract</h2>
-            <p id="code-status" aria-hidden="true"></p>
+            <p id="code-status" class="code-status" aria-hidden="true"></p>
           </div>
           <div id="hash" class="hash" role="img" aria-label="Code hash, loading"></div>
           <div class="vaults">
@@ -69,15 +93,246 @@
         </div>
 
         <div class="demo-action">
-          <button id="next" class="button" type="button" aria-disabled="true">
+          <p class="recorded-label" role="status" hidden></p>
+          <button class="button next" type="button" aria-disabled="true">
             Reading the code from testnet...
           </button>
-          <p class="note"><span id="step"></span>Testnet, no real money.</p>
-          <p id="problem" class="problem" role="alert" hidden></p>
+          <p class="note"><span class="step"></span>Testnet, no real money.</p>
+          <p class="problem" role="alert" hidden></p>
+          <button class="button secondary see-recorded" type="button" hidden>
+            See a recorded run
+          </button>
           <noscript><p class="problem">The demo needs JavaScript.</p></noscript>
         </div>
-        <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+      </section>
+
+      <section class="section" id="transactions" aria-labelledby="transactions-title">
+        <div>
+          <h2 id="transactions-title">Every step is a real transaction</h2>
+          <p>
+            The demo runs on the Stellar testnet with accounts made for this visit. Open any
+            transaction in the explorer and check it yourself.
+          </p>
+        </div>
+        <div>
+          <p id="transactions-recorded" class="recorded-label" hidden>
+            These transactions are from the recorded run.
+          </p>
+          <p id="transactions-empty" class="empty">
+            Nothing yet. Each transaction appears here once testnet confirms it.
+          </p>
+          <ul id="transactions-list" class="transactions"></ul>
+        </div>
+      </section>
+
+      <section class="section" id="shared" aria-labelledby="shared-title">
+        <div>
+          <h2 id="shared-title">One change can replace the code of many contracts</h2>
+          <p>
+            Since Protocol 28, contracts can share one code reference. Whoever controls it replaces
+            the code of all of them at once. Fuenzer Lock follows the reference to the code each
+            contract really runs.
+          </p>
+          <div class="shared-action">
+          <p class="recorded-label" role="status" hidden></p>
+          <button class="button next" type="button" aria-disabled="true">
+            Reading the code from testnet...
+          </button>
+          <p class="note"><span class="step"></span>Testnet, no real money.</p>
+          <p class="problem" role="alert" hidden></p>
+          <button class="button secondary see-recorded" type="button" hidden>
+            See a recorded run
+          </button>
+          </div>
+        </div>
+        <div>
+          <section class="contract" id="shared-a" aria-labelledby="shared-a-name">
+            <div class="code-heading">
+              <h3 id="shared-a-name">Contract A</h3>
+              <p class="code-status" aria-hidden="true"></p>
+            </div>
+            <div class="hash" role="img" aria-label="Code hash, loading"></div>
+            <p class="outcome"></p>
+          </section>
+          <section class="contract" id="shared-b" aria-labelledby="shared-b-name">
+            <div class="code-heading">
+              <h3 id="shared-b-name">Contract B</h3>
+              <p class="code-status" aria-hidden="true"></p>
+            </div>
+            <div class="hash" role="img" aria-label="Code hash, loading"></div>
+            <p class="outcome"></p>
+          </section>
+          <ul id="shared-transactions" class="transactions"></ul>
+        </div>
+      </section>
+
+      <section class="section" id="how" aria-labelledby="how-title">
+        <div>
+          <h2 id="how-title">How it works</h2>
+          <p>
+            Every Stellar contract has a hash that identifies its code. Different code has a
+            different hash.
+          </p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Approve</h3>
+            <p>
+              You review the other contract's code and approve its hash. Your contract stores that
+              hash. Only your admin can change it.
+            </p>
+          </li>
+          <li>
+            <h3>Check</h3>
+            <p>
+              Right before it pays, your contract reads the hash the other contract runs now and
+              compares the two. This happens inside the same transaction.
+            </p>
+          </li>
+          <li>
+            <h3>Refuse</h3>
+            <p>
+              If the hashes differ, the call fails and the whole transaction is undone. The payment
+              never leaves the wallet.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="install" aria-labelledby="install-title">
+        <div>
+          <h2 id="install-title">Install</h2>
+          <p>
+            The library refuses the payment. The command line tool warns you earlier, in your
+            terminal or in CI.
+          </p>
+        </div>
+        <div>
+          <div class="tabs" role="tablist" aria-labelledby="install-title" hidden>
+            <button type="button" role="tab" id="tab-library" aria-controls="panel-library">
+              Rust library
+            </button>
+            <button type="button" role="tab" id="tab-cli" aria-controls="panel-cli">
+              Command line
+            </button>
+          </div>
+          <div role="tabpanel" id="panel-library" aria-labelledby="tab-library">
+            <p>In your contract's folder, with soroban-sdk 30:</p>
+            <div class="snippet"><pre tabindex="0"><code>cargo add fuenzer-lock --git https://github.com/Yogs4R/fuenzer-lock</code></pre></div>
+            <p>Let your admin approve the hash they reviewed:</p>
+            <div class="snippet"><pre tabindex="0"><code>pub fn approve_strategy(env: Env, expected: BytesN&lt;32&gt;) -&gt; Result&lt;(), LockError&gt; {
+    // Read the admin from storage. Never take it from the caller.
+    fuenzer_lock::approve(&amp;env, &amp;admin(&amp;env), &amp;strategy(&amp;env), &amp;expected)
+}</code></pre></div>
+            <p>Check right before the call, with nothing in between:</p>
+            <div class="snippet"><pre tabindex="0"><code>fuenzer_lock::check(&amp;env, &amp;strategy)?;
+StrategyClient::new(&amp;env, &amp;strategy).deposit(&amp;vault, &amp;amount);</code></pre></div>
+            <p>
+              <a href="https://github.com/Yogs4R/fuenzer-lock/blob/main/contracts/vault-locked/src/lib.rs">See a complete vault</a>
+            </p>
+          </div>
+          <div role="tabpanel" id="panel-cli" aria-labelledby="tab-cli">
+            <p>Needs Node.js 22.12 or newer:</p>
+            <div class="snippet"><pre tabindex="0"><code>git clone https://github.com/Yogs4R/fuenzer-lock.git
+cd fuenzer-lock
+npm ci
+npm install -g ./packages/cli</code></pre></div>
+            <p>In your own project, record a contract you depend on:</p>
+            <div class="snippet"><pre tabindex="0"><code>fuenzer-lock add factory CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK</code></pre></div>
+            <p>Then check it, for example in CI:</p>
+            <div class="snippet"><pre tabindex="0"><code>fuenzer-lock check</code></pre></div>
+            <p>
+              The exit code is 0 if every contract matches, 1 if one changed, and 2 if the network
+              could not be read.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="limits" aria-labelledby="limits-title">
+        <div>
+          <h2 id="limits-title">What it can't do</h2>
+          <p><a href="https://github.com/Yogs4R/fuenzer-lock/blob/main/docs/SECURITY-REVIEW.md">Read the security review</a></p>
+        </div>
+        <ul class="limits">
+          <li>
+            <strong>Money already inside the other contract is still at risk.</strong> Fuenzer Lock
+            stops new payments, not a theft of what is already there.
+          </li>
+          <li>
+            <strong>A swap that is undone before you pay goes unnoticed.</strong> An owner can
+            change the code, edit the records, and put the approved code back.
+          </li>
+          <li>
+            <strong>Contracts behind the other contract need their own approval.</strong> Only the
+            addresses you list are checked.
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div><h2 id="faq-title">Questions</h2></div>
+        <div class="questions">
+          <details>
+            <summary>What if the other contract ships a good update?</summary>
+            <p>
+              Payments stop until your admin approves the new hash. If you know about the update in
+              advance, approve the next hash early and your contract switches over without a pause.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need the library and the command line tool?</summary>
+            <p>
+              The library is the part that refuses. The command line tool only warns you, because
+              code can still change after it looks. It is useful on its own if you can't change your
+              contract.
+            </p>
+          </details>
+          <details>
+            <summary>Can users withdraw after the code changes?</summary>
+            <p>
+              That is your contract's decision. The demo vault stops normal withdrawals and offers an
+              emergency exit that skips the check. That exit runs code nobody approved, so users
+              should refuse any extra transfer it asks them to sign.
+            </p>
+          </details>
+          <details>
+            <summary>Has it been audited?</summary>
+            <p>
+              No third party has audited it. An AI-assisted self-review found three limits that
+              contracts on Stellar can't detect today. They are documented, and each has a test.
+            </p>
+          </details>
+          <details>
+            <summary>Is the demo safe to run?</summary>
+            <p>
+              Yes. It needs no wallet and uses testnet money that has no value. The keys are made in
+              your browser and stay in this tab.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <h2 id="closing-title">Know when the code you pay has changed.</h2>
+        <div class="closing-actions">
+          <a class="button" href="#install">Add it to your contract</a>
+          <a class="button secondary" href="#demo">Run the demo</a>
+        </div>
       </section>
     </main>
+
+    <footer class="footer">
+      <p>
+        Made by <a href="https://github.com/Yogs4R">Yogs4R</a>. MIT license. Not audited.
+      </p>
+      <nav aria-label="Project">
+        <a href="https://github.com/Yogs4R/fuenzer-lock#readme">Docs</a>
+        <a href="https://github.com/Yogs4R/fuenzer-lock/blob/main/docs/SECURITY-REVIEW.md">Security review</a>
+        <a href="https://github.com/Yogs4R/fuenzer-lock/issues">Report a problem</a>
+        <a href="https://github.com/Yogs4R/fuenzer-lock">GitHub</a>
+      </nav>
+    </footer>
+    <p id="announcer" class="visually-hidden" aria-live="polite"></p>
   </body>
 </html>
