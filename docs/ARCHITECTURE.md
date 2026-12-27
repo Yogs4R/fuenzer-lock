@@ -1,6 +1,6 @@
 # Architecture
 
-English version of [`ARCHITECTURE.md`](../ARCHITECTURE.md), which is in
+English version of [`ARCHITECTURE.id.md`](ARCHITECTURE.id.md), which is in
 Indonesian.
 
 ```mermaid
@@ -108,6 +108,12 @@ which is labelled.
 
 GitHub Actions deploys the site after all tests pass. To build for another path,
 set `BASE_PATH`, for example `BASE_PATH=/fuenzer-lock/`.
+
+The text of the page is in the HTML, so search engines and AI tools can read it
+without JavaScript. `llms.txt` has a summary, and `/privacy` says what the site
+stores and contacts.
+
+A tag like `v0.1.0` publishes a release. See [RELEASING.md](RELEASING.md).
 
 ## Security
 

@@ -1,6 +1,6 @@
 # Product requirements
 
-English version of [`PRD.md`](../PRD.md), which is in Indonesian.
+English version of [`PRD.id.md`](PRD.id.md), which is in Indonesian.
 
 ## Summary
 

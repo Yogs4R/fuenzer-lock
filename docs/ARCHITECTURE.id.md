@@ -39,7 +39,7 @@ AGENTS.md                   aturan dan referensi untuk semua AI agent
 CLAUDE.md                   penunjuk singkat ke AGENTS.md
 .mcp.json                   server MCP dokumentasi Stellar
 .claude/skills/             skill resmi Stellar yang relevan
-docs/                       tinjauan keamanan, lalu PRD dan ARCHITECTURE versi Inggris
+docs/                       rencana, PRD, arsitektur, tinjauan keamanan, cara merilis. `.id.md` berbahasa Indonesia
 ```
 
 ## Stack
@@ -186,7 +186,9 @@ Demo kedua (`#shared`) memakai kontrak `shared-code`: satu transaksi mengganti k
 
 Jika testnet bermasalah, halaman menawarkan "Try again" dan rekaman dari `deployments/recorded-runs.json` yang diberi label.
 
-Rilis: GitHub Actions men-deploy `apps/web` ke GitHub Pages setelah semua tes lulus. Base path mengikuti pengaturan Pages: `/` di domain sendiri, `/fuenzer-lock/` di alamat bawaan. Untuk build manual, pakai variabel `BASE_PATH`.
+Rilis: GitHub Actions men-deploy `apps/web` ke GitHub Pages setelah semua tes lulus. Base path mengikuti pengaturan Pages: `/` di domain sendiri, `/fuenzer-lock/` di alamat bawaan. Untuk build manual, pakai variabel `BASE_PATH`. Halaman privasi (`privacy.html`) tersedia di `/privacy`.
+
+Tag `v*.*.*` menjalankan `.github/workflows/release.yml`: npm, crates.io, dan GitHub Release. Lihat [RELEASING.md](RELEASING.md).
 
 Akun sementara hanya disimpan di `sessionStorage`. Tidak ada secret di repo atau di hasil build.
 

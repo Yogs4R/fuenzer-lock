@@ -4,7 +4,7 @@ Target submit: **29 Desember 2026, 18.00 WIB**. Deadline resmi: 30 Desember, 03.
 
 ## Aturan untuk AI agent
 
-- Baca `AGENTS.md`, `PRD.md`, dan `ARCHITECTURE.md` sebelum mulai. Jika bertentangan dengan kenyataan, perbarui dokumennya dan beri tahu saya.
+- Baca `AGENTS.md`, `PRD.id.md`, dan `ARCHITECTURE.id.md` sebelum mulai. Jika bertentangan dengan kenyataan, perbarui dokumennya dan beri tahu saya.
 - Kerjakan fase secara berurutan. Centang tugas di file ini, lalu commit dan push setiap tugas selesai.
 - **BERHENTI** hanya di tiga titik yang ditandai, atau jika ada hambatan yang butuh tindakan saya.
 - Jangan mencentang tugas yang belum dijalankan. Sertakan bukti: hasil tes, contract ID, atau hash transaksi.
@@ -14,7 +14,7 @@ Target submit: **29 Desember 2026, 18.00 WIB**. Deadline resmi: 30 Desember, 03.
 ## Persiapan oleh saya
 
 - [x] Repo publik `fuenzer-lock` dibuat dan terhubung ke AI agent
-- [x] `AGENTS.md`, `PRD.md`, `ARCHITECTURE.md`, dan `PLANNING.md` ada di folder utama repo
+- [x] `AGENTS.md`, PRD, ARCHITECTURE, dan PLANNING ada di repo (tiga yang terakhir dipindah ke `docs/` pada 27 Des)
 - [x] Allowed domains berisi `*.stellar.org` dan `static.rust-lang.org`
 - [x] Sudah menekan Register di halaman DoraHacks
 
@@ -118,6 +118,15 @@ Bukti:
 - [x] Periksa tidak ada secret di riwayat git
 - [x] Terjemahkan PRD dan ARCHITECTURE ke bahasa Inggris di `docs/`
 - [x] Siapkan teks submission DoraHacks
+
+Tambahan sebelum rilis (27 Des):
+
+- [x] SEO: title, description, canonical, Open Graph, Twitter card, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`, favicon dari logo
+- [x] Halaman `/privacy` sesuai kode: diuji di Chromium, tanpa cookie dan `localStorage`, hanya menghubungi GitHub API, Stellar RPC, dan Friendbot
+- [x] Semua teks utama terbaca tanpa JavaScript
+- [x] README, CONTRIBUTING, SECURITY, dan CODE_OF_CONDUCT
+- [x] Alur rilis `release.yml` ditulis. Paket npm dipasang dan dijalankan dari folder kosong, `cargo publish --dry-run` lulus
+- [ ] Rilis `v0.1.0` ke GitHub, npm, dan crates.io (perlu `NPM_TOKEN` dan `CARGO_REGISTRY_TOKEN`)
 
 **BERHENTI 3:** saya mencoba website dari HP dan memeriksa README.
 
