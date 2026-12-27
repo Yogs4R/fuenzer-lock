@@ -1,13 +1,42 @@
-# Fuenzer Lock
+<p align="center">
+  <img src="apps/web/public/og.png" alt="Fuenzer Lock: when the code changes, the money stops" width="70%" />
+</p>
 
-**package-lock for smart contracts: if a dependency's code changes, your
-contract stops sending it money.**
+<h1 align="center">Fuenzer Lock</h1>
+
+<p align="center">
+  <b>package-lock for smart contracts</b><br>
+  If a dependency's code changes, your Stellar contract stops sending it money.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Yogs4R/fuenzer-lock/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Yogs4R/fuenzer-lock/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" /></a>
+  <img src="https://img.shields.io/badge/Stellar-testnet-15181B?style=flat-square&logo=stellar&logoColor=white" alt="Stellar testnet" />
+  <img src="https://img.shields.io/badge/soroban--sdk-30-1F3DFF?style=flat-square&logo=rust&logoColor=white" alt="soroban-sdk 30" />
+  <img src="https://img.shields.io/badge/Node.js-22.12%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22.12 or newer" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="MIT license" /></a>
+</p>
+
+<p align="center">
+  <a href="#the-problem">About</a> •
+  <a href="#preview">Preview</a> •
+  <a href="#install-the-library">Library</a> •
+  <a href="#install-the-command-line-tool">Command line</a> •
+  <a href="#run-the-demo">Demo</a> •
+  <a href="#proof-on-testnet">Proof</a> •
+  <a href="#limits">Limits</a> •
+  <a href="docs/ARCHITECTURE.md">Architecture</a> •
+  <a href="docs/SECURITY-REVIEW.md">Security review</a>
+</p>
+
+---
 
 Fuenzer Lock is a Rust library for Stellar smart contracts, with a command line
 tool and a [demo you can run in one command](#run-the-demo). It refuses to pay
 while the code is not the one you approved.
 
-Testnet demo. Not audited.
+> [!WARNING]
+> Testnet demo. Not audited.
 
 ## The problem
 
@@ -32,6 +61,17 @@ the reference replaces the code of all of them with one change.
 2. **Check.** Right before it pays, your contract compares the hash the
    dependency runs now with the approved one, in the same transaction.
 3. **Refuse.** If they differ, the call fails and the transaction is undone.
+
+## Preview
+
+<p align="center">
+  <img src="docs/images/demo-desktop.png" alt="The website after the attack: the plain vault lost 50 XLM, the locked vault lost nothing" width="72%" />
+  &nbsp;
+  <img src="docs/images/demo-phone.png" alt="The same screen on a phone" width="20%" />
+</p>
+<p align="center">
+  <i>Both vaults got the same payment after the code was replaced. Only one checked.</i>
+</p>
 
 ## Install the library
 
@@ -145,23 +185,23 @@ One run of the demo, recorded on 27 December 2026:
 
 | Step | Transaction |
 |---|---|
-| Create your set of contracts | [`5c5a854fbdef883f4a27d08935b9a886df83afa0baaaabc1783b6bd2e30eaa90`](https://stellar.expert/explorer/testnet/tx/5c5a854fbdef883f4a27d08935b9a886df83afa0baaaabc1783b6bd2e30eaa90) |
-| Approve the code | [`f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3`](https://stellar.expert/explorer/testnet/tx/f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3) |
-| Deposit 100 XLM in the plain vault | [`9da30c96666483f012fb609f06f91fe5eb9155d6adabe4066782fd7be662b27b`](https://stellar.expert/explorer/testnet/tx/9da30c96666483f012fb609f06f91fe5eb9155d6adabe4066782fd7be662b27b) |
-| Deposit 100 XLM in the locked vault | [`d3694130b24622c54ba23040b0d462d5ba3a4e34967fc70a7ca95633e044f350`](https://stellar.expert/explorer/testnet/tx/d3694130b24622c54ba23040b0d462d5ba3a4e34967fc70a7ca95633e044f350) |
-| Replace the code behind the plain vault | [`20d266c2728a370d2666830ed2ab7497fb310ab2e37055994a992f7cec84f021`](https://stellar.expert/explorer/testnet/tx/20d266c2728a370d2666830ed2ab7497fb310ab2e37055994a992f7cec84f021) |
-| Replace the code behind the locked vault | [`f3f8b3188ddaf6b101bc8fd05496d7d53a900263abee7764ac0cd7641fb04de2`](https://stellar.expert/explorer/testnet/tx/f3f8b3188ddaf6b101bc8fd05496d7d53a900263abee7764ac0cd7641fb04de2) |
-| Deposit 50 XLM in the plain vault | [`0d29bb10968379df96cd228c7399121a1663986f1604e39b764395148ab10849`](https://stellar.expert/explorer/testnet/tx/0d29bb10968379df96cd228c7399121a1663986f1604e39b764395148ab10849) |
+| Create your set of contracts | [`5c5a854f`](https://stellar.expert/explorer/testnet/tx/5c5a854fbdef883f4a27d08935b9a886df83afa0baaaabc1783b6bd2e30eaa90) |
+| Approve the code | [`f486c9bf`](https://stellar.expert/explorer/testnet/tx/f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3) |
+| Deposit 100 XLM in the plain vault | [`9da30c96`](https://stellar.expert/explorer/testnet/tx/9da30c96666483f012fb609f06f91fe5eb9155d6adabe4066782fd7be662b27b) |
+| Deposit 100 XLM in the locked vault | [`d3694130`](https://stellar.expert/explorer/testnet/tx/d3694130b24622c54ba23040b0d462d5ba3a4e34967fc70a7ca95633e044f350) |
+| Replace the code behind the plain vault | [`20d266c2`](https://stellar.expert/explorer/testnet/tx/20d266c2728a370d2666830ed2ab7497fb310ab2e37055994a992f7cec84f021) |
+| Replace the code behind the locked vault | [`f3f8b318`](https://stellar.expert/explorer/testnet/tx/f3f8b3188ddaf6b101bc8fd05496d7d53a900263abee7764ac0cd7641fb04de2) |
+| Deposit 50 XLM in the plain vault | [`0d29bb10`](https://stellar.expert/explorer/testnet/tx/0d29bb10968379df96cd228c7399121a1663986f1604e39b764395148ab10849) |
 | Deposit 50 XLM in the locked vault | Refused: `CodeChanged` 7002 |
 
 One change to shared code, two contracts:
 
 | Step | Transaction |
 |---|---|
-| Create two contracts that share code | [`8474078424b6ca1691ccf51bcd783403813eb67a165d666990ffdba4056819ec`](https://stellar.expert/explorer/testnet/tx/8474078424b6ca1691ccf51bcd783403813eb67a165d666990ffdba4056819ec) |
-| Approve the code of contract A | [`6cbe6440e43147a92473192fa25ad900940a685dd7d469a696ba73c8539b0248`](https://stellar.expert/explorer/testnet/tx/6cbe6440e43147a92473192fa25ad900940a685dd7d469a696ba73c8539b0248) |
-| Approve the code of contract B | [`644ecd541e67816b679a0a83f340f0bc477c8b73b209e29692013ef905a517d6`](https://stellar.expert/explorer/testnet/tx/644ecd541e67816b679a0a83f340f0bc477c8b73b209e29692013ef905a517d6) |
-| Replace the shared code, once | [`2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709`](https://stellar.expert/explorer/testnet/tx/2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709) |
+| Create two contracts that share code | [`84740784`](https://stellar.expert/explorer/testnet/tx/8474078424b6ca1691ccf51bcd783403813eb67a165d666990ffdba4056819ec) |
+| Approve the code of contract A | [`6cbe6440`](https://stellar.expert/explorer/testnet/tx/6cbe6440e43147a92473192fa25ad900940a685dd7d469a696ba73c8539b0248) |
+| Approve the code of contract B | [`644ecd54`](https://stellar.expert/explorer/testnet/tx/644ecd541e67816b679a0a83f340f0bc477c8b73b209e29692013ef905a517d6) |
+| Replace the shared code, once | [`2adf10a1`](https://stellar.expert/explorer/testnet/tx/2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709) |
 | Deposit in both vaults | Refused: `CodeChanged` 7002, twice |
 
 A refused deposit fails while it is simulated, so it is never sent and has no
@@ -220,9 +260,16 @@ npm run test:testnet        # the command line tool against real contracts
 npm run record              # record a new demo run for the website
 ```
 
-More: [product requirements](docs/PRD.md), [architecture](docs/ARCHITECTURE.md),
-[security review](docs/SECURITY-REVIEW.md).
+| Document | Content |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | How the contracts, library, tool and website work |
+| [Requirements](docs/PRD.md) | What the project has to do, and for whom |
+| [Security review](docs/SECURITY-REVIEW.md) | What was checked, what was found, what it can't detect |
+| [Releasing](docs/RELEASING.md) | How a version reaches GitHub, npm and crates.io |
+| [Contributing](CONTRIBUTING.md) | Set up, checks and rules for changes |
+| [Security policy](SECURITY.md) | How to report a vulnerability |
+| [Code of Conduct](CODE_OF_CONDUCT.md) | How we treat each other |
 
 ## License
 
-MIT
+[MIT](LICENSE)
