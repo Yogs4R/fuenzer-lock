@@ -41,6 +41,8 @@ Protocol 28 executable references, TypeScript, `@stellar/stellar-sdk` 17, Vite.
 
 - Repository: https://github.com/Yogs4R/fuenzer-lock
 - Demo: https://lock.fuenzer.web.id
+- Rust library: https://crates.io/crates/fuenzer-lock
+- Command line tool: https://www.npmjs.com/package/fuenzer-lock
 - Security review: https://github.com/Yogs4R/fuenzer-lock/blob/main/docs/SECURITY-REVIEW.md
 
 ## Testnet evidence

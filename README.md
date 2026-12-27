@@ -11,6 +11,8 @@
 
 <p align="center">
   <a href="https://github.com/Yogs4R/fuenzer-lock/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Yogs4R/fuenzer-lock/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" /></a>
+  <a href="https://crates.io/crates/fuenzer-lock"><img src="https://img.shields.io/crates/v/fuenzer-lock?style=flat-square&logo=rust&logoColor=white" alt="crates.io version" /></a>
+  <a href="https://www.npmjs.com/package/fuenzer-lock"><img src="https://img.shields.io/npm/v/fuenzer-lock?style=flat-square&logo=npm&logoColor=white" alt="npm version" /></a>
   <img src="https://img.shields.io/badge/Stellar-testnet-15181B?style=flat-square&logo=stellar&logoColor=white" alt="Stellar testnet" />
   <img src="https://img.shields.io/badge/soroban--sdk-30-1F3DFF?style=flat-square&logo=rust&logoColor=white" alt="soroban-sdk 30" />
   <img src="https://img.shields.io/badge/Node.js-22.12%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22.12 or newer" />
@@ -79,7 +81,7 @@ the reference replaces the code of all of them with one change.
 In your contract's folder, with `soroban-sdk` 30:
 
 ```sh
-cargo add fuenzer-lock --git https://github.com/Yogs4R/fuenzer-lock
+cargo add fuenzer-lock
 ```
 
 ```rust
@@ -127,18 +129,11 @@ it. The most important one: make no other call between `check` and the payment.
 Needs Node.js 22.12 or newer.
 
 ```sh
-git clone https://github.com/Yogs4R/fuenzer-lock.git
-cd fuenzer-lock
-npm ci
-npm install -g ./packages/cli
+npx fuenzer-lock add factory CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK
+npx fuenzer-lock check
 ```
 
-Then, in your own project:
-
-```sh
-fuenzer-lock add factory CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK
-fuenzer-lock check
-```
+To install it for good: `npm install -g fuenzer-lock`
 
 | Command | What it does |
 |---|---|
@@ -171,9 +166,12 @@ library checks inside the transaction.
 ## Run the demo
 
 Open [lock.fuenzer.web.id](https://lock.fuenzer.web.id). You need no wallet. Or
-run it in the terminal, in the cloned folder, after `npm ci`:
+run it in the terminal:
 
 ```sh
+git clone https://github.com/Yogs4R/fuenzer-lock.git
+cd fuenzer-lock
+npm ci
 npm run demo
 ```
 
@@ -251,7 +249,6 @@ Tests demonstrate limits 1, 2, 6 and 7. See the
 
 - A maximum amount per dependency, to limit what an owner can steal
 - Finding indirect dependencies automatically
-- Packages on crates.io and npm
 - A third-party audit
 
 ## Other projects

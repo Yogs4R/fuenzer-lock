@@ -5,7 +5,7 @@ The working demo is the first screen, and the usual landing page sections follow
 ## Idea
 
 - A Wasm hash has 64 characters, shown as a 16 x 4 grid, one character per cell.
-- When the code is replaced, changed characters flip to red one at a time, about 26 ms apart. This is the only showy motion.
+- When the code is replaced, changed characters flip to red one at a time, about 26 ms apart. This is the main motion of the demo.
 - Money is squares too: one square is 10 XLM. Both vaults show 15 squares.
 
 ## Tokens
@@ -39,7 +39,7 @@ The states differ by pattern, not only by color.
 
 Phone first at 390 px. The headline, hash, vaults and button fit in about one phone screen. From about 960 px every section has two columns. A phone in desktop mode is about 980 px wide, so it gets them too.
 
-On wide screens "How it works" sits under the transactions text and "What it can't do" under the install text, so the left column has no large gaps. On a phone every section comes one after another. Thin lines separate the sections.
+On wide screens "How it works" sits under the transactions text and "What it can't do" under the install text, so the left column has no large gaps. On a phone every section comes one after another. The background changes where the topic does: page color for the demo and install, white for transactions and questions, `#EAEEFF` for the shared code, dark for the end. The navbar sticks to the top.
 
 | Section | Content |
 |---|---|
@@ -48,7 +48,7 @@ On wide screens "How it works" sits under the transactions text and "What it can
 | Transactions | "Every step is a real transaction", list with explorer links. Steps that have not happened say "not yet" |
 | Shared code (`#shared`) | The Protocol 28 demo: two contracts, one change, both payments refused |
 | How it works (`#how`) | Approve, Check, Refuse |
-| Install (`#install`) | Two tabs, "Rust library" and "Command line", dark code blocks with a title and "Copy" above each |
+| Install (`#install`) | Two tabs, "Rust library" and "Command line", dark code blocks with a title and "Copy" above each. Long commands scroll sideways |
 | What it can't do | Three limits, always visible, never hidden in the FAQ |
 | Questions (`#faq`) | Five questions in native `<details>` |
 | Closing call | Dark background, joined with the footer. "Know when the code you pay has changed." with "Add it to your contract" and "Run the demo" |
@@ -101,9 +101,24 @@ Every amount, hash and link comes from the network. The refusal has no transacti
   3. "**Contracts behind the other contract need their own approval.** Only the addresses you list are checked."
 - Never write "always", "guarantees" or "protects your funds".
 
+## Motion
+
+Each part comes in once, when the visitor scrolls to it:
+
+| Part | Motion |
+|---|---|
+| Headings | Move up out of a mask |
+| Transactions, How it works | Lines slide in from the left, one after another |
+| Hashes | Fill diagonally, cell by cell. The first one does this on load |
+| Code blocks | Open from left to right |
+| Text, limits, questions | Rise one after another |
+| Vault squares | Pop in one at a time when money moves |
+
+Nothing is hidden without JavaScript, and content that is already on the screen never disappears.
+
 ## Accessibility
 
-- With `prefers-reduced-motion`, all changed characters turn red at once.
+- With `prefers-reduced-motion`, all changed characters turn red at once, and nothing slides, pops or scrolls smoothly.
 - The hash grid is one image with a text label. Status changes are announced (`aria-live`).
 - Touch targets are at least 44 px. Visible keyboard focus.
 

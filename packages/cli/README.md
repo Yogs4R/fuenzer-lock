@@ -4,15 +4,12 @@ Record the code hashes of the Stellar contracts you depend on, and fail when
 they change.
 
 ```sh
-npm install -g fuenzer-lock
+npx fuenzer-lock add <name> <contract>
+npx fuenzer-lock check
 ```
 
-Needs Node.js 22.12 or newer.
-
-```sh
-fuenzer-lock add <name> <contract>
-fuenzer-lock check
-```
+Needs Node.js 22.12 or newer. To install it for good:
+`npm install -g fuenzer-lock`
 
 | Command | What it does |
 |---|---|

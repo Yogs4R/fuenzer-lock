@@ -150,8 +150,12 @@ function drawSquares(
   const heldSquares = Math.round(held / XLM_PER_SQUARE);
   const extraSquares = Math.round(extra / XLM_PER_SQUARE);
   squares.forEach((square, index) => {
-    square.className =
+    const state =
       index < heldSquares ? "held" : index < heldSquares + extraSquares ? extraState : "";
+    square.style.setProperty("--index", String(index % 10));
+    // No attribute for an empty square, so it has no animation.
+    if (state) square.className = state;
+    else square.removeAttribute("class");
   });
   const label = extra > 0 ? `${held} XLM held, ${extra} XLM ${extraState}` : `${held} XLM held`;
   element.setAttribute("aria-label", label);

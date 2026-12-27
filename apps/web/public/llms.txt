@@ -11,7 +11,7 @@ Status: testnet demo, not audited. License: MIT. Author: Yogs4R.
 Needs soroban-sdk 30.
 
 ```sh
-cargo add fuenzer-lock --git https://github.com/Yogs4R/fuenzer-lock
+cargo add fuenzer-lock
 ```
 
 ```rust
@@ -30,17 +30,8 @@ Make no other call between `check` and the payment.
 Needs Node.js 22.12 or newer. It only reads from the network and never asks for a secret key.
 
 ```sh
-git clone https://github.com/Yogs4R/fuenzer-lock.git
-cd fuenzer-lock
-npm ci
-npm install -g ./packages/cli
-```
-
-Then, in your own project:
-
-```sh
-fuenzer-lock add <name> <contract>
-fuenzer-lock check
+npx fuenzer-lock add <name> <contract>
+npx fuenzer-lock check
 ```
 
 `check` exits with 0 if every contract matches, 1 if one changed, and 2 if the network could not be read. `fuenzer-lock history <name>` lists code changes that were undone, as far back as the RPC server keeps events.

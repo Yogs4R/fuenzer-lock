@@ -2,6 +2,7 @@ import { setUpControls } from "./controls.ts";
 import type { View } from "./demo.ts";
 import { setUpGitHubButton } from "./github.ts";
 import { setUpCopyButtons, setUpMenu, setUpTabs } from "./page.ts";
+import { setUpReveal } from "./reveal.ts";
 import type { Recording } from "./runner.ts";
 import { drawMain, drawShared } from "./screen.ts";
 import type { SharedView } from "./shared.ts";
@@ -31,3 +32,6 @@ setUpControls<SharedView>({
   loadRecording: async () => (await recordings()).shared,
   draw: drawShared,
 });
+
+// After the demos have drawn their lists.
+setUpReveal();

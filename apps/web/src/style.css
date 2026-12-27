@@ -7,6 +7,7 @@
   --text: #15181b;
   --secondary: #525a61;
   --cell: #e6e9eb;
+  --tint: #eaeeff;
   --line: #c9ced2;
   --line-light: #e1e4e6;
   --empty: #d5d9dc;
@@ -26,6 +27,8 @@
 }
 
 html {
+  /* Links to a section stop below the sticky navbar. */
+  scroll-padding-top: 76px;
   color: var(--text);
   background: var(--background);
   font: 400 16px/1.45 var(--sans);
@@ -103,13 +106,15 @@ button {
 /* Navbar */
 
 .navbar {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 4px;
-  width: var(--page);
   min-height: 60px;
-  margin: 0 auto;
+  padding: 0 max(var(--gutter), (100% - 1128px) / 2);
+  background: var(--background);
   border-bottom: 1px solid var(--line-light);
 }
 
@@ -144,7 +149,7 @@ button {
 
 .navbar nav {
   position: absolute;
-  inset: 100% calc(-1 * var(--gutter)) auto;
+  inset: 100% 0 auto;
   z-index: 10;
   display: none;
   padding: 8px var(--gutter);
@@ -390,17 +395,25 @@ h1,
   border-radius: 1px;
 }
 
+/* Money arrives one square at a time. */
+.squares [class] {
+  animation: pop 320ms calc(var(--index) * 35ms) cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
 .squares .held {
   background: var(--text);
   border-color: var(--text);
 }
 
 .squares .stolen {
-  background: repeating-linear-gradient(
-    135deg,
-    var(--changed) 0 3px,
-    transparent 3px 5px
-  );
+  background: repeating-linear-gradient(135deg, var(--changed) 0 3px, transparent 3px 5px);
   border-color: var(--changed);
 }
 
@@ -496,10 +509,24 @@ h1,
 .section {
   display: grid;
   gap: 20px;
-  width: var(--page);
-  margin: 0 auto;
-  padding: 40px 0;
-  border-top: 1px solid var(--line-light);
+  padding: 48px max(var(--gutter), (100% - 1128px) / 2);
+}
+
+/* The background changes where the topic does. */
+.section.white {
+  background: var(--panel);
+}
+
+.section.tint {
+  background: var(--tint);
+}
+
+.tint .hash span:not(.changed) {
+  background: var(--panel);
+}
+
+.tint .transactions li {
+  border-color: #cfd7fb;
 }
 
 .section h2 {
@@ -635,7 +662,7 @@ h1,
 
 .snippet {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   margin-top: 12px;
 }
@@ -654,8 +681,11 @@ h1,
   border-radius: 2px;
   font: 400 13px/1.65 var(--mono);
   font-stretch: 87.5%;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  /* A long command scrolls sideways instead of wrapping. */
+  overflow-x: auto;
+  white-space: pre;
+  scrollbar-width: thin;
+  scrollbar-color: #6b747c transparent;
 }
 
 .snippet code {
@@ -908,8 +938,38 @@ h1,
   }
 }
 
+.before-reveal {
+  opacity: 0;
+}
+
+@media print {
+  .before-reveal {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+    interpolate-size: allow-keywords;
+  }
+
+  .questions details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 260ms ease-out,
+      content-visibility 260ms allow-discrete;
+  }
+
+  .questions details[open]::details-content {
+    height: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hash span.flip {
+  .hash span.flip,
+  .squares [class] {
     animation: none;
   }
 }

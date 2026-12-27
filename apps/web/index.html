@@ -134,7 +134,7 @@
         </div>
       </section>
 
-      <div class="section pair">
+      <div class="section pair white">
         <section aria-labelledby="transactions-title">
           <div id="transactions">
             <h2 id="transactions-title">Every step is a real transaction</h2>
@@ -170,7 +170,7 @@
         </section>
       </div>
 
-      <section class="section shared" id="shared" aria-labelledby="shared-title">
+      <section class="section shared tint" id="shared" aria-labelledby="shared-title">
         <div>
           <h2 id="shared-title">One change can replace the code of many contracts</h2>
           <p>
@@ -232,7 +232,7 @@
             <div role="tabpanel" id="panel-library" aria-labelledby="tab-library">
               <div class="snippet">
                 <h3>Add the library</h3>
-                <pre><code>cargo add fuenzer-lock --git https://github.com/Yogs4R/fuenzer-lock</code></pre>
+                <pre><code>cargo add fuenzer-lock</code></pre>
               </div>
               <div class="snippet">
                 <h3>Approve the code once</h3>
@@ -254,19 +254,16 @@ client.deposit(&amp;vault, &amp;amount);</code></pre>
             </div>
             <div role="tabpanel" id="panel-cli" aria-labelledby="tab-cli">
               <div class="snippet">
-                <h3>Get the tool</h3>
-                <pre><code>git clone https://github.com/Yogs4R/fuenzer-lock.git
-cd fuenzer-lock
-npm ci
-npm install -g ./packages/cli</code></pre>
-              </div>
-              <div class="snippet">
-                <h3>Record a contract, in your own project</h3>
-                <pre><code>fuenzer-lock add factory CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK</code></pre>
+                <h3>Record a contract</h3>
+                <pre><code>npx fuenzer-lock add factory CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK</code></pre>
               </div>
               <div class="snippet">
                 <h3>Check it, for example in CI</h3>
-                <pre><code>fuenzer-lock check</code></pre>
+                <pre><code>npx fuenzer-lock check</code></pre>
+              </div>
+              <div class="snippet">
+                <h3>Find changes that were undone</h3>
+                <pre><code>npx fuenzer-lock history factory</code></pre>
               </div>
               <p>
                 Needs Node.js 22.12 or newer. The exit code is 0 if every contract matches, 1 if one
@@ -301,7 +298,7 @@ npm install -g ./packages/cli</code></pre>
         </section>
       </div>
 
-      <section class="section" id="faq" aria-labelledby="faq-title">
+      <section class="section white" id="faq" aria-labelledby="faq-title">
         <div>
           <h2 id="faq-title">Questions</h2>
           <p>
