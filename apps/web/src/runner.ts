@@ -196,6 +196,11 @@ function load<V extends Progress, S>({
   }
 }
 
+/**
+ * This includes the keys of the two throwaway testnet accounts, so the demo can
+ * continue after a reload. They hold test money only, and closing the tab deletes
+ * them.
+ */
 function save<V extends Progress, S>(session: Session<V, S>): void {
   try {
     sessionStorage.setItem(session.storageKey, JSON.stringify(session));

@@ -51,5 +51,5 @@ npx fuenzer-lock check
 - [Security review](https://github.com/Yogs4R/fuenzer-lock/blob/main/docs/SECURITY-REVIEW.md): the project's own review, not a third-party audit
 - [Library source and rules for integrators](https://github.com/Yogs4R/fuenzer-lock/blob/main/crates/fuenzer-lock/src/lib.rs)
 - [Complete example vault](https://github.com/Yogs4R/fuenzer-lock/blob/main/contracts/vault-locked/src/lib.rs)
-- [Demo](https://lock.fuenzer.web.id/): runs the attack on Stellar testnet, no wallet needed
+- [Demo](https://lock.fuenzer.web.id/): runs the attack on Stellar testnet, no wallet needed. "Check a contract" shows the code hash of any testnet contract
 - [Privacy](https://lock.fuenzer.web.id/privacy)

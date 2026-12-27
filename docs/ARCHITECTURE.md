@@ -108,6 +108,9 @@ Each transaction is noted before it is sent. If the answer gets lost, a retry
 looks for that transaction first, so nothing is paid twice. A reloaded page
 continues where it stopped. Results appear only after the network confirms them.
 
+"Check a contract" reads the hash of any testnet contract with `packages/core`. It
+sends only a valid contract ID and gives no verdict.
+
 If testnet doesn't answer, the page offers to try again or to see a recorded run,
 which is labelled.
 

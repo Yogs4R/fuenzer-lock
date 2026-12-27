@@ -79,6 +79,7 @@ looks. The library checks inside the transaction that makes the call.
 - W6. If testnet has problems, offers a recorded run that is clearly labelled.
 - W7. English only.
 - W8. Shows the Protocol 28 scenario: one change, two contracts.
+- W9. Shows the code hash of any testnet contract, without a score or a verdict.
 
 ### Not included
 

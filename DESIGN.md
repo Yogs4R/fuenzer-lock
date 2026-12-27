@@ -39,7 +39,7 @@ The states differ by pattern, not only by color.
 
 Phone first at 390 px. The headline, hash, vaults and button fit in about one phone screen. From about 960 px every section has two columns. A phone in desktop mode is about 980 px wide, so it gets them too.
 
-On wide screens "How it works" sits under the transactions text and "What it can't do" under the install text, so the left column has no large gaps. On a phone every section comes one after another. The background changes where the topic does: page color for the demo and install, white for transactions and questions, `#EAEEFF` for the shared code, dark for the end. The navbar sticks to the top.
+On wide screens "How it works" sits under the transactions text and "What it can't do" under the install text, so the left column has no large gaps. On a phone every section comes one after another. The background changes where the topic does: page color for the demo, the contract check and install, white for transactions and questions, `#EAEEFF` for the shared code, dark for the end. The navbar sticks to the top.
 
 | Section | Content |
 |---|---|
@@ -48,9 +48,10 @@ On wide screens "How it works" sits under the transactions text and "What it can
 | Transactions | "Every step is a real transaction", list with explorer links. Steps that have not happened say "not yet" |
 | Shared code (`#shared`) | The Protocol 28 demo: two contracts, one change, both payments refused |
 | How it works (`#how`) | Approve, Check, Refuse |
-| Install (`#install`) | Two tabs, "Rust library" and "Command line", dark code blocks with a title and "Copy" above each. Long commands scroll sideways |
+| Check a contract (`#check`) | Contract ID, "Read the code", two examples. Shows the hash, its source and the command to record it. Testnet only, no score and no verdict |
+| Install (`#install`) | Two tabs, "Rust library" and "Command line", dark code blocks with a title and "Copy" above each. Long commands scroll sideways. Links to crates.io and npm |
 | What it can't do | Three limits, always visible, never hidden in the FAQ |
-| Questions (`#faq`) | Five questions in native `<details>` |
+| Questions (`#faq`) | Six questions in native `<details>` |
 | Closing call | Dark background, joined with the footer. "Know when the code you pay has changed." with "Add it to your contract" and "Run the demo" |
 | Footer | Made by Yogs4R (https://github.com/Yogs4R), MIT license, not audited, Docs, Security review, Report, Privacy, GitHub. Centered on a phone |
 
@@ -103,18 +104,17 @@ Every amount, hash and link comes from the network. The refusal has no transacti
 
 ## Motion
 
-Each part comes in once, when the visitor scrolls to it:
+Each part moves into place once, when the visitor scrolls to it:
 
 | Part | Motion |
 |---|---|
-| Headings | Move up out of a mask |
+| Headings, text, limits, questions | Rise, one after another |
 | Transactions, How it works | Lines slide in from the left, one after another |
-| Hashes | Fill diagonally, cell by cell. The first one does this on load |
-| Code blocks | Open from left to right |
-| Text, limits, questions | Rise one after another |
+| Hashes | Cells grow to full size diagonally. The first one does this on load |
+| Code blocks | Stretch from left to right |
 | Vault squares | Pop in one at a time when money moves |
 
-Nothing is hidden without JavaScript, and content that is already on the screen never disappears.
+Scrolling never hides anything. A part is only shifted, and only while it is just below the screen, so a screenshot of the whole page is complete.
 
 ## Accessibility
 

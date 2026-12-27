@@ -1,3 +1,4 @@
+import { setUpCheck } from "./check.ts";
 import { setUpControls } from "./controls.ts";
 import type { View } from "./demo.ts";
 import { setUpGitHubButton } from "./github.ts";
@@ -10,6 +11,7 @@ import type { SharedView } from "./shared.ts";
 setUpMenu();
 setUpTabs();
 setUpCopyButtons();
+setUpCheck();
 void setUpGitHubButton();
 
 async function recordings() {

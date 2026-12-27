@@ -66,6 +66,7 @@ CLI saja tidak cukup karena kode bisa berubah setelah pemeriksaan. Library memer
 - W5. Ada label "Testnet, no real money".
 - W6. Jika testnet bermasalah, tampilkan rekaman hasil sebelumnya dan sebut jelas bahwa itu rekaman.
 - W7. Bahasa Inggris saja.
+- W9. Menampilkan hash kode kontrak testnet apa pun, tanpa skor atau penilaian.
 
 ### Jika sempat
 

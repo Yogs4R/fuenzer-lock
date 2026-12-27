@@ -170,6 +170,61 @@
         </section>
       </div>
 
+      <section class="section" id="check" aria-labelledby="check-title">
+        <div>
+          <h2 id="check-title">Check a contract</h2>
+          <p>
+            See which code a contract on Stellar testnet runs right now. A hash only identifies the
+            code. Reviewing it is up to you.
+          </p>
+          <form class="check-form">
+            <label for="check-id">Contract ID</label>
+            <input
+              id="check-id"
+              type="text"
+              placeholder="C..."
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+            />
+            <button class="button" type="submit">Read the code</button>
+          </form>
+          <p class="problem" role="alert" hidden></p>
+          <div class="examples">
+            <span>Try</span>
+            <button
+              type="button"
+              data-contract="CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK"
+            >
+              Demo factory
+            </button>
+            <button
+              type="button"
+              data-contract="CA6SDCNMVSWJ3QDM67NQMAOM7Q4NCQL2LJKYLVG45OJMACEVE2WZAEOU"
+            >
+              Shared code
+            </button>
+          </div>
+          <p class="note">
+            Testnet only. For mainnet, use the <a href="#install">command line tool</a> with
+            <span class="flag">--network mainnet</span> and <span class="flag">--rpc-url</span>.
+          </p>
+          <noscript><p class="problem">Reading a contract needs JavaScript.</p></noscript>
+        </div>
+        <div class="contract">
+          <div class="code-heading">
+            <h3>Code running now</h3>
+            <p class="code-status"></p>
+          </div>
+          <div class="hash" role="img" aria-label="No code hash yet"></div>
+          <p class="source" role="status"></p>
+          <div class="snippet" hidden>
+            <h3>Record it in your project</h3>
+            <pre><code class="command"></code></pre>
+          </div>
+        </div>
+      </section>
+
       <section class="section shared tint" id="shared" aria-labelledby="shared-title">
         <div>
           <h2 id="shared-title">One change can replace the code of many contracts</h2>
@@ -246,9 +301,10 @@ client.deposit(&amp;vault, &amp;amount);</code></pre>
               </div>
               <p>
                 Needs soroban-sdk 30.
+                <a href="https://crates.io/crates/fuenzer-lock">Package on crates.io</a>,
                 <a
                   href="https://github.com/Yogs4R/fuenzer-lock/blob/main/contracts/vault-locked/src/lib.rs"
-                  >See a complete vault</a
+                  >complete example vault</a
                 >
               </p>
             </div>
@@ -268,6 +324,7 @@ client.deposit(&amp;vault, &amp;amount);</code></pre>
               <p>
                 Needs Node.js 22.12 or newer. The exit code is 0 if every contract matches, 1 if one
                 changed, and 2 if the network could not be read.
+                <a href="https://www.npmjs.com/package/fuenzer-lock">Package on npm</a>
               </p>
             </div>
           </div>
@@ -327,6 +384,15 @@ client.deposit(&amp;vault, &amp;amount);</code></pre>
             <p>
               Because the owner can replace it later, even right after you looked. The library
               checks in the same transaction as the payment.
+            </p>
+          </details>
+          <details>
+            <summary>How is this different from tools that inspect contracts?</summary>
+            <p>
+              They answer another question. Those tools show who can change a contract or what its
+              code does, which Fuenzer Lock doesn't. Fuenzer Lock makes your own contract refuse to
+              pay once the code has changed. Inspect first, then lock what you approved. The README
+              <a href="https://github.com/Yogs4R/fuenzer-lock#other-projects">compares them</a>.
             </p>
           </details>
           <details>

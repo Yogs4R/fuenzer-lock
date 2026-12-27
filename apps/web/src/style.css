@@ -630,6 +630,67 @@ h1,
   color: var(--secondary);
 }
 
+/* Check a contract */
+
+.check-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.check-form label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.check-form input {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--text);
+  border-radius: 2px;
+  /* Smaller text makes iPhones zoom in. */
+  font: 400 16px/1.4 var(--mono);
+  font-stretch: 87.5%;
+  text-overflow: ellipsis;
+}
+
+.check-form input::placeholder {
+  color: var(--secondary);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+.examples button {
+  min-height: 44px;
+  padding: 0;
+  color: var(--action);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.flag {
+  white-space: nowrap;
+}
+
+.source {
+  margin-top: 8px;
+  color: var(--secondary);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
 /* Install */
 
 .tabs {
@@ -935,16 +996,6 @@ h1,
 
   .shared > :nth-child(2) {
     grid-area: 1 / 2 / 3;
-  }
-}
-
-.before-reveal {
-  opacity: 0;
-}
-
-@media print {
-  .before-reveal {
-    opacity: 1;
   }
 }
 

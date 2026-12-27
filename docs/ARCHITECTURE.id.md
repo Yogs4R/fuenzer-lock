@@ -186,6 +186,8 @@ Setiap transaksi dicatat sebelum dikirim. Jika jawabannya hilang, percobaan beri
 
 Demo kedua (`#shared`) memakai kontrak `shared-code`: satu transaksi mengganti kode dua kontrak, lalu kedua vault menolak.
 
+"Check a contract" (`#check`) membaca hash kontrak testnet apa pun lewat `packages/core`. Hanya ID kontrak yang valid yang dikirim, dan halaman tidak memberi penilaian.
+
 Jika testnet bermasalah, halaman menawarkan "Try again" dan rekaman dari `deployments/recorded-runs.json` yang diberi label.
 
 Rilis: GitHub Actions men-deploy `apps/web` ke GitHub Pages setelah semua tes lulus. Base path mengikuti pengaturan Pages: `/` di domain sendiri, `/fuenzer-lock/` di alamat bawaan. Untuk build manual, pakai variabel `BASE_PATH`. Halaman privasi (`privacy.html`) tersedia di `/privacy`.
