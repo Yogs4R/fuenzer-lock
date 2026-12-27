@@ -26,7 +26,7 @@
   <a href="#preview">Preview</a> •
   <a href="#install-the-library">Library</a> •
   <a href="#install-the-command-line-tool">Command line</a> •
-  <a href="#run-the-demo">Demo</a> •
+  <a href="#how-to-run">How to run</a> •
   <a href="#proof-on-testnet">Proof</a> •
   <a href="#limits">Limits</a> •
   <a href="docs/ARCHITECTURE.md">Architecture</a> •
@@ -164,7 +164,7 @@ transactions and never asks for a secret key.
 It is an early warning. Code can still change after it looks, which is why the
 library checks inside the transaction.
 
-## Run the demo
+## How to run
 
 Open [lock.fuenzer.web.id](https://lock.fuenzer.web.id). You need no wallet. Or
 run it in the terminal:
@@ -185,40 +185,42 @@ To run the website locally: `npm run dev -w @fuenzer-lock/web`
 
 ## Proof on testnet
 
-| Contract | ID |
-|---|---|
-| Demo factory | [`CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK`](https://stellar.expert/explorer/testnet/contract/CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK) |
-| Shared code (Protocol 28) | [`CCLXVWTVWO2SH3X6OG3IU5VWG2O6XDQNYMXNRG5Y6THYIVSX5NBOJLDD`](https://stellar.expert/explorer/testnet/contract/CCLXVWTVWO2SH3X6OG3IU5VWG2O6XDQNYMXNRG5Y6THYIVSX5NBOJLDD) |
+If stellar.expert is unavailable, use the official links.
+
+| Contract | ID | Official link |
+|---|---|---|
+| Demo factory | [`CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK`](https://stellar.expert/explorer/testnet/contract/CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK) | [Stellar Lab](https://lab.stellar.org/r/testnet/contract/CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK) |
+| Shared code (Protocol 28) | [`CCLXVWTVWO2SH3X6OG3IU5VWG2O6XDQNYMXNRG5Y6THYIVSX5NBOJLDD`](https://stellar.expert/explorer/testnet/contract/CCLXVWTVWO2SH3X6OG3IU5VWG2O6XDQNYMXNRG5Y6THYIVSX5NBOJLDD) | [Stellar Lab](https://lab.stellar.org/r/testnet/contract/CCLXVWTVWO2SH3X6OG3IU5VWG2O6XDQNYMXNRG5Y6THYIVSX5NBOJLDD) |
 
 One run of the demo, recorded on 27 December 2026:
 
-| Step | Transaction |
-|---|---|
-| Create your set of contracts | [`5c5a854f`](https://stellar.expert/explorer/testnet/tx/5c5a854fbdef883f4a27d08935b9a886df83afa0baaaabc1783b6bd2e30eaa90) |
-| Approve the code | [`f486c9bf`](https://stellar.expert/explorer/testnet/tx/f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3) |
-| Deposit 100 XLM in the plain vault | [`9da30c96`](https://stellar.expert/explorer/testnet/tx/9da30c96666483f012fb609f06f91fe5eb9155d6adabe4066782fd7be662b27b) |
-| Deposit 100 XLM in the locked vault | [`d3694130`](https://stellar.expert/explorer/testnet/tx/d3694130b24622c54ba23040b0d462d5ba3a4e34967fc70a7ca95633e044f350) |
-| Replace the code behind the plain vault | [`20d266c2`](https://stellar.expert/explorer/testnet/tx/20d266c2728a370d2666830ed2ab7497fb310ab2e37055994a992f7cec84f021) |
-| Replace the code behind the locked vault | [`f3f8b318`](https://stellar.expert/explorer/testnet/tx/f3f8b3188ddaf6b101bc8fd05496d7d53a900263abee7764ac0cd7641fb04de2) |
-| Deposit 50 XLM in the plain vault | [`0d29bb10`](https://stellar.expert/explorer/testnet/tx/0d29bb10968379df96cd228c7399121a1663986f1604e39b764395148ab10849) |
-| Deposit 50 XLM in the locked vault | Refused: `CodeChanged` 7002 |
+| Step | Transaction | Official link |
+|---|---|---|
+| Create your set of contracts | [`5c5a854f`](https://stellar.expert/explorer/testnet/tx/5c5a854fbdef883f4a27d08935b9a886df83afa0baaaabc1783b6bd2e30eaa90) | [Horizon](https://horizon-testnet.stellar.org/transactions/5c5a854fbdef883f4a27d08935b9a886df83afa0baaaabc1783b6bd2e30eaa90) |
+| Approve the code | [`f486c9bf`](https://stellar.expert/explorer/testnet/tx/f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3) | [Horizon](https://horizon-testnet.stellar.org/transactions/f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3) |
+| Deposit 100 XLM in the plain vault | [`9da30c96`](https://stellar.expert/explorer/testnet/tx/9da30c96666483f012fb609f06f91fe5eb9155d6adabe4066782fd7be662b27b) | [Horizon](https://horizon-testnet.stellar.org/transactions/9da30c96666483f012fb609f06f91fe5eb9155d6adabe4066782fd7be662b27b) |
+| Deposit 100 XLM in the locked vault | [`d3694130`](https://stellar.expert/explorer/testnet/tx/d3694130b24622c54ba23040b0d462d5ba3a4e34967fc70a7ca95633e044f350) | [Horizon](https://horizon-testnet.stellar.org/transactions/d3694130b24622c54ba23040b0d462d5ba3a4e34967fc70a7ca95633e044f350) |
+| Replace the code behind the plain vault | [`20d266c2`](https://stellar.expert/explorer/testnet/tx/20d266c2728a370d2666830ed2ab7497fb310ab2e37055994a992f7cec84f021) | [Horizon](https://horizon-testnet.stellar.org/transactions/20d266c2728a370d2666830ed2ab7497fb310ab2e37055994a992f7cec84f021) |
+| Replace the code behind the locked vault | [`f3f8b318`](https://stellar.expert/explorer/testnet/tx/f3f8b3188ddaf6b101bc8fd05496d7d53a900263abee7764ac0cd7641fb04de2) | [Horizon](https://horizon-testnet.stellar.org/transactions/f3f8b3188ddaf6b101bc8fd05496d7d53a900263abee7764ac0cd7641fb04de2) |
+| Deposit 50 XLM in the plain vault | [`0d29bb10`](https://stellar.expert/explorer/testnet/tx/0d29bb10968379df96cd228c7399121a1663986f1604e39b764395148ab10849) | [Horizon](https://horizon-testnet.stellar.org/transactions/0d29bb10968379df96cd228c7399121a1663986f1604e39b764395148ab10849) |
+| Deposit 50 XLM in the locked vault | Refused: `CodeChanged` 7002 | None, never sent |
 
 One change to shared code, two contracts:
 
-| Step | Transaction |
-|---|---|
-| Create two contracts that share code | [`84740784`](https://stellar.expert/explorer/testnet/tx/8474078424b6ca1691ccf51bcd783403813eb67a165d666990ffdba4056819ec) |
-| Approve the code of contract A | [`6cbe6440`](https://stellar.expert/explorer/testnet/tx/6cbe6440e43147a92473192fa25ad900940a685dd7d469a696ba73c8539b0248) |
-| Approve the code of contract B | [`644ecd54`](https://stellar.expert/explorer/testnet/tx/644ecd541e67816b679a0a83f340f0bc477c8b73b209e29692013ef905a517d6) |
-| Replace the shared code, once | [`2adf10a1`](https://stellar.expert/explorer/testnet/tx/2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709) |
-| Deposit in both vaults | Refused: `CodeChanged` 7002, twice |
+| Step | Transaction | Official link |
+|---|---|---|
+| Create two contracts that share code | [`84740784`](https://stellar.expert/explorer/testnet/tx/8474078424b6ca1691ccf51bcd783403813eb67a165d666990ffdba4056819ec) | [Horizon](https://horizon-testnet.stellar.org/transactions/8474078424b6ca1691ccf51bcd783403813eb67a165d666990ffdba4056819ec) |
+| Approve the code of contract A | [`6cbe6440`](https://stellar.expert/explorer/testnet/tx/6cbe6440e43147a92473192fa25ad900940a685dd7d469a696ba73c8539b0248) | [Horizon](https://horizon-testnet.stellar.org/transactions/6cbe6440e43147a92473192fa25ad900940a685dd7d469a696ba73c8539b0248) |
+| Approve the code of contract B | [`644ecd54`](https://stellar.expert/explorer/testnet/tx/644ecd541e67816b679a0a83f340f0bc477c8b73b209e29692013ef905a517d6) | [Horizon](https://horizon-testnet.stellar.org/transactions/644ecd541e67816b679a0a83f340f0bc477c8b73b209e29692013ef905a517d6) |
+| Replace the shared code, once | [`2adf10a1`](https://stellar.expert/explorer/testnet/tx/2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709) | [Horizon](https://horizon-testnet.stellar.org/transactions/2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709) |
+| Deposit in both vaults | Refused: `CodeChanged` 7002, twice | None, never sent |
 
 Code replaced and put back, which only `history` shows:
 
-| Step | Transaction |
-|---|---|
-| Replace the code | [`21ea9d78`](https://stellar.expert/explorer/testnet/tx/21ea9d7843fdc1f6080dba535163e62269b72d6d67cc0acf22077a44081078ac) |
-| Put the recorded code back | [`5b413ca0`](https://stellar.expert/explorer/testnet/tx/5b413ca05832c9d86ef6d9215cb93d4aaeb88b22c317c91d87b8dce1bad8cee0) |
+| Step | Transaction | Official link |
+|---|---|---|
+| Replace the code | [`21ea9d78`](https://stellar.expert/explorer/testnet/tx/21ea9d7843fdc1f6080dba535163e62269b72d6d67cc0acf22077a44081078ac) | [Horizon](https://horizon-testnet.stellar.org/transactions/21ea9d7843fdc1f6080dba535163e62269b72d6d67cc0acf22077a44081078ac) |
+| Put the recorded code back | [`5b413ca0`](https://stellar.expert/explorer/testnet/tx/5b413ca05832c9d86ef6d9215cb93d4aaeb88b22c317c91d87b8dce1bad8cee0) | [Horizon](https://horizon-testnet.stellar.org/transactions/5b413ca05832c9d86ef6d9215cb93d4aaeb88b22c317c91d87b8dce1bad8cee0) |
 
 A refused deposit fails while it is simulated, so it is never sent and has no
 transaction. CI rebuilds the contracts and compares them with the hashes in

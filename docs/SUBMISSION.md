@@ -48,12 +48,20 @@ Protocol 28 executable references, TypeScript, `@stellar/stellar-sdk` 17, Vite.
 
 ## Testnet evidence
 
+If stellar.expert is unavailable, use the official links.
+
 - Demo factory: https://stellar.expert/explorer/testnet/contract/CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK
+  - Official: https://lab.stellar.org/r/testnet/contract/CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK
 - Shared code: https://stellar.expert/explorer/testnet/contract/CCLXVWTVWO2SH3X6OG3IU5VWG2O6XDQNYMXNRG5Y6THYIVSX5NBOJLDD
+  - Official: https://lab.stellar.org/r/testnet/contract/CCLXVWTVWO2SH3X6OG3IU5VWG2O6XDQNYMXNRG5Y6THYIVSX5NBOJLDD
 - Code approved: https://stellar.expert/explorer/testnet/tx/f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3
+  - Official: https://horizon-testnet.stellar.org/transactions/f486c9bf662c882e2fef2ee6d7fbcbb3085d70b5f177f535f96b0998e8f556e3
 - Code behind the locked vault replaced: https://stellar.expert/explorer/testnet/tx/f3f8b3188ddaf6b101bc8fd05496d7d53a900263abee7764ac0cd7641fb04de2
+  - Official: https://horizon-testnet.stellar.org/transactions/f3f8b3188ddaf6b101bc8fd05496d7d53a900263abee7764ac0cd7641fb04de2
 - 50 XLM stolen from the plain vault: https://stellar.expert/explorer/testnet/tx/0d29bb10968379df96cd228c7399121a1663986f1604e39b764395148ab10849
+  - Official: https://horizon-testnet.stellar.org/transactions/0d29bb10968379df96cd228c7399121a1663986f1604e39b764395148ab10849
 - One change replaces the code of two contracts: https://stellar.expert/explorer/testnet/tx/2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709
+  - Official: https://horizon-testnet.stellar.org/transactions/2adf10a1f3444b8db87f393272a11eebe52181e585fcdf901761439135b91709
 
 The locked vault refuses with `CodeChanged` (7002). That deposit fails in
 simulation and is never sent, so it has no transaction. All steps are in the
