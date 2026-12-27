@@ -226,7 +226,7 @@ test("hash shows the hash and where it comes from", async () => {
 test("hash fails for anything without Wasm code", async () => {
   for (const [id, message] of [
     [TOKEN, /built-in token contract/],
-    [MISSING, /Could not obtain contract instance/],
+    [MISSING, /no contract with this address/],
     ["not-a-contract", /Not a contract address/],
   ] as const) {
     const result = await online("hash", id);
