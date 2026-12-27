@@ -35,6 +35,10 @@ import!(
     demo_factory,
     "../../target/wasm32v1-none/release/demo_factory.wasm"
 );
+import!(
+    shared_code,
+    "../../target/wasm32v1-none/release/shared_code.wasm"
+);
 
 pub const START_BALANCE: i128 = 1_000;
 

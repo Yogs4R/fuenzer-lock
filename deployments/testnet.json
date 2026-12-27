@@ -3,6 +3,7 @@
   "deployedAt": "2026-12-26T17:29:21Z",
   "contracts": {
     "demoFactory": "CC7LVVLLU6E3IBQ62PJ2TJ2FWGQRB2O5DWOGCQXDCHIUABP6JARDEONK",
+    "sharedCode": "CCLXVWTVWO2SH3X6OG3IU5VWG2O6XDQNYMXNRG5Y6THYIVSX5NBOJLDD",
     "nativeToken": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
   },
   "wasmHashes": {
@@ -10,9 +11,11 @@
     "strategyEvil": "e9ef1b6508bddc4036ed45fe8c7b03b988c6c9e4b23e08130f1548b75cd1b17e",
     "vaultPlain": "497059ef06fd5fbba64e0cd813cd4b3fe230fb142e47b62461994ed4eb20e605",
     "vaultLocked": "6af8cbce1c854b6594624725426ffc81721cc016aaf14cc13c88fc81c66c3674",
-    "demoFactory": "f4eeab7f3a3c3fdc59cecda444fa540b370b6d055d5d28ee5d6899d61c6a1038"
+    "demoFactory": "f4eeab7f3a3c3fdc59cecda444fa540b370b6d055d5d28ee5d6899d61c6a1038",
+    "sharedCode": "1a47242e2b3eea1007a38bc3f59938da68ef4b3f86ffe6a697d12ee49c46b858"
   },
   "transactions": {
-    "deployFactory": "6fa7d2bc8ac43b821fc12c7bfbe0b06c9eba2fd7ddd47133e9a5adef2c92a8cb"
+    "deployFactory": "6fa7d2bc8ac43b821fc12c7bfbe0b06c9eba2fd7ddd47133e9a5adef2c92a8cb",
+    "deploySharedCode": "723a3800c4ebdf2fcd0c32195ae3218cf773a4882a5241403023dda3433a4d60"
   }
 }

@@ -19,6 +19,7 @@ done < <(jq -r '.wasmHashes | {
   strategy_evil: .strategyEvil,
   vault_plain: .vaultPlain,
   vault_locked: .vaultLocked,
-  demo_factory: .demoFactory
+  demo_factory: .demoFactory,
+  shared_code: .sharedCode
 } | to_entries[] | "\(.key) \(.value)"' deployments/testnet.json)
 exit "$status"

@@ -10,6 +10,10 @@ Self-review of the library and the demo contracts, in two passes:
 
 Date: 2026-12-26. No third party has audited this code.
 
+The `shared-code` demo contract was added on 2026-12-27 and is not covered by the
+second pass. Its tests check that only the operator can replace the code and that
+other visitors' sets are unaffected.
+
 ## Checklist
 
 | Item | Result |
