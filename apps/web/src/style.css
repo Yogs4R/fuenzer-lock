@@ -847,8 +847,9 @@ h1,
   }
 
   .footer nav {
+    flex-wrap: nowrap;
     justify-content: flex-end;
-    gap: 0 20px;
+    gap: 0 16px;
     width: auto;
     margin: 0;
   }
@@ -857,6 +858,7 @@ h1,
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
   }
 }
 
