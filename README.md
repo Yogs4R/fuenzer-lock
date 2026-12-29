@@ -166,6 +166,8 @@ library checks inside the transaction.
 
 ## How to run
 
+Needs Node.js 22.12 or newer and an internet connection. No environment variables, wallet or secret keys.
+
 Open [lock.fuenzer.web.id](https://lock.fuenzer.web.id). You need no wallet. Or
 run it in the terminal:
 
