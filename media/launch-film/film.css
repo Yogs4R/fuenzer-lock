@@ -1,0 +1,75 @@
+@font-face { font-family: "Schibsted Grotesk"; src: url("assets/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; }
+@font-face { font-family: "Martian Mono"; src: url("assets/fonts/martian-mono-latin-standard-normal.woff2") format("woff2"); font-weight: 100 800; font-stretch: 75% 112.5%; }
+:root { --bg: #F7F8F8; --ink: #15181B; --second: #525A61; --blue: #1F3DFF; --red: #D92D20; --red-text: #C2261A; }
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow: hidden; background: var(--bg); }
+#film { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Schibsted Grotesk", sans-serif; --S: 1.6; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cap { position: absolute; left: 96px; top: 74px; font-weight: 800; font-size: 104px; line-height: 1.04; letter-spacing: -.035em; white-space: nowrap; opacity: 0; }
+.cap .w { display: inline-block; overflow: hidden; padding: .04em .05em .2em 0; margin: -.04em -.05em -.2em 0; vertical-align: top; }
+.cap i { display: inline-block; font-style: normal; }
+.mono, .num, #blue-c { font-family: "Martian Mono", monospace; }
+.mono { position: absolute; left: 100px; font-weight: 500; font-size: 40px; letter-spacing: -.02em; opacity: 0; white-space: nowrap; }
+#m-hash { top: 930px; color: var(--second); }
+#m-count { top: 930px; color: var(--red-text); }
+#m-code { top: 330px; color: var(--red-text); font-size: 46px; font-weight: 600; }
+.big { position: absolute; left: 96px; top: 900px; font-weight: 800; font-size: 92px; letter-spacing: -.03em; opacity: 0; color: var(--blue); }
+#cmp { position: absolute; inset: 0; opacity: 0; }
+.side { position: absolute; }
+.side b { display: block; font-size: 46px; font-weight: 750; letter-spacing: -.02em; }
+.side .num { display: inline-block; font-size: 84px; font-weight: 700; letter-spacing: -.05em; line-height: 1.15; transform-origin: 0 70%; }
+.side em { font-style: normal; font-size: 46px; font-weight: 600; display: block; margin-top: -8px; color: var(--second); }
+.side.b b, .side.b .num { color: var(--blue); }
+.side.a { left: 1480px; top: 300px; } .side.b { left: 1480px; top: 690px; }
+.cap.low { top: 900px; }
+.slab { position: absolute; inset: 0; opacity: 0; }
+#red { background: var(--red); color: #fff; }
+#red-n { position: absolute; left: 84px; top: 60px; font-size: 440px; line-height: 1; font-weight: 850; letter-spacing: -.055em; white-space: nowrap; transform-origin: 0 60%; }
+#red .mask { position: absolute; left: 96px; top: 505px; overflow: hidden; height: 270px; }
+#red-s { font-size: 220px; line-height: 1.1; font-weight: 800; letter-spacing: -.045em; }
+#red-b { position: absolute; left: 100px; top: 830px; display: flex; gap: 18px; }
+#red-b i { width: 150px; height: 150px; border: 8px solid #fff; background: repeating-linear-gradient(135deg, #fff 0 10px, transparent 10px 24px); }
+#blue { background: var(--blue); color: #fff; }
+#blue-in { position: absolute; left: 96px; top: 360px; transform-origin: 0 50%; }
+#blue-t { font-size: 112px; font-weight: 800; letter-spacing: -.035em; line-height: 1.04; white-space: nowrap; }
+#blue-c { margin: 56px 0 0; font-size: 64px; font-weight: 500; letter-spacing: -.05em; line-height: 1.5; }
+#end { background: #fff; }
+#mark { position: absolute; left: 0; top: 0; width: calc(var(--S) * 180px); height: calc(var(--S) * 180px); transform-origin: 0 0; }
+#mark-g i { position: absolute; background: var(--ink); border-radius: calc(var(--S) * 2px); }
+#mark-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#end > div:not(#mark) { position: absolute; left: 96px; white-space: nowrap; }
+#e-name { left: 330px !important; top: 128px; font-size: 96px; font-weight: 750; letter-spacing: -.035em; }
+#e-l1, #e-l2 { font-size: 152px; font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+#e-l1 { top: 352px; } #e-l2 { top: 516px; }
+#e-url { top: 866px; font-size: 60px; font-weight: 700; letter-spacing: -.02em; color: var(--blue); }
+#e-git { top: 954px; font-size: 48px; font-weight: 500; letter-spacing: -.015em; }
+#e-note { left: auto !important; right: 96px; top: 954px; font-size: 48px; font-weight: 700; letter-spacing: -.015em; }
+
+#e-strip { top: 742px; width: 1728px; height: 70px; opacity: 0; }
+#e-cells { position: absolute; left: 0; top: 52px; width: 100%; display: flex; }
+#e-cells i { flex: 1; margin-right: 3px; height: 12px; transform-origin: 0 100%; }
+#e-sq { position: absolute; left: 0; bottom: 18px; width: 52px; height: 52px; background: var(--ink); }
+
+/* 9:16 */
+.v#film { width: 1080px; height: 1920px; --S: 1.7; }
+.v .cap { left: 64px; top: 150px; font-size: 118px; line-height: 1.02; }
+#band-line { position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: #C9CED2; transform: translateY(-10px); }
+.v .cap.low { top: 1500px; font-size: 118px; }
+.v .mono { left: 68px; font-size: 42px; }
+.v #m-hash, .v #m-count { top: 468px; }
+.v #m-code { top: 425px; font-size: 48px; }
+.v .big { left: 64px; top: 1640px; font-size: 128px; }
+.v .side.a { left: 64px; top: 1560px; } .v .side.b { left: 570px; top: 1560px; }
+.v .side b { font-size: 48px; } .v .side .num { font-size: 108px; } .v .side em { font-size: 56px; }
+.v #red-n { left: 50px; top: 440px; font-size: 262px; }
+.v #red .mask { left: 60px; top: 730px; height: 300px; } .v #red-s { font-size: 230px; }
+.v #red-b { left: 60px; top: 1160px; gap: 20px; } .v #red-b i { width: 176px; height: 176px; }
+.v #blue-in { left: 64px; top: 600px; } .v #blue-t { font-size: 122px; } .v #blue-c { font-size: 58px; margin-top: 70px; }
+.v #end > div:not(#mark) { left: 64px; }
+.v #e-name { left: 64px !important; top: 520px; font-size: 100px; }
+.v #e-l1, .v #e-l2 { font-size: 128px; line-height: 1.02; white-space: normal !important; }
+.v #e-l1 { top: 690px; width: 900px; } .v #e-l2 { top: 951px; width: 900px; }
+.v #e-url { top: 1400px; font-size: 72px; } .v #e-git { top: 1502px; font-size: 52px; }
+.v #e-note { left: 64px !important; right: auto; top: 1610px; font-size: 52px; }
+.v #e-strip { top: 1262px; width: 952px; }
+.v #e-sq { width: 44px; height: 44px; } .v #e-cells i { margin-right: 2px; }

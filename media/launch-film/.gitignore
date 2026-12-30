@@ -1,0 +1,4 @@
+assets/soundtrack*.m4a
+out/
+.om/
+__pycache__/
