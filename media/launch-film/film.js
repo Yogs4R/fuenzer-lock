@@ -74,7 +74,7 @@
   scene.add(new THREE.AmbientLight(0xffffff, Math.PI * AMB));
   const sun = new THREE.DirectionalLight(0xffffff, 1), SUN = new THREE.Vector3(-.55, 1, .5).normalize();
   sun.intensity = Math.PI * (1 - AMB) / SUN.y;
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .04; sun.shadow.radius = 5;
+  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0006; sun.shadow.normalBias = .04; sun.shadow.radius = 5;
   scene.add(sun, sun.target);
 
   const mat = (color, map) => new THREE.MeshLambertMaterial({ color: map ? 0xffffff : color, map: map || null });
@@ -253,6 +253,7 @@
       { const [cs, cw] = cellSW(i), q = P3(cs + jq, cw); o.key.position.x = q[0]; o.key.position.z = q[2]; }
       if (kh < .12) o.key.position.y = y + .06 + lift;
     });
+    let ahead = 0;
     locked.blocks.forEach((b, i) => {
       const L = legs(i); let s, w;
       b.material = topped(M.ink, T.held); b.rotation.set(0, 0, 0); b.scale.set(1, 1, 1);
@@ -264,6 +265,8 @@
         else if (k < 1) { s = from + herm(d, T1, 0, 20, k); w = lerp(L.w0, 0, E.sine(clamp(k * 1.5))); }
         else { const x = u - hit; s = rest - Math.abs(Math.sin(x * 11)) * Math.exp(-x * 7) * (.9 - j * .1); w = 0;
           b.rotation[VERT ? 'x' : 'z'] = (VERT ? -1 : -1) * Math.sin(x * 11) * Math.exp(-x * 7) * (j === 0 ? .2 : .05); }
+        if (j && k > .5 && s > ahead - B - .04) s = ahead - B - .04;   // blocks shove each other, never overlap
+        ahead = s;
         if (!noHome && u > Lk.home) {
           const a = Lk.home + (4 - j) * .14, kk = E.io(prog(u, a, a + .7)); s = lerp(rest, L.s0, kk); w = lerp(0, L.w0, E.sine(prog(u, a + .2, a + .7)));
           if (kk > .5) b.material = topped(M.blue, T.kept);
