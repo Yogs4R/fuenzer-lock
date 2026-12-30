@@ -350,7 +350,7 @@
   tl.to({}, { duration: END }, 0);
   const ready = Promise.all([document.fonts.load(`500 300px ${MONO}`), document.fonts.load(`700 200px ${MONO}`), document.fonts.load(`700 150px ${SANS}`), document.fonts.load(`800 100px ${SANS}`)])
     .then(() => { texes.forEach(f => f()); draw(tl.time()); });
-  Object.assign(window.FILM_DOM, VERT ? { S: 1.7, x: 10, y: 170, cx: 540, cy: 960 } : { S: 1.6, x: 44, y: 40, cx: 960, cy: 540 });
+  Object.assign(window.FILM_DOM, VERT ? { S: 2.4, x: 4, y: 90, cx: 540, cy: 960 } : { S: 1.6, x: 44, y: 40, cx: 960, cy: 540 });
   window.FILM_READY = ready; window.FILM_DRAW = draw;
   OM.clock(tl, draw, END);
   window.__timelines = window.__timelines || {}; window.__timelines.film = tl;

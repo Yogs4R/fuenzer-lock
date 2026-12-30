@@ -28,7 +28,7 @@ window.FILM_SHOTS = ({ pose, HALF, G, A, Lk, cellSW, DEPTH, VERT }) => {
     [26, 28, pose('l', -7.6, 0, 11.6, { y: 2.4, yaw: 24, pitch: 15, fov: 40 }), pose('l', -7.2, 0, 10.6, { y: 2.4, yaw: 30, pitch: 13, fov: 40 }), 'out'],
     [28, 28.9, pose('l', -7.2, 0, 10.6, { y: 2.4, yaw: 30, pitch: 13, fov: 40 }), pose('l', -13.4, 0, 20.5, { y: 3.4, yaw: 16, pitch: 44, fov: 30 }), 'io'],
     [28.9, 30, pose('l', -13.4, 0, 20.5, { y: 3.4, yaw: 16, pitch: 44, fov: 30 }), pose('l', -13.8, 0, 19.8, { y: 3.4, yaw: 12, pitch: 46, fov: 30 }), 'lin'],
-    [30, 34, pose('', 8, -2.2, 44, { yaw: -12, pitch: 44, fov: 20 }), pose('', 7.8, -2, 42, { yaw: 8, pitch: 51, fov: 20 }), 'lin'],
+    [30, 34, pose('', 8.7, -2.2, 47, { yaw: -7, pitch: 45, fov: 20 }), pose('', 8.5, -2, 45.5, { yaw: 4, pitch: 51, fov: 20 }), 'lin'],
     [34, 45, pose('l', 0, 0, 10), null, 'lin'],
   ];
   return [
@@ -50,9 +50,9 @@ window.FILM_SHOTS = ({ pose, HALF, G, A, Lk, cellSW, DEPTH, VERT }) => {
     [20.5, 22.4, pose('l', 0, 3, 28.4, { y: -5.5, yaw: 82, pitch: 10, fov: 26 }), pose('l', 1, 0, 29, { y: 2, yaw: 14, pitch: 28, fov: 38 }), 'io'],
     [22.4, 24, pose('l', 1, 0, 29, { y: 2, yaw: 14, pitch: 28, fov: 38 }), pose('l', 4, 0, 33, { y: 2, yaw: 20, pitch: 38, fov: 34 }), 'sine'],
     [24, 25.25, pose('l', 0, 0, 27, { y: 2, yaw: 32, pitch: 30, fov: 34 }), pose('l', -1, 0, 28, { y: 2, yaw: 40, pitch: 27, fov: 34 }), 'sine'],
-    [25.25, 26, pose('l', -1, 0, 28, { y: 2, yaw: 40, pitch: 27, fov: 34 }), pose('l', -6.5, 1, 24, { y: 3.6, yaw: 40, pitch: 18, fov: 38 }), 'io'],
-    [26, 28, pose('l', -6.5, 1, 24, { y: 3.6, yaw: 40, pitch: 18, fov: 38 }), pose('l', -6.2, 1, 22, { y: 3.4, yaw: 46, pitch: 16, fov: 38 }), 'out'],
-    [28, 28.9, pose('l', -6.2, 1, 22, { y: 3.4, yaw: 46, pitch: 16, fov: 38 }), pose('l', -5, 0, 41, { y: 2, yaw: 10, pitch: 48, fov: 30 }), 'io'],
+    [25.25, 26, pose('l', -1, 0, 28, { y: 2, yaw: 40, pitch: 27, fov: 34 }), pose('l', -4.6, 2.4, 26, { y: 2.6, yaw: 66, pitch: 15, fov: 34 }), 'io'],
+    [26, 28, pose('l', -4.6, 2.4, 26, { y: 2.6, yaw: 66, pitch: 15, fov: 34 }), pose('l', -4.6, 2.4, 24.5, { y: 2.8, yaw: 71, pitch: 13, fov: 34 }), 'out'],
+    [28, 28.9, pose('l', -4.6, 2.4, 24.5, { y: 2.8, yaw: 71, pitch: 13, fov: 34 }), pose('l', -5, 0, 41, { y: 2, yaw: 10, pitch: 48, fov: 30 }), 'io'],
     [28.9, 30, pose('l', -5, 0, 41, { y: 2, yaw: 10, pitch: 48, fov: 30 }), pose('l', -5.2, 0, 40, { y: 2, yaw: 6, pitch: 50, fov: 30 }), 'lin'],
     [30, 34, pose('', 0, 0, 67, { y: -1, yaw: -9, pitch: 48, fov: 20 }), pose('', 0, 0, 65, { y: -1, yaw: 7, pitch: 54, fov: 20 }), 'lin'],
     [34, 45, pose('l', 0, 0, 10), null, 'lin'],

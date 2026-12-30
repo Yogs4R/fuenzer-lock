@@ -51,7 +51,7 @@ html, body { margin: 0; overflow: hidden; background: var(--bg); }
 #e-sq { position: absolute; left: 0; bottom: 18px; width: 52px; height: 52px; background: var(--ink); }
 
 /* 9:16 */
-.v#film { width: 1080px; height: 1920px; --S: 1.7; }
+.v#film { width: 1080px; height: 1920px; --S: 2.4; }
 .v .cap { left: 64px; top: 150px; font-size: 118px; line-height: 1.02; }
 #band-line { position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: #C9CED2; transform: translateY(-10px); }
 .v .cap.low { top: 1500px; font-size: 118px; }
